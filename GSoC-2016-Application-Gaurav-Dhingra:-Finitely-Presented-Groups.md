@@ -175,10 +175,10 @@ Though all Finite Groups are isomporphic to the permutation groups, but the ther
 
 # Implementation Details
 
-Free Group: 
+Free Group:
 
-Though mathematically `Free Groups` is just a type of Finitely Presented Groups i.e Free Group is a Finitely Presented Group with no relators, i.e R = ∅ .
-But from implementation point of view `Finitely Presnted Groups` API will look like `g = FpGroup( f, r ) here `f` denotes a `FreeGroup` like f = FreeGroup( 4 ) and `r` being a set of relators used for making the Finitely Presnted Group `g`.
+Though mathematically `Free Groups` is just a type of Finitely Presented Groups i.e Free Group is a Finitely Presented Group with no relators, i.e `R = ∅` .
+But from implementation point of view `Finitely Presnted Groups` API will look like `g = FpGroup( f, r )` here `f` denotes a `FreeGroup` like `f = FreeGroup( 4 )` and `r` being a set of relators used for making the Finitely Presnted Group `g`.
 
 ```
 >>> f = FreeGroup(2)

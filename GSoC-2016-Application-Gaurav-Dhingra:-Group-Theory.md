@@ -197,6 +197,7 @@ True
 >>> h = LeftCoset(Permutation(1,2), PermutationGroup((1,3,2),(1,4))
 >>> h.is_group
 False
+```
 
 Equality checking of any elements of FpGroup? How to do this?
 

@@ -44,8 +44,6 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 
 * (**Unmerged**) `Union of set containing UniversalSet with non-intersecting Interval` [#9578](https://github.com/sympy/sympy/pull/9578)
 
-* (**Closed**) `Complement of UniversalSet with Union of Sets works` [#9579](https://github.com/sympy/sympy/pull/9579)
-
 * (**Merged**) `Limit(x, x, a).free_symbols now returns set([a])` [#9581](https://github.com/sympy/sympy/pull/9581)
 
 * (**Merged**) `invert_real for sin and cos now operates correctly` [#9591](https://github.com/sympy/sympy/pull/9591)
@@ -53,8 +51,6 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 * (**Unmerged**) `invert_complex added for trigonometric func.` [#9604](https://github.com/sympy/sympy/pull/9604)
 
 * (**Merged**) `Interval - FiniteSet(x) is now returned unevaluated` [#9682](https://github.com/sympy/sympy/pull/9682)
-
-* (**Closed**) `Intersection(Interval, FiniteSet(m, n), FiniteSet(n)) now works correct` [#9683](https://github.com/sympy/sympy/pull/9683)
 
 * (**Merged**) `solveset_real(Eq(x, 1), x) fixed` [#9688](https://github.com/sympy/sympy/pull/9688)
 
@@ -64,25 +60,15 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 
 * (**Merged**) `imageset for Piecewise under Interval added` [#9763](https://github.com/sympy/sympy/pull/9763)
 
-* (**Closed**) `solveset_real(abs(f1/f2), x) for f1,f2 polynomials in x` [#9772](https://github.com/sympy/sympy/pull/9772)
-
 * (**Merged**) `not_empty_in added to codomain.py` [#9779](https://github.com/sympy/sympy/pull/9779)
 
 * (**Merged**) `soleveset title_doc changed` [#9781](https://github.com/sympy/sympy/pull/9781)
-
-* (**Closed**) `ImageSet(Lambda(n, nan), any_set) now returns EmptySet` [#9734](https://github.com/sympy/sympy/pull/9734)
 
 * (**Merged**) `reference to sphinx docs for normalize_theta_set` [#9735](https://github.com/sympy/sympy/pull/9735)
 
 * (**Merged**) `solveset(1/exp(x), x) returns S.EmptySet` [#9736](https://github.com/sympy/sympy/pull/9736)
 
-* (**Closed**) `singularities((x**2 - 1)/(x**3 - 1), x) returns (1,)` [#9741](https://github.com/sympy/sympy/pull/9741)
-
-* (**Closed**) `solveset_complex(sinh(x), x) returns ImageSet(Lambda(n, n*I*pi), Integers)` [#9750](https://github.com/sympy/sympy/pull/9750)
-
 * (**Merged**) `soleveset title_doc changed` [#9781](https://github.com/sympy/sympy/pull/9781)
-
-* (**Closed**) `[WIP] matrix.rank() with unkown .is_zero raise NotImplementedError` [#9793](https://github.com/sympy/sympy/pull/9793)
 
 * (**Merged**) `solveset_real(x**3+1, x) returns FiniteSet(-1)` [#9804](https://github.com/sympy/sympy/pull/9804)
 
@@ -100,13 +86,7 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 
 * (**Merged**) `ComplexPlane->ComplexRegion name changed` [#9873](https://github.com/sympy/sympy/pull/9873)
 
-* (**Closed**) `Parenthesize printing of Unions having Complement` [#9878](https://github.com/sympy/sympy/pull/9878)
-
-* (**Closed**) `[WIP] fuzzy_set implementation` [#9897](https://github.com/sympy/sympy/pull/9897)
-
 * (**Merged**) `is_convergent method implementation for Sum` [#9906](https://github.com/sympy/sympy/pull/9906)
-
-* (**Closed**) `real_bound added to Function class` [#9911](https://github.com/sympy/sympy/pull/9911)
 
 * (**Merged**) `solveset(2*x + 1/(x - 10)**2, x, S.Reals) works` [#9930](https://github.com/sympy/sympy/pull/9930)
 
@@ -115,8 +95,6 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 * (**Merged**) `is_increasing(), is_decreasing() signature changed` [#9951](https://github.com/sympy/sympy/pull/9951)
 
 * (**Merged**) `Union(Interval(-oo, oo), FiniteSet(1)) returns Interval(-oo, oo)` [#9958](https://github.com/sympy/sympy/pull/9958)
-
-* (**Closed**) `solve_univariate_inequality(x**2>=0, x) returns (-oo, oo)` [#9960](https://github.com/sympy/sympy/pull/9960)
 
 * (**Merged**) `is_convergent() for Product` [#9982](https://github.com/sympy/sympy/pull/9982)
 
@@ -144,8 +122,6 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 
 * (**Merged**) `latex printing of Cycle, Permutation` [#10261](https://github.com/sympy/sympy/pull/10261)
 
-* (**Closed**) `[WIP] FiniteGroup in SymPy` [#10263](https://github.com/sympy/sympy/pull/10263)
-
 * (**Unmerged**) `[WIP] FreeGroup implementation in SymPy` [#10350](https://github.com/sympy/sympy/pull/10350)
 
 * (**Unmerged**) `[WIP] SymmetricGroup is now a class not function` [#10363](https://github.com/sympy/sympy/pull/10350)
@@ -155,8 +131,6 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 * (**Merged**) ` normalizing an open Interval now works` [#10421](https://github.com/sympy/sympy/pull/10421)
 
 * (**Merged**) `ComplexRegion satisfies the Key Invariant property` [#10470](https://github.com/sympy/sympy/pull/10470)
-
-* (**Closed**) `zeta(x) for (Re(x) - 1) nonzero is Finite` [#10479](https://github.com/sympy/sympy/pull/10479)
 
 * (**Unmerged**) `[WIP] singularities functions returns exp, log singularities` [#10495](https://github.com/sympy/sympy/pull/10495)
 

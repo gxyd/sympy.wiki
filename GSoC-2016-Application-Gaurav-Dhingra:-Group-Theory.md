@@ -1,23 +1,23 @@
 ## About Me
 
-### Username and Contact Information
+=== Name and Contact Info ===
 
-**Name**			:	Gaurav Dhingra
+Name: Gaurav Dhingra
 
-**University**		:	[Indian Institute of Technology, Roorkee](http://www.iitr.ac.in)
+University: [https://www.iitr.ac.in Indian Institute of Technology, Roorkee]
 
-**Major**			:	Applied Mathematics
+Major: Applied Mathematics
 
-**email**			:	axyd0000@gmail.com
+email: axyd0000@gmail.com
 
-**IRC Handle**		:	gxyd at freenode.net
+IRC: gxyd
 
-**github username** : 	[gxyd](https://github.com/gxyd)
+github username: [https://github.com/gxyd gxyd]
 
 Questions
 ---------
 Q1. What platform do you use to code?  What editor do you prefer and why?
-I work on Elementary OS Freya 0.3 (based on Ubuntu 14.04 LTS) with Vim as my primary text editor since with Vim i can use a lot of cool extensions to 
+I work on Elementary OS Freya 0.3 (based on Ubuntu 14.04 LTS) with Vim as my primary text editor since with Vim i can use a lot of cool extensions to adapt it to my needs also i don not have to depend upon using my
 
 
 ### Personal Background

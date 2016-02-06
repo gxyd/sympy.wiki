@@ -161,18 +161,16 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 
 * ('''Unmerged''') <code>Equality and printing of S.Complexes</code> [https://github.com/sympy/sympy/pull/10505 #10505]
 
- The Project
+== The Project ==
 
-## The Problem and Motivations
-
-# Motivations
+=== The Problem and Motivations ===
 
 It would be awesome to have a Group Theory module. Presently only Combinatorics module has been implemented in Sympy, which is fairly well developed(though some changes can still be made). We presently have a combinatorics module but other than much more can be done. I also look at the GAP project for some inspiration.  They have the most powerful group theory software (AFAIK). than that, My intention is to create a module for computation with Finite and Finitely Presented Groups.
 
 Though all Finite Groups are isomporphic to the permutation groups, but the there are also other presentations of groups which we can make use of to represent infinite groups.
 
 
-# Implementation Details
+=== Implementation Details ===
 
 Free Group:
 
@@ -205,8 +203,7 @@ Normal form ??
 Algorithms that are used in this regard include:
 If the FpGroup is known to be of finite order then use the faithful permutation representation by a bounded Todd-Coxeter. If this fails, a Knuth-Bendix[3] is attempted and the words are compared via their normal form. <------ what is normal form here?
 
-Notation used for checking the equality
-=======================================
+==== Notation used for checking the equality ====
 
 It can be sort of a debate if we want to use `==` for checking `structural equality` or `mathematical equality`
 my opinion: We should go with `==` refering to `mathematical equality` since checking the structural equality if not much of a use
@@ -238,7 +235,7 @@ False
 ```
 Here though `g1` and `g2` have the same `FreeGroup` and `relators` from which they are constructed the groups `g1` and `g2` are different.
 
-# References
+== References ==
 
 http://www.math.colostate.edu/~hulpke/talks/tala.pdf
 

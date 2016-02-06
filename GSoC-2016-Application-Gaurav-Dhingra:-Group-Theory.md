@@ -12,7 +12,12 @@
 
 **IRC Handle**		:	gxyd at freenode.net
 
-**github username** : [gxyd](https://github.com/gxyd)
+**github username** : 	[gxyd](https://github.com/gxyd)
+
+Questions
+---------
+Q1. What platform do you use to code?  What editor do you prefer and why?
+I work on Elementary OS Freya 0.3 (based on Ubuntu 14.04 LTS) with Vim as my primary text editor since with Vim i can use a lot of cool extensions to 
 
 
 ### Personal Background

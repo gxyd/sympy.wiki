@@ -21,9 +21,9 @@ Hello, I am Gaurav Dhingra a third year undergraduate student at IIT Roorkee, In
 
 === Contributions to SymPy ===
 
-I first started contributing to SymPy in January 2015 on issue [*8746](https://github.com/sympy/sympy/issues/8746) but stalled since of the lack of motivation and confidence.
+I first started contributing to SymPy in January 2015 on issue [https://github.com/sympy/sympy/issues/8746 #8746] but stalled since of the lack of motivation and confidence.
 
-Then i started contributing to SymPy again in June 2015 and here is list of all of my merged Contributions in chronological order:
+Then i started contributing to SymPy again in June 2015 and here is list of all of my Contributions in chronological order:
 
 * ('''Merged''') <code>M.row_del(index) and M.col_del(index) now raise IndexError for out of bound Index</code> [https://github.com/sympy/sympy/pull/9468 #9468]
 

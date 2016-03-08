@@ -39,7 +39,7 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 
 * ('''Merged''') <code>solveset(Abs(x) + 1, x) now returns EmptySet() typo fixed</code> [https://github.com/sympy/sympy/pull/9570 #9570]
 
-* ('''Merged''') <code>redudant declaration removed fixes issue #9573</code> [https://github.com/sympy/sympy/pull/9574 *9574]
+* ('''Merged''') <code>redudant declaration removed fixes issue #9573</code> [https://github.com/sympy/sympy/pull/9574 #9574]
 
 * ('''Unmerged''') <code>Union of set containing UniversalSet with non-intersecting Interval</code> [https://github.com/sympy/sympy/pull/9578 #9578]
 
@@ -228,10 +228,10 @@ Consider this:
 ```
 >>> f = FreeGroup( 2 )
 >>> g = FpGroup( f, [ f.1**2, f.2**4, (f.1*f.2)**6] )
->>> g.1**2*g.2**4 == g.1**0							---- 1
+>>> g.1**2*g.2**4 == g.1**04---- 1
 True
 
->>> (g.1**2*g.2**4).equals(g.1**0)					---- 2
+>>> (g.1**2*g.2**4).equals(g.1**0)FreeGroup---- 2
 True
 ```
 API 1 seems way more intuitive that API 2

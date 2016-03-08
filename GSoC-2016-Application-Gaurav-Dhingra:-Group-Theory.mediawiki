@@ -27,7 +27,7 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 
 * ('''Merged''') <code>M.row_del(index) and M.col_del(index) now raise IndexError for out of bound Index</code> [https://github.com/sympy/sympy/pull/9468 #9468]
 
-* ('''Unmerged''') <code>M.row_insert() and M.col_insert() now act in-place for all indices<code> [https://github.com/sympy/sympy/pull/9477 #9477]
+* ('''Unmerged''') <code>M.row_insert() and M.col_insert() now act in-place for all indices</code> [https://github.com/sympy/sympy/pull/9477 #9477]
 
 * ('''Merged''') <code>y*(x*M) != x*(y*M) for non-commutative symbols x and y</code> [https://github.com/sympy/sympy/pull/9520 #9520]
 

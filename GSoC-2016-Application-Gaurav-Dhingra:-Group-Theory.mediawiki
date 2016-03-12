@@ -2,12 +2,18 @@
 
 === The Problem and Motivations ===
 
-It would be awesome to have a Group Theory module. Presently only Combinatorics module has been implemented in Sympy, which is fairly well developed(though some changes can still be made). We presently have a combinatorics module but other than much more can be done. I also look at the GAP project for some inspiration. They have the most powerful group theory software (AFAIK). than that, My intention is to create a module for computation with Finite and Finitely Presented Groups.
+It would be awesome to have a Group Theory module. Presently only Combinatorics module has been implemented in Sympy, which is fairly well developed(though some changes can still be made). We presently have a combinatorics module but other than much more can be done. I also look at the GAP project for some inspiration. They have the most powerful group theory software (AFAIK), My intention is to create a module for computation with Finite and Finitely Presented Groups.
 
-Though all Finite Groups are isomporphic to the permutation groups, but the there are also other presentations of groups which we can make use of to represent infinite groups.
+Though all Finite Groups are isomporphic to the permutation groups, but the there are also other presentations of groups which we can make use of to represent infinite groups. Most computational questions about finitely presented groups are semi-decidable.
 
 
 === Implementation Details ===
+
+The project can be divided into 3 parts:
+1. Implementation of classes like Group, GroupElm, Identity, Monoid, Semigroup etc.
+2. Implementation of algorithms like Todd Coxeter for Coset Enumeration, Reducing words of FreeGroups, Knuth Bendix procedure for string, Reidemeister-Schreier algorithm.
+3. Quotient groups, Cosets <code>class</code> for general groups.
+
 
 FreeGroup: Class `FreeGroup` will be used to have create a Free Group. The input API of the FreeGroup will be only either an positive integer or `infinity`. Since the FreeGroup can also have infinite order. Though <code>GAP</code> also uses string based API's like `FreeGroup( "a", "b" )` though that should not be used in SymPy since, it's better to create a GroupSymbol object, than to use strings. Otherwise there will always have annoying indirection, since we can't actually multiply strings together. For the output:
 
@@ -22,7 +28,11 @@ There will also be a `FreeGroupElm` class that will represent elements internall
 
 Q1. Why do you want this behavior to work this way? The whole idea behind Basic.__eq__ is that <code>==</code> works as structural (not mathematical) equality, which tends to be the most useful thing when dealing with symbolic objects.
 
-Free Group:
+=== Free Group ===
+
+=== Words of Free Groups ===
+
+Comparing elements of an FpGroup may run into problems: There exist finitely presented groups for which no algorithm exists (it is known that no such algorithm can exist). Comparison of Elements of Finitely Presented Groups: Two elements of FpGroup are equal if they are equal in the group. Because of the fundamental problems (in algorithm) such a test may take very long and cannot be guaranteed to finish.
 
 Though mathematically `Free Group` is just a type of Finitely Presented Groups i.e Free Group is a Finitely Presented Group with no relators, i.e `R = ∅` .
 But from implementation point of view `Finitely Presnted Groups` API will look like `g = FpGroup( f, r )` here `f` denotes a `FreeGroup` like `f = FreeGroup( 4 )` and `r` being a set of relators used for making the Finitely Presnted Group `g`.
@@ -45,6 +55,8 @@ True
 >>> h.is_group
 False
 ```
+
+=== Reduced Words ===
 
 Equality checking of any elements of FpGroup? How to do this?
 
@@ -76,6 +88,7 @@ API 1 seems way more intuitive that API 2
 Now for equality of `FpGroup`s since the `Groups` are abstract objects even if they are constructed from same `FreeGroup` and `relators`
 they should be different the same is true for `FreeGroup`
 Example
+
 ```
 >>> f:=FreeGroup(2);
 >>> g1:=f/[f[0]**2, f[1]**3, (f[0]*f[1])**5];
@@ -83,9 +96,19 @@ Example
 >>> g1 == g2;
 False
 ```
+
+
 Here though `g1` and `g2` have the same `FreeGroup` and `relators` from which they are constructed the groups `g1` and `g2` are different.
 
 == Methods and functions ==
+
+* Centralizer
+
+
+
+* Center
+
+
 
 * Assosciative words
 
@@ -109,11 +132,13 @@ False
 ```
 
 There are some things which work slow (unknown reason). I believe that better implementations are possible in Python. For example
+
 ```
 gap> f:=FreeGroup(2)
 gap> f.1^1000;
 f1^1000      # this takes about 4 seconds to complete
 ```
+
 
 These type of improvements are possible in Python.
 
@@ -136,9 +161,12 @@ The GAP software provides powerful tools for analyzing groups, so it won't be ve
 Community Bonding Period (22 April - 22 May). My vacations will start from 9th May and i can start coding right away.
 
 
-===== Week 4, 5, 6, 7 =====
+===== Week 3, 4, 5, 6, 7 =====
 
 The implementation of Todd-Coxeter would be a substantial task and a good basis for other operations. Probably that could be a large part of a GSoC job.
+
+==== Week 8, 9, 10 ====
+
 
 
 == How do i fit in ==
@@ -148,9 +176,7 @@ I have been working with SymPy for quite sometime now (almost a year now). I'm v
 Though there may be some loose ends, it may be hard to explain the ideas without getting too deeply involved in the implementation. since getting very strictly to the point implementation of complicated algorithms like Todd Coxeter Algorithm is not easy. Though these gaps can be filled in since i can use the community boding period to look deeply into the implementation of the algorithm.
 
 
-
-
-
+=== Work on Semigroups and Monoids ===
 
 
 

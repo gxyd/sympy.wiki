@@ -199,20 +199,11 @@ Though there may be some loose ends, it may be hard to explain the ideas without
 
 == Relevant Issues/ Discussions and References ==
 
-... 1 [http://www.math.colostate.edu/~hulpke/talks/tala.pdf](Hulpke Notes)
-
-... 2 [https://en.wikipedia.org/wiki/Presentation_of_a_group](Wiki article)
-
-... 3 [http://homepage.cs.uiowa.edu/~astump/papers/thesis-wehrman.pdf](Knuth Bendix ALgorithm)
-
-... 4 [https://groups.google.com/forum/#!topic/sympy/mZ8K013YWZQ](2012 Google Groups Alexandar Makelov Proposal Discussion)
-
-... 5 [https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Aleksandar-Makelov:-Group-theory](why this? -- Since the project initially stated that he would implement Finite and Finitely Presented Groups, though later diverged towards only Permutation Groups and it's algorithms)
-
-... 6 [http://www.gap-system.org/Manuals/pkg/fga/doc/manual.pdf](GAP FGA Manual)
-
-... 7 Obviuosly the GAP Documentation for using them for how they work (in terms of API). I strongly believe that it would be best for us to go ahead make the SymPy have functionality similar to GAP, since that would save a lot of time as they already have thought much more than us for how to implement that.
-
-... 8 [http://magma.maths.usyd.edu.au/magma/handbook/text](Magma Handbook)
-
-... 9 [[SageMath Documentation|http://doc.sagemath.org/]]
+1. [[Hulpke Notes|http://www.math.colostate.edu/~hulpke/talks/tala.pdf]]
+2. [[Wiki article|https://en.wikipedia.org/wiki/Presentation_of_a_group]]
+3. [[(Knuth Bendix ALgorithm|http://homepage.cs.uiowa.edu/~astump/papers/thesis-wehrman.pdf]]]
+4. [[2012 Google Groups Alexandar Makelov Proposal Discussion|https://groups.google.com/forum/#!topic/sympy/mZ8K013YWZQ]]
+5. [[why this? -- Since the project initially stated that he would implement Finite and Finitely Presented Groups, though later diverged towards only Permutation Groups and it's algorithms|https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Aleksandar-Makelov:-Group-theory]]
+6. [[GAP FGA Manual|http://www.gap-system.org/Manuals/pkg/fga/doc/manual.pdf]]
+7. [[Magma Handbook|http://magma.maths.usyd.edu.au/magma/handbook/text]]
+8. [[SageMath Documentation|http://doc.sagemath.org/]]

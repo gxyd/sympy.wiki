@@ -215,4 +215,4 @@ Though there may be some loose ends, it may be hard to explain the ideas without
 
 ... 8 [http://magma.maths.usyd.edu.au/magma/handbook/text](Magma Handbook)
 
-... 9 [http://doc.sagemath.org/](SageMath Documentation)
+... 9 [[SageMath Documentation|http://doc.sagemath.org/]]

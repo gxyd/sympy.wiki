@@ -10,9 +10,9 @@ Though all Finite Groups are isomporphic to the permutation groups, but the ther
 === Implementation Details ===
 
 The project can be divided into 3 parts:
-1. Implementation of classes like Group, GroupElm, Identity, Monoid, Semigroup etc.
-2. Implementation of algorithms like Todd Coxeter for Coset Enumeration, Reducing words of FreeGroups, Knuth Bendix procedure for string, Reidemeister-Schreier algorithm.
-3. Quotient groups, Cosets <code>class</code> for general groups.
+1. Implementation of classes like Group, GroupElm, Identity, FreeGroup, FreeGroupElm, FpGroup, FpGroupElm, Monoid, Semigroup etc.
+2. Implementation of algorithms like Todd Coxeter for Coset Enumeration, Reducing words of FreeGroups.
+3. Rewriting Systems and Knuth Bendix Completion procedure for strings, Reidemeister-Schreier algorithm.
 
 
 FreeGroup: Class `FreeGroup` will be used to have create a Free Group. The input API of the FreeGroup will be only either an positive integer or `infinity`. Since the FreeGroup can also have infinite order. Though <code>GAP</code> also uses string based API's like `FreeGroup( "a", "b" )` though that should not be used in SymPy since, it's better to create a GroupSymbol object, than to use strings. Otherwise there will always have annoying indirection, since we can't actually multiply strings together. For the output:
@@ -87,6 +87,7 @@ API 1 seems way more intuitive that API 2
 
 Now for equality of `FpGroup`s since the `Groups` are abstract objects even if they are constructed from same `FreeGroup` and `relators`
 they should be different the same is true for `FreeGroup`
+
 Example
 
 ```
@@ -100,7 +101,9 @@ False
 
 Here though `g1` and `g2` have the same `FreeGroup` and `relators` from which they are constructed the groups `g1` and `g2` are different.
 
+
 == Methods and functions ==
+
 
 * Centralizer
 
@@ -111,6 +114,7 @@ Here though `g1` and `g2` have the same `FreeGroup` and `relators` from which th
 
 
 * Assosciative words
+
 
 These words are used to represent elements of `FreeGroup`, it will be a sequence of elements of A = X U X^-1 (union of generator set and inverse). These words can be multiplied (operated) together.
 
@@ -145,11 +149,23 @@ These type of improvements are possible in Python.
 
 === Todd Coxeter Algorithm ===
 
+(Detailed treatment of both theoretical and practical aspects of coset enumeration is there in Sim94)
+
 Even the simplest versions of coset enumeration seem rather complicated. Basic questions like "is G finite?" or "is G trivial?" can be semi-decidably answered by this algorithm i.e the algorithm terminates only when we know that group `G` is actually having `Finite index` under the subgroup `H`. Though the algorithm may also take large amount time since of relatively "large" group.
+
+
 
 ==== CosetTable ====
 
+Input API: CosetTable( G, H ) where <code>G</code> is a group and <code>H</code> a subgroup of G. Can be used with an alias `as_permutation_group`, having an optional argument `limit`. Limit – integer (default: 4096000). The maximal number of cosets before the computation is aborted.
+
+
 This method will return the coset table of the finitely presented group G on the cosets of the subgroup H. Basically a coset table is the permutation representation of the finitely presented group on the cosets of a subgroup.
+
+
+== Knuth Bendix ==
+
+Return the rewriting system corresponding to the finitely presented group. This rewriting system can be used to reduce words with respect to the relations.
 
 == Testing ==
 
@@ -183,18 +199,20 @@ Though there may be some loose ends, it may be hard to explain the ideas without
 
 == Relevant Issues/ Discussions and References ==
 
-... 1 [http://www.math.colostate.edu/~hulpke/talks/tala.pdf] Hulpke Notes
+... 1 [http://www.math.colostate.edu/~hulpke/talks/tala.pdf](Hulpke Notes)
 
-... 2 [https://en.wikipedia.org/wiki/Presentation_of_a_group] Wiki article
+... 2 [https://en.wikipedia.org/wiki/Presentation_of_a_group](Wiki article)
 
-... 3 [http://homepage.cs.uiowa.edu/~astump/papers/thesis-wehrman.pdf] (Knuth Bendix ALgorithm)
+... 3 [http://homepage.cs.uiowa.edu/~astump/papers/thesis-wehrman.pdf](Knuth Bendix ALgorithm)
 
-... 4 [https://groups.google.com/forum/#!topic/sympy/mZ8K013YWZQ] 2012 Google Groups Alexandar Makelov Proposal Discussion
+... 4 [https://groups.google.com/forum/#!topic/sympy/mZ8K013YWZQ](2012 Google Groups Alexandar Makelov Proposal Discussion)
 
-... 5 [https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Aleksandar-Makelov:-Group-theory] (why this? -- Since the project initially stated that he would implement Finite and Finitely Presented Groups, though later diverged towards only Permutation Groups and it's algorithms)
+... 5 [https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Aleksandar-Makelov:-Group-theory](why this? -- Since the project initially stated that he would implement Finite and Finitely Presented Groups, though later diverged towards only Permutation Groups and it's algorithms)
 
-... 6 [http://www.gap-system.org/Manuals/pkg/fga/doc/manual.pdf] GAP FGA (free group algorithms) Manual
+... 6 [http://www.gap-system.org/Manuals/pkg/fga/doc/manual.pdf](GAP FGA Manual)
 
 ... 7 Obviuosly the GAP Documentation for using them for how they work (in terms of API). I strongly believe that it would be best for us to go ahead make the SymPy have functionality similar to GAP, since that would save a lot of time as they already have thought much more than us for how to implement that.
 
-... 8 http://magma.maths.usyd.edu.au/magma/handbook/text
+... 8 [http://magma.maths.usyd.edu.au/magma/handbook/text](Magma Handbook)
+
+... 9 [http://doc.sagemath.org/](SageMath Documentation)

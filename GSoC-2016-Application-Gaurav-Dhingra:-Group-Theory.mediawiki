@@ -213,11 +213,11 @@ Return the rewriting system corresponding to the finitely presented group. This 
 The GAP software provides powerful tools for analyzing groups, so it won't be very hard to verify the correctness of the code with some fairly sophisticated examples. Also documentation of Magma can be helpful in seeing the functionality.
 
 
-=== Proposed Timeline ===
+== Proposed Timeline ==
 
 Community Bonding Period (22 April - 22 May). My vacations will start from 9th May. The important thing to will be to learn more about the Todd Coxeter Algorithm, since there are also improved versions of algorithm (specifically for computing purposes), notably the addition of classical strategies of V. Felsch and HLT (Haselgrove, Leech and Trotter).
 
-===== Week 1, 2 [May 23rd - June 6th] =====
+=== Week 1, 2 [May 23rd - June 6th] ===
 
 * First complete the [[Pull Request on FreeGroup|https://github.com/sympy/sympy/pull/10350]], by taking into consideration some of the discussions in the private channel https://gitter.im/gxyd/group_theory_implementation . It includes things like changing the connection between `FreeGroup` and `FreeGroupElm` classes by something similar to the relation between `Poly` and `PolyElement` in `sympy.polys.rings`.
 
@@ -225,17 +225,17 @@ Community Bonding Period (22 April - 22 May). My vacations will start from 9th M
 * Implement Semigroup
 
 
-===== Week 3, 4, 5, 6, 7 [June 6th - July 11th] =====
+=== Week 3, 4, 5, 6, 7 [June 6th - July 11th] ===
 
 The implementation of Todd-Coxeter would be a substantial task and a good basis for other operations. Probably that could be a large part of a GSoC job.
 
 Testing
 
-===== Week 8, 9, 10 [July 11th - August 1st] =====
+=== Week 8, 9, 10 [July 11th - August 1st] ===
 
-===== Week 11, 12 [August 1st - August 15th] =====
+=== Week 11, 12 [August 1st - August 15th] ===
 
-===== Week 13 [August 15th - August 23rd] =====
+=== Week 13 [August 15th - August 23rd] ===
 
 
 

@@ -246,12 +246,12 @@ I have been working with SymPy for quite sometime now (almost a year now). I'm v
 Though there may be some loose ends, it may be hard to explain the ideas without getting too deeply involved in the implementation. since getting very strictly to the point implementation of complicated algorithms like Todd Coxeter Algorithm is not easy. Though these gaps can be filled in since i can use the community boding period to look deeply into the implementation of the algorithm.
 
 
-=== Work on Semigroups and Monoids ===
+== Work on Semigroups and Monoids ==
 
 
 
 
-== Relevant Issues/ Discussions and References ==
+= Relevant Issues/ Discussions and References =
 
 1. [[Hulpke Notes|http://www.math.colostate.edu/~hulpke/talks/tala.pdf]]
 

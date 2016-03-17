@@ -24,7 +24,7 @@ My favourite feature of SymPy is its printing, and also i don't need to write La
 
 ```
 >>> print(latex(Integral(x**2/(1 + x**4), (x, 0, oo))))
-\int_{0}^{\infty} \frac{x^2}{1 + x^4} dx$$
+\int_{0}^{\infty} \frac{x^2}{1 + x^4} dx
 ```
 
 I know Mercurial and Git, after contributing to SymPy for almost 1 year, i am now very much familiar with git.

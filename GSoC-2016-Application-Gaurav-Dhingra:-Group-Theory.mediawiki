@@ -1,17 +1,17 @@
-== The Project ==
+= The Project =
 
-=== The Problem and Motivations ===
+== The Problem and Motivations ==
 
 It would be awesome to have a Group Theory module. Presently only Combinatorics module has been implemented in Sympy, which is fairly well developed(though some changes can still be made). I also looked at the [[GAP software|http://gap-system.org/]] for some inspiration. They have the most powerful group theory software. My intention is to create a module for computation with Finite and Finitely Presented Groups.
 
 Though all Finite Groups are isomporphic to the permutation groups, but the there are also other presentations of groups which we can make use of to represent infinite groups. Most computational questions about finitely presented groups are semi-decidable.
 
 
-=== Implementation Details ===
+== Implementation Details ==
 
 The project can be divided into 3 parts:
 
-1. Implementation of classes like Group, GroupElm, Identity, FreeGroup, FreeGroupElm, FpGroup, FpGroupElm, Monoid, Semigroup and classes for elements of these groups.
+1. Implementation of classes like Group, GroupElm, Identity, FreeGroup, FreeGroupElm, FpGroup, FpGroupElm, Monoid, Semigroup, Coset and classes for elements of these groups.
 
 2. Implementation of algorithms: Todd Coxeter for Coset Enumeration, Reducing words of FreeGroups.
 
@@ -117,13 +117,11 @@ Example
 -------
 
 ```
-
 >>> f:=FreeGroup(2);
 >>> g1:=f/[f[0]**2, f[1]**3, (f[0]*f[1])**5];
 >>> g2:=f/[f[0]**2, f[1]**3, (f[0]*f[1])**5];
 >>> g1 == g2;
 False
-
 ```
 
 
@@ -169,25 +167,41 @@ gap> f.1^1000;
 f1^1000      # this takes about 4 seconds to complete
 ```
 
+These type of improvements are possible in Python.
+
 === Transformations ===
 
 Transformations are to Semigroup theory implementation as to what Permutations are to Group Theory.
 
 
-These type of improvements are possible in Python.
+=== Coset Enumeration ===
 
+(Detailed treatment of both theoretical and practical aspects of coset enumeration is there in Charles Sims' book on computation with finitely presented groups [Sim94])
 
-=== Todd Coxeter Algorithm ===
+Even the simplest versions of coset enumeration seems rather complicated.
+For checking whether G is finite or non-finite or G is trivial or non-trivial, this algorithm can be semi-decidably answered by this algorithm i.e the algorithm terminates only when we know that group `G` is actually having `Finite index` under the subgroup `H`. Though the algorithm may also take large amount time since of relatively "large" group.
 
-(Detailed treatment of both theoretical and practical aspects of coset enumeration is there in Sim94)
+==== CosetTable(using Todd Coxeter Algorithm) ====
 
-Even the simplest versions of coset enumeration seem rather complicated. Basic questions like "is G finite?" or "is G trivial?" can be semi-decidably answered by this algorithm i.e the algorithm terminates only when we know that group `G` is actually having `Finite index` under the subgroup `H`. Though the algorithm may also take large amount time since of relatively "large" group.
+This method will generate Permutation representation of FpGroup `G` on the cosets of a subgroup `H`. Though internally this method will call respective method to generate Coset Table.
 
-==== CosetTable ====
+Input API: CosetTable( G, H, limit=4096000 ) where <code>G</code> is a group and <code>H</code> a subgroup of G, having an optional argument `limit`. Limit – integer (default: 4096000). The maximal number of cosets before the computation is aborted.
 
-Input API: CosetTable( G, H, limit=4096000 ) where <code>G</code> is a group and <code>H</code> a subgroup of G. Can be used with an alias `as_permutation_group`, having an optional argument `limit`. Limit – integer (default: 4096000). The maximal number of cosets before the computation is aborted.
+Output: It will return a list of size twice the number of generators of FreeGroup of `G`(since of A = X U X^-1, i.e containing inverses of generators as well) of Permutations, where each permutation
+Can be used with an alias `as_permutation_group`
 
 This method will return the coset table of the finitely presented group G on the cosets of the subgroup H. Basically a coset table is the permutation representation of the finitely presented group on the cosets of a subgroup.
+
+* Though this method alone will not be used but other helper methods will also be there. For example to calculate the action of `G` on the cosets of its subgroup `FactorCosetAction` method will be used.
+
+* The standard installation of GAP provides methods for Coset Enumeration, instead of seeing the functions in standard installation using the "ACE"(Advanced Coset Enumerator) package for seeing their this implementation is better, since it contains even more of the feature from improving the speed of the algorithm, it is [[available here|http://staffhome.ecm.uwa.edu.au/~00021149/ACE]]
+
+* One of the problems with the suggested API i.e with `limit=4096000` as an argument is that. For a finite index value with `limit = val < 4096000` is specified and an error is raised for `limit` exceeding, then with `limit` again specified the whole process will start from the beginning, so we will have to think about some SymPy `decorator` to solve that.
+
+==== Standardize Coset Table ====
+
+The main internal function `CosetTableGensRels` will generate the Coset Table with input parameters `f_gens`, `g_rels`, 
+`StandardizeTable` method for calculating the 
 
 
 == Knuth Bendix ==
@@ -201,7 +215,7 @@ The GAP software provides powerful tools for analyzing groups, so it won't be ve
 
 === Proposed Timeline ===
 
-Community Bonding Period (22 April - 22 May). My vacations will start from 9th May and i can start coding right away.
+Community Bonding Period (22 April - 22 May). My vacations will start from 9th May. The important thing to will be to learn more about the Todd Coxeter Algorithm, since there are also improved versions of algorithm (specifically for computing purposes), notably the addition of classical strategies of V. Felsch and HLT (Haselgrove, Leech and Trotter).
 
 ===== Week 1, 2 [May 23rd - June 6th] =====
 

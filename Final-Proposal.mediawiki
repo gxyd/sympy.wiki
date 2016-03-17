@@ -30,7 +30,7 @@ My favourite feature of SymPy is its printing, and also i don't need to write La
 I know Mercurial and Git, after contributing to SymPy for almost 1 year, i am now very much familiar with git.
 
 
-=== Contributions to SymPy ===
+== Contributions to SymPy ==
 
 I first started contributing to SymPy in January 2015 on issue [https://github.com/sympy/sympy/issues/8746 #8746] but stalled since of the lack of motivation and confidence.
 

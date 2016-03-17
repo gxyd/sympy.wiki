@@ -225,17 +225,17 @@ Community Bonding Period (22 April - 22 May). My vacations will start from 9th M
 * Implement Semigroup
 
 
-=== Week 3, 4, 5, 6, 7 [June 6th - July 11th] ===
+=== Week 3, 4, 5, 6, 7 (June 6th - July 11th) ===
 
 The implementation of Todd-Coxeter would be a substantial task and a good basis for other operations. Probably that could be a large part of a GSoC job.
 
 Testing
 
-=== Week 8, 9, 10 [July 11th - August 1st] ===
+=== Week 8, 9, 10 (July 11th - August 1st) ===
 
-=== Week 11, 12 [August 1st - August 15th] ===
+=== Week 11, 12 (August 1st - August 15th) ===
 
-=== Week 13 [August 15th - August 23rd] ===
+=== Week 13 (August 15th - August 23rd) ===
 
 
 

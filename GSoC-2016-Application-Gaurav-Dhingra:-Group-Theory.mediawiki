@@ -11,7 +11,7 @@ Though all Finite Groups are isomporphic to the permutation groups, but the ther
 
 The project can be divided into 3 parts:
 
-1. Implementation of classes like Group, GroupElm, Identity, FreeGroup, FreeGroupElm, FpGroup, FpGroupElm, Monoid, Semigroup, Coset and classes for elements of these groups.
+1. Implementation of classes like Group, GroupElm, Identity, FreeGroup, FreeGroupElm, FpGroup, FpGroupElm, Monoid, Semigroup, Coset and classes for elements of these groups. Though these will not be created before the other 2 parts, but rather run in parallel with the other 2 parts.
 
 2. Implementation of algorithms: Todd Coxeter for Coset Enumeration, Reducing words of FreeGroups.
 

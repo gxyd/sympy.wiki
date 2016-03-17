@@ -1,6 +1,6 @@
-== About Me ==
+= About Me =
 
-=== Name and Contact Info ===
+== Name and Contact Info ==
 
 Name: Gaurav Dhingra
 
@@ -16,7 +16,7 @@ github username: [https://github.com/gxyd gxyd]
 
 Time Zone: IST (UTC +5:30)
 
-=== Personal Background ===
+== Personal Background ==
 
 Hello, I am Gaurav Dhingra a third year undergraduate student at IIT Roorkee, India. I am pursuing a degree in Applied Mathematics. I work on Elementary OS Freya 0.3 (based on Ubuntu 14.04 LTS) with vim as my primary text editor. I do my work with vim since it allows me work quickly with the code when added with vim-extensions using Vundle. I have programming for 2 years now, i am proficient in Python, C++. I started using Python in parallel with contributing to SymPy. Python's list comprehension is a cool feature missing in other programming language. I contributed to [[Pi-Producing Program|https://github.com/fredrik-johansson/314]] which uses SymPy to generated "PI" in different ways. I like Python since as a math major Python allows me to convert mathematical ideas into code without much programming langauge barriers.
 
@@ -30,7 +30,7 @@ My favourite feature of SymPy is its printing, and also i don't need to write La
 I know Mercurial and Git, after contributing to SymPy for almost 1 year, i am now very much familiar with git.
 
 
-== Contributions to SymPy ==
+= Contributions to SymPy =
 
 I first started contributing to SymPy in January 2015 on issue [https://github.com/sympy/sympy/issues/8746 #8746] but stalled since of the lack of motivation and confidence.
 

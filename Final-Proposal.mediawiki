@@ -179,9 +179,9 @@ On the way i came across Magma software, i enjoyed reading its documentation (i 
 
 I have no major plans for summer and i will contribute full time for 40 - 50 hours a week. My college restart in mid July but I will still be able to contribute full time since there will be no exams or tests.
 
-== The Project ==
+= The Project =
 
-=== The Problem and Motivations ===
+== The Problem and Motivations ==
 
 It would be awesome to have a Group Theory module. Presently only Combinatorics module has been implemented in Sympy, which is fairly well developed(though some changes can still be made). I also looked at the [[GAP software|http://gap-system.org/]] for some inspiration. They have the most powerful group theory software. My intention is to create a module for computation with Finite and Finitely Presented Groups.
 

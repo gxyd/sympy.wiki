@@ -10,11 +10,11 @@ Though all Finite Groups are isomporphic to the permutation groups, but the ther
 
 The project can be divided into 3 parts:
 
-##Implementation of classes like Group, GroupElm, Identity, FreeGroup, FreeGroupElm, FpGroup, FpGroupElm, Monoid, Semigroup, Coset and classes for elements of these groups. Though these will not be created before the other 2 parts, but rather run in parallel with the other 2 parts.
+#Implementation of classes like Group, GroupElm, Identity, FreeGroup, FreeGroupElm, FpGroup, FpGroupElm, Monoid, Semigroup, Coset and classes for elements of these groups. Though these will not be created before the other 2 parts, but rather run in parallel with the other 2 parts.
 
-##Implementation of algorithms: Todd Coxeter for Coset Enumeration, Reducing words of FreeGroups.
+#Implementation of algorithms: Todd Coxeter for Coset Enumeration, Reducing words of FreeGroups.
 
-##Rewriting Systems and Knuth Bendix Completion procedure for strings, Reidemeister-Schreier algorithm.
+#Rewriting Systems and Knuth Bendix Completion procedure for strings, Reidemeister-Schreier algorithm.
 
 "Bottom up" or "parallel" approach will be used for the implementation of classes of different groups. Like the implementation of `FreeGroup` and `Group` classs would not effect other.
 

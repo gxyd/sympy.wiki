@@ -6,16 +6,15 @@ It would be awesome to have a Group Theory module. Presently only Combinatorics 
 
 Though all Finite Groups are isomporphic to the permutation groups, but the there are also other presentations of groups which we can make use of to represent infinite groups. Most computational questions about finitely presented groups are semi-decidable.
 
-
 == Implementation Details ==
 
 The project can be divided into 3 parts:
 
-1. Implementation of classes like Group, GroupElm, Identity, FreeGroup, FreeGroupElm, FpGroup, FpGroupElm, Monoid, Semigroup, Coset and classes for elements of these groups. Though these will not be created before the other 2 parts, but rather run in parallel with the other 2 parts.
+* Implementation of classes like Group, GroupElm, Identity, FreeGroup, FreeGroupElm, FpGroup, FpGroupElm, Monoid, Semigroup, Coset and classes for elements of these groups. Though these will not be created before the other 2 parts, but rather run in parallel with the other 2 parts.
 
-2. Implementation of algorithms: Todd Coxeter for Coset Enumeration, Reducing words of FreeGroups.
+* Implementation of algorithms: Todd Coxeter for Coset Enumeration, Reducing words of FreeGroups.
 
-3. Rewriting Systems and Knuth Bendix Completion procedure for strings, Reidemeister-Schreier algorithm.
+* Rewriting Systems and Knuth Bendix Completion procedure for strings, Reidemeister-Schreier algorithm.
 
 "Bottom up" or "parallel" approach will be used for the implementation of classes of different groups. Like the implementation of `FreeGroup` and `Group` classs would not effect other.
 
@@ -37,7 +36,6 @@ There will also be a `FreeGroupElm` class that will represent elements internall
 
 One of the key aspects of our implementation will that since GAP was written at a time when memory was an expensive resource, so some good improvements are possible. Some work regarding the implementation of `FreeGroup` and `FreeGroupElm` classes is already done by us(@jksuom helped out) here https://github.com/sympy/sympy/pull/10350 . Though one change is necessary in that PR: The connection between FreeGroup and FreeGroupElm could also be different. The situation is similar to that in `sympy.polys.rings`. The class `PolyRing` has the attribute `dtype` that points to the corresponding `PolyElement` and also methods for constructing such elements. There is no `__new__` in `PolyElement`. `Equality` of `FreeGroups`: a definition saying that two free groups are equal if they have the same generator set. Meaning of same set of generators: two generator set are same for FpGroup only if 
 For example, would any finite set of objects be acceptable. To see for this, let's see this example from GAP:
-
 
 ```
 gap> f := FreeGroup(2);;
@@ -181,7 +179,7 @@ Transformations are to Semigroup theory implementation as to what Permutations a
 Even the simplest versions of coset enumeration seems rather complicated.
 For checking whether G is finite or non-finite or G is trivial or non-trivial, this algorithm can be semi-decidably answered by this algorithm i.e the algorithm terminates only when we know that group `G` is actually having `Finite index` under the subgroup `H`. Though the algorithm may also take large amount time since of relatively "large" group.
 
-==== CosetTable(using Todd Coxeter Algorithm) ====
+==== Coset Table (using Todd Coxeter Algorithm) ====
 
 This method will generate Permutation representation of FpGroup `G` on the cosets of a subgroup `H`. Though internally this method will call respective method to generate Coset Table.
 

@@ -8,7 +8,7 @@ Though all Finite Groups are isomporphic to the permutation groups, but the ther
 
 == Implementation Details ==
 
-#The project can be divided into 3 parts:
+The project can be divided into 3 parts:
 
 ##Implementation of classes like Group, GroupElm, Identity, FreeGroup, FreeGroupElm, FpGroup, FpGroupElm, Monoid, Semigroup, Coset and classes for elements of these groups. Though these will not be created before the other 2 parts, but rather run in parallel with the other 2 parts.
 

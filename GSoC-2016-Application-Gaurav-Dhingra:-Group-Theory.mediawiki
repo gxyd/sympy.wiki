@@ -2,7 +2,7 @@
 
 == The Problem and Motivations ==
 
-It would be awesome to have a Group Theory module. Presently only Combinatorics module has been implemented in Sympy, which is fairly well developed(though some changes can still be made). I also looked at the [[GAP software|http://gap-system.org/]] for some inspiration. They have the most powerful group theory software. My intention is to create a module for computation with Finite and Finitely Presented Groups.
+It would be awesome to have a Group Theory module. Presently only Combinatorics module has been implemented in Sympy, which is fairly well developed(though some changes can still be made). I also looked at the [[GAP software|http://gap-system.org/]] for some inspiration. They have the most powerful group theory software. My intention is to create a module for computation with Finite Groups and Finitely Presented Groups.
 
 Though all Finite Groups are isomporphic to the permutation groups, but the there are also other presentations of groups which we can make use of to represent infinite groups. Most computational questions about finitely presented groups are semi-decidable.
 
@@ -10,7 +10,7 @@ Though all Finite Groups are isomporphic to the permutation groups, but the ther
 
 The project can be divided into 3 parts:
 
-#Implementation of classes like Group, GroupElm, Identity, FreeGroup, FreeGroupElm, FpGroup, FpGroupElm, Monoid, Semigroup, Coset and classes for elements of these groups. Though these will not be created before the other 2 parts, but rather run in parallel with the other 2 parts.
+#Implementation of classes like Group, GroupElm, Identity, FreeGroup, FreeGroupElm, FpGroup, FpGroupElm, FreeSemiGroup, Monoid, Semigroup, Coset and classes for elements of these groups. Though these will not be created before the other 2 parts, but rather run in parallel with the other 2 parts.
 
 #Implementation of algorithms: Todd Coxeter for Coset Enumeration, Reducing words of FreeGroups.
 
@@ -23,6 +23,10 @@ We will approach the implementation of group elements in a "bottom up" manner in
 For the first part:
 
 1. The construction of fp-groups in terms of generators and relations.
+
+=== Implementation and Background ===
+
+The methods are similar to inverse finite automata (i have taken a course on Theory of Computation).
 
 FreeGroup: Class `FreeGroup` will be used to have create a Free Group. The input API of the FreeGroup will be only either a positive integer or `infinity`. Since the FreeGroup can also have infinite order. Though <code>GAP</code> also uses string based API's like `FreeGroup( "a", "b" )` though that should not be used in SymPy since, it's better to create a GroupSymbol object, than to use strings. Otherwise there will always have annoying indirection, since we can't actually multiply strings together. For the output:
 
@@ -38,8 +42,8 @@ One of the key aspects of our implementation will that since GAP was written at 
 For example, would any finite set of objects be acceptable. To see for this, let's see this example from GAP:
 
 ```
-gap> f := FreeGroup(2);;
-gap> g := FreeGroup(2);;
+gap> f := FreeGroup( 2 );;
+gap> g := FreeGroup( 2 );;
 gap> h := Group(f.1, g.1);
 Error
 ```
@@ -167,7 +171,11 @@ f1^1000      # this takes about 4 seconds to complete
 
 These type of improvements are possible in Python.
 
-=== Transformations ===
+=== Work on Semigroups and Monoids ===
+
+Similar to the implementation of `FreeGroup`, the `FreeSemiGroup` would be created for Free SemiGroup, the caveats of implementation of FreeSemiGroup wouldn't be much different from FreeGroup. Same will be the case with the methods assosciated with it.
+
+== Transformations ==
 
 Transformations are to Semigroup theory implementation as to what Permutations are to Group Theory.
 
@@ -176,8 +184,7 @@ Transformations are to Semigroup theory implementation as to what Permutations a
 
 (Detailed treatment of both theoretical and practical aspects of coset enumeration is there in Charles Sims' book on computation with finitely presented groups [Sim94])
 
-Even the simplest versions of coset enumeration seems rather complicated.
-For checking whether G is finite or non-finite or G is trivial or non-trivial, this algorithm can be semi-decidably answered by this algorithm i.e the algorithm terminates only when we know that group `G` is actually having `Finite index` under the subgroup `H`. Though the algorithm may also take large amount time since of relatively "large" group.
+Even the simplest versions of coset enumeration seems rather complicated. For checking whether G is finite or non-finite or G is trivial or non-trivial, this algorithm can be semi-decidable algorithm i.e the algorithm terminates only when we know that group `G` is actually having `Finite index` under the subgroup `H`. Though the algorithm may also take large amount time since of relatively "large" group. The FGA package of GAP uses the version called "extended coset enumeration".
 
 ==== Coset Table (using Todd Coxeter Algorithm) ====
 
@@ -204,7 +211,7 @@ The main internal function `CosetTableGensRels` will generate the Coset Table wi
 
 == Knuth Bendix ==
 
-Return the rewriting system corresponding to the finitely presented group. This rewriting system can be used to reduce words with respect to the relations.
+Return the rewriting system corresponding to the finitely presented group. This rewriting system can be used to reduce words with respect to the relations. This algorithm is somewhat similar to Buchberger's algorithm for computing Gröbner bases, which has already been implemented in SymPy.
 
 == Testing ==
 
@@ -219,35 +226,29 @@ Community Bonding Period (22 April - 22 May). My vacations will start from 9th M
 
 * First complete the [[Pull Request on FreeGroup|https://github.com/sympy/sympy/pull/10350]], by taking into consideration some of the discussions in the private channel https://gitter.im/gxyd/group_theory_implementation . It includes things like changing the connection between `FreeGroup` and `FreeGroupElm` classes by something similar to the relation between `Poly` and `PolyElement` in `sympy.polys.rings`.
 
-* Implement Magma
-* Implement Semigroup
+Though it wouldn't take much time implementing these remaining methods, in this period we would also forsee what notations should be used. Since the rest of whole implemtation of all different representations of Groups would ultimately depend upon this.
 
 
-=== Week 3, 4, 5, 6, 7 (June 6th - July 11th) ===
+=== Week 3, 4 (June 6th - 20th) ===
 
-The implementation of Todd-Coxeter would be a substantial task and a good basis for other operations. Probably that could be a large part of a GSoC job.
+* Implement `FreeSemiGroup`, `FreeMonoid`, Confluent Rewriting System (using Knuth Bendix Algorithm).
+
+
+=== Week 5, 6, 7, 8, 9 (June 20th - July 25th) ===
+
+The implementation of Todd-Coxeter would be a substantial task and a good basis for other operations. Probably that could be a large part of a GSoC job, since a large number of method would depend upon this method.
 
 Testing
 
-=== Week 8, 9, 10 (July 11th - August 1st) ===
+=== Week 10, 11 (July 25th - August 8th) ===
 
-=== Week 11, 12 (August 1st - August 15th) ===
-
-=== Week 13 (August 15th - August 23rd) ===
-
-
+=== Week 12, 13 (August 8st - August 23rd) ===
 
 == How do i fit in ==
 
-I have been working with SymPy for quite sometime now (almost a year now). I'm very much familiar with the things that require my attention and to what extent in SymPy. I feel i have the mathematical background for the project, since i have already taken a basic course in Abstract Algebra (we were taught using Herstien). Also after that i started reading the `Rotman JJ` book (which is a little more advanced). More positive point being i already have spent quite sometime trying to implement the some of the OOP classes for FpGroup in SymPy though they have not been merged since i could not get enough time during my ongoing semester and i want to take GSoC as an opportunity to get all that work done in the coming summers.
+I have been working with SymPy for quite sometime now (almost a year now). I'm very much familiar with the things that require my attention and to what extent in SymPy. I feel i have the mathematical background for the project, since i have already taken a basic course in Abstract Algebra (we were taught using I N Herstien). Also after that i started reading the `Rotman JJ` book (which is a little more advanced). More positive point being i already have spent quite sometime trying to implement the some of the OOP classes for FpGroup in SymPy though they have not been merged since i could not get enough time during my ongoing semester and i want to take GSoC as an opportunity to get all that work done in the coming summers.
 
-Though there may be some loose ends, it may be hard to explain the ideas without getting too deeply involved in the implementation. since getting very strictly to the point implementation of complicated algorithms like Todd Coxeter Algorithm is not easy. Though these gaps can be filled in since i can use the community boding period to look deeply into the implementation of the algorithm.
-
-
-== Work on Semigroups and Monoids ==
-
-
-
+Though there may be some loose ends, it may be hard to explain the ideas without getting too deeply involved in the implementation. since getting very strictly to the point implementation of complicated algorithms like Todd Coxeter Algorithm is not easy. Though these gaps can be filled in since i can use the community boding period to look deeply into the implementation of the algorithms.
 
 = Relevant Issues/Discussions and References =
 

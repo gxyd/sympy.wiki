@@ -219,7 +219,7 @@ For constructing Free Abelian Group, its input API same as that of Free Group.
 
 (Detailed treatment of both theoretical and practical aspects of coset enumeration is there in Charles Sims' book on computation with finitely presented groups [Sim94])
 
-Even the simplest versions of coset enumeration seems rather complicated. For checking whether G is finite or non-finite or G is trivial or non-trivial, this algorithm can be semi-decidable algorithm i.e the algorithm terminates only when we know that group <code>G</code> is actually having Finite index under the subgroup <code>H<code>. Though the algorithm may also take large amount time since of relatively "large" group. The FGA package of GAP uses the version called "extended coset enumeration".
+Even the simplest versions of coset enumeration seems rather complicated. For checking whether G is finite or non-finite or G is trivial or non-trivial, this algorithm can be semi-decidable algorithm i.e the algorithm terminates only when we know that group <code>G</code> is actually having Finite index under the subgroup <code>H</code>. Though the algorithm may also take large amount time since of relatively "large" group. The FGA package of GAP uses the version called "extended coset enumeration".
 
 ==== Coset Table (using Todd Coxeter Algorithm) ====
 

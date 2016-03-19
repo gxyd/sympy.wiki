@@ -49,9 +49,31 @@ Error
 
 Even this seems reasonable the new group `h` was made to contain generator of `f` and `g` which can't be operated on each other. So the question seems answered.
 
+** Making FactorFpGroup **
+
+API: `FactorFpGroup( G , relations )`
+The method `FactorGroupFpGroup` will be used to make a Factor Group of FpGroup, where `relations` is a `set` of elements of group `G`. This will be similar to way we make FpGroup out of FreeGroup, but here we will be making FpGroup out of FpGroup, by factoring out the relations.
+
+
 ** Method in FpGroup **
 
-`IsSubgroupFpGroup`, `IsFpGroup`
+`IsSubgroupFpGroup`, `IsFpGroup`, `SetReducedMultiplication`
+
+** SetReducedMultiplication **
+
+definition: `SetReducedMultiplication( fpgrp )`
+This method will be used to automatically reduce the elements of an FpGroup. For every FpGroup there will be a variable `reduce` with default=False which will be used to check whether user wants the elements of concerned to be reduced automatically. "How the reduction of elements be done?", though this method will do something only if the group is ``small`` (defined below, what small means here).
+
+** small group **
+
+Defined here `what will be the order for small group`. We will have to decide upon a certain definition for groups below certain order to be `small`, since sometimes we have to restrict upon certain computations.
+
+** ParseRelators **
+
+Exaplain it here [47.2.3 GAP manual]
+
+** Order **
+
 
 
 2. The construction of particular types of quotient groups: abelian quotient, p-quotient, nilpotent quotient and soluble quotient.
@@ -91,6 +113,11 @@ False
 
 Equality checking of any elements of FpGroup? How to do this?
 
+First of all don't go straight into the execution of algorithm, since there are certain mathematical method which can be used to check whether the group has infinite order.
+** Ways to check (for infinite order of group) **
+
+* If the free group has `n` generators assosciated with fpgroup, and the "number of relators < n" then the fpgroup has infinite order.
+
 Normal form ??
 
 Algorithms that are used in this regard include:
@@ -98,22 +125,20 @@ If the FpGroup is known to be of finite order then use the faithful permutation 
 
 ==== Notation used for checking the equality ====
 
-It can be sort of a debate if we want to use `==` for checking `structural equality` or `mathematical equality`
-my opinion: We should go with `==` refering to `mathematical equality` since checking the structural equality if not much of a use
-in the case of `Groups`. Since defining `mathematical equality` is to be done anyway since that is a fundamental operation in Group Theory
-Now if we don not define the `mathematical equality` using `==` then other methods like `.equals` will have to be used that don not seem
-to be good from the user point of view.
+It can be sort of a debate if we want to use `==` for checking `structural equality` or `mathematical equality` my opinion: We should go with `==` refering to `mathematical equality` since checking the structural equality if not much of a use in the case of `Groups`. Since defining `mathematical equality` is to be done anyway since that is a fundamental operation in Group Theory. Now if we don not define the `mathematical equality` using `==` then other methods like `.equals` will have to be used that don not seem to be good from the user point of view.
 
 Consider this:
-```
+
+<code>
 >>> f = FreeGroup( 2 )
 >>> g = FpGroup( f, [ f.1**2, f.2**4, (f.1*f.2)**6] )
->>> g.1**2*g.2**4 == g.1**04---- 1
+>>> g.1**2*g.2**4 == g.1**04              ---- 1
 True
 
 >>> (g.1**2*g.2**4).equals(g.1**0)        ---- 2
 True
-```
+</code>
+
 API 1 seems way more intuitive that API 2
 
 Now for equality of `FpGroup`s since the `Groups` are abstract objects even if they are constructed from same `FreeGroup` and `relators`
@@ -219,7 +244,7 @@ The main internal function `CosetTableGensRels` will generate the Coset Table wi
 `StandardizeTable` method for calculating the 
 
 
-== Knuth Bendix ==
+== Knuth Bendix == (Mentioned in 52.6 in GAP manual)
 
 Return the rewriting system corresponding to the finitely presented group. This rewriting system can be used to reduce words with respect to the relations. This algorithm is somewhat similar to Buchberger's algorithm for computing Gröbner bases, which has already been implemented in SymPy.
 

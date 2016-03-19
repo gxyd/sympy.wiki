@@ -1,6 +1,6 @@
-== About Me ==
+= About Me =
 
-=== Name and Contact Info ===
+== Name and Contact Info ==
 
 Name: Gaurav Dhingra
 
@@ -18,7 +18,7 @@ Blog: https://swaptheworld.wordpress.com
 
 Time Zone: IST (UTC +5:30)
 
-=== Personal Background ===
+== Personal Background ==
 
 Hello, I am Gaurav Dhingra a third year undergraduate student at IIT Roorkee, India. I am pursuing a degree in Applied Mathematics. I work on Elementary OS Freya 0.3 (based on Ubuntu 14.04 LTS) with vim as my primary text editor. I do my work with vim since it allows me work quickly with the code when added with vim-extensions using Vundle. I have programming for 2 years now, i am proficient in Python, C++. I started using Python in parallel with contributing to SymPy. Python's list comprehension is a cool feature missing in other programming language. I contributed to [[Pi-Producing Program|https://github.com/fredrik-johansson/314]] which uses SymPy to generated "PI" in different ways. I like Python since as a math major Python allows me to convert mathematical ideas into code without much programming langauge barriers.
 
@@ -31,7 +31,7 @@ My favourite feature of SymPy is its printing, and also i don't need to write La
 
 I know Mercurial and Git, after contributing to SymPy for almost 1 year, i am now very much familiar with git.
 
-== Contributions to SymPy ==
+= Contributions to SymPy =
 
 I first started contributing to SymPy in January 2015 on issue [https://github.com/sympy/sympy/issues/8746 #8746] but stalled since of the lack of motivation and confidence.
 
@@ -171,15 +171,6 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 
 * ('''Unmerged''') <code>[WIP] singularities functions returns exp, log singularities</code> [https://github.com/sympy/sympy/pull/10495 #10495]
 
-== My Motivation ==
-
-In the previous semester i had a basic course on Abstract Algebra, in which we were taught beginning with generalized groups and then introduced to Permutation Groups from Topics in Algebra by I. N. Herstien. I somehow came across FreeGroups and started reading about it and i could relate it to some of the topics in Finite Automata. Looking at the FreeGroups led me to FpGroups. I looked at the GAP software, which is open source and written in C, but i didn't like it since of it is not as fast as it can be (may be since it was written a while back in 1990's, when memory was an expensive resource). I realised the computations in even the "small" (i.e small order) FpGroup is difficult to do manually. Also i have been using SymPy for almost 1 year now, so i think adding its functionality to it would be good to SymPy and Python world in general.
-On the way i came across Magma software, i enjoyed reading its documentation (i haven't used it). Alas! it's a proprietary software.
-
-=== Notes ===
-
-I have no major plans for summer and i will contribute full time 40 - 50 hours a week. My college restart in mid July but I will still be able to contribute full time since there will be no exams or tests.
-
 = The Project =
 
 == The Problem and Motivations ==
@@ -187,6 +178,8 @@ I have no major plans for summer and i will contribute full time 40 - 50 hours a
 It would be awesome to have a Group Theory module. Presently only Combinatorics module has been implemented in SymPy, which is fairly well developed(though some changes can still be made). I also looked at the [[GAP software|http://gap-system.org/]] for some inspiration. They have the most powerful group theory software. My intention is to create a module for computation with Finite Groups and Finitely Presented Groups. I will focus upon "How to represent the Finitely Presented Groups, Free Groups, SemiGroup, Monoids and their related Groups"?, "How to represent the elements of respective Groups?", and if respective groups of infinite order are there, then "How to deal with those groups?" and the respective algorithms for the computation of "Normailizers", "Centeralizer", "Center", "Order", "Subgroups" etc.
 
 Though all Finite Groups are isomporphic to the permutation groups, but there are also other presentations of groups which we can make use of to represent infinite groups. Most computational questions about finitely presented groups are semi-decidable.
+
+In the previous semester i had a basic course on Abstract Algebra, in which we were taught beginning with generalized groups and then introduced to Permutation Groups from Topics in Algebra by I. N. Herstien. I somehow came across FreeGroups and started reading about it and i could relate it to some of the topics in Finite Automata. Looking at the FreeGroups led me to FpGroups. I looked at the GAP software, which is open source and written in C, but i didn't like it since of it is not as fast as it can be (may be since it was written a while back in 1990's, when memory was an expensive resource). I realised the computations in even the "small" (i.e small order) FpGroup is difficult to do manually. Also i have been using SymPy for almost 1 year now, so i think adding its functionality to it would be good to SymPy and Python world in general. On the way i came across Magma software, i enjoyed reading its documentation (i haven't used it). Alas! it's a proprietary software.
 
 == Implementation Details ==
 
@@ -466,6 +459,9 @@ I have been working with SymPy for quite sometime now (almost a year now). I'm v
 
 Though there may be some loose ends, it may be hard to explain the ideas without getting too deeply involved in the implementation. since getting very strictly to the point implementation of complicated algorithms like Todd Coxeter Algorithm is not easy. Though these gaps can be filled in since i can use the community boding period to look deeply into the implementation of the algorithms.
 
+== Notes ==
+
+I have no major plans for summer and i will contribute full time 40 - 50 hours a week. My college restart in mid July but I will still be able to contribute full time since there will be no exams or tests.
 = Relevant Issues/Discussions and References =
 
 1. [[Hulpke Notes|http://www.math.colostate.edu/~hulpke/talks/tala.pdf]]

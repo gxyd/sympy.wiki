@@ -28,7 +28,7 @@ We will approach the implementation of groups in a "bottom up" manner instead of
 
 The methods are similar to inverse finite automata (i have taken a course on Theory of Computation).
 
-FreeGroup: Class `FreeGroup` will be used to have create a Free Group. The input API of the FreeGroup will be only either a positive integer or `infinity`. Since the FreeGroup can also have infinite order. Though <code>GAP</code> also uses string based API's like `FreeGroup( "a", "b" )` though that should not be used in SymPy since, it's better to create a GroupSymbol object, than to use strings. Otherwise there will always have annoying indirection, since we can't actually multiply strings together. For the output:
+FreeGroup: Class <code>FreeGroup</code> will be used to have create a Free Group. The input API of the FreeGroup will be only either a positive integer or `infinity`. Since the FreeGroup can also have infinite order. Though <code>GAP</code> also uses string based API's like `FreeGroup( "a", "b" )` though that should not be used in SymPy since, it's better to create a GroupSymbol object, than to use strings. Otherwise there will always have annoying indirection, since we can't actually multiply strings together. For the output:
 
 ```
 >>> f = FreeGroup( 4 )
@@ -93,7 +93,7 @@ But from implementation point of view `Finitely Presnted Groups` API will look l
 
 ```
 >>> f = FreeGroup(2)
->>> g = f / set([f[0]**2, f[1]**3, (f[0]*f[1])**2)
+>>> g = FpGroup( f, set([f[0]**2, f[1]**3, (f[0]*f[1])**2) )
 >>> g
 <fp Group on generators >
 >>> f.is_FpGroup   # even the FreeGroup is a Finitely Presnted Group
@@ -115,7 +115,7 @@ False
 Equality checking of any elements of FpGroup? How to do this?
 
 First of all don't go straight into the execution of algorithm, since there are certain mathematical method which can be used to check whether the group has infinite order.
-** Ways to check (for infinite order of group) **
+'''Ways to check (for infinite order of group)'''
 
 * If the free group has `n` generators assosciated with fpgroup, and the "number of relators < n" then the fpgroup has infinite order.
 
@@ -132,7 +132,7 @@ Consider this:
 
 ```
 >>> f = FreeGroup( 2 )
->>> g = FpGroup( f, [ f.1**2, f.2**4, (f.1*f.2)**6] )
+>>> g = FpGroup( f, set([ f.1**2, f.2**4, (f.1*f.2)**6]) )
 >>> g.1**2*g.2**4 == g.1**04              ---- 1
 True
 
@@ -142,7 +142,7 @@ True
 
 API 1 seems way more intuitive that API 2
 
-Now for equality of `FpGroup`s since the `Groups` are abstract objects even if they are constructed from same `FreeGroup` and `relators`
+Now for equality of <code>FpGroup's</code> since the `Groups` are abstract objects even if they are constructed from same `FreeGroup` and `relators`
 they should be different the same is true for `FreeGroup`
 
 Example
@@ -155,18 +155,13 @@ Example
 False
 ```
 
-
 Here though `g1` and `g2` have the same `FreeGroup` and `relators` from which they are constructed the groups `g1` and `g2` are different.
-
 
 == Methods and functions ==
 
-
 * Centralizer
 
-
 * Center
-
 
 * Assosciative words
 
@@ -174,7 +169,6 @@ Here though `g1` and `g2` have the same `FreeGroup` and `relators` from which th
 These words are used to represent elements of `FreeGroup`, it will be a sequence of elements of A = X U X^-1 (union of generator set and inverse). These words can be multiplied (operated) together.
 
 Examples
---------
 
 ```
 >>> f = FreeGroup(2)
@@ -198,18 +192,25 @@ gap> f.1^1000;
 f1^1000      # this takes about 4 seconds to complete
 ```
 
-** Group class**
+'''Group class'''
 
 These type of improvements are possible in Python.
+
+
+'''Representing Coset'''
+
+class <code>RightCoset</code> will be used to represent. In this will the use of only <code>RightCoset</code> class do the job. Without using `LeftCoset` that is a question to be considered.
+
+API: RightCoset
+
 
 === Work on Semigroups and Monoids ===
 
 Similar to the implementation of `FreeGroup`, the `FreeSemiGroup` would be created for Free SemiGroup, the caveats of implementation of FreeSemiGroup wouldn't be much different from FreeGroup. Same will be the case with the methods assosciated with it.
 
-** Free Abelian Group **
+'''Free Abelian Group'''
 
 For constructing Free Abelian Group, its input API same as that of Free Group.
-
 
 
 === Finitely Presented Abelian Groups ===

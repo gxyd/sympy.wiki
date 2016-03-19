@@ -6,6 +6,8 @@ It would be awesome to have a Group Theory module. Presently only Combinatorics 
 
 Though all Finite Groups are isomporphic to the permutation groups, but there are also other presentations of groups which we can make use of to represent infinite groups. Most computational questions about finitely presented groups are semi-decidable.
 
+In the previous semester i had a basic course on Abstract Algebra, in which we were taught beginning with generalized groups and then introduced to Permutation Groups from Topics in Algebra by I. N. Herstien. I somehow came across FreeGroups and started reading about it and i could relate it to some of the topics in Finite Automata. Looking at the FreeGroups led me to FpGroups. I looked at the GAP software, which is open source and written in C, but i didn't like it since of it is not as fast as it can be (may be since it was written a while back in 1990's, when memory was an expensive resource). I realised the computations in even the "small" (i.e small order) FpGroup is difficult to do manually. Also i have been using SymPy for almost 1 year now, so i think adding its functionality to it would be good to SymPy and Python world in general. On the way i came across Magma software, i enjoyed reading its documentation (i haven't used it). Alas! it's a proprietary software.
+
 == Implementation Details ==
 
 The project can be divided into 3 parts:
@@ -53,7 +55,6 @@ Even this seems reasonable the new group `h` was made to contain generator of `f
 
 API: `FactorFpGroup( G , relations )`
 The method `FactorGroupFpGroup` will be used to make a Factor Group of FpGroup, where `relations` is a `set` of elements of group `G`. This will be similar to way we make FpGroup out of FreeGroup, but here we will be making FpGroup out of FpGroup, by factoring out the relations.
-
 
 ** Method in FpGroup **
 
@@ -284,6 +285,9 @@ I have been working with SymPy for quite sometime now (almost a year now). I'm v
 
 Though there may be some loose ends, it may be hard to explain the ideas without getting too deeply involved in the implementation. since getting very strictly to the point implementation of complicated algorithms like Todd Coxeter Algorithm is not easy. Though these gaps can be filled in since i can use the community boding period to look deeply into the implementation of the algorithms.
 
+== Notes ==
+
+I have no major plans for summer and i will contribute full time 40 - 50 hours a week. My college restart in mid July but I will still be able to contribute full time since there will be no exams or tests.
 = Relevant Issues/Discussions and References =
 
 1. [[Hulpke Notes|http://www.math.colostate.edu/~hulpke/talks/tala.pdf]]

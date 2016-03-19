@@ -54,7 +54,7 @@ Even this seems reasonable the new group <code>h</code> was made to contain gene
 '''Making FactorFpGroup'''
 
 ''API'': <code>FactorFpGroup( G , relations )</code>
-The method `FactorGroupFpGroup` will be used to make a Factor Group of FpGroup, where `relations` is a `set` of elements of group `G`. This will be similar to way we make FpGroup out of FreeGroup, but here we will be making FpGroup out of FpGroup, by factoring out the relations.
+The method `FactorGroupFpGroup` will be used to make a Factor Group of FpGroup, where relations is a <code>set</code> of elements of group <code>G</code>. This will be similar to way we make FpGroup out of FreeGroup, but here we will be making FpGroup out of FpGroup, by factoring out the relations.
 
 '''Method in FpGroup'''
 
@@ -63,7 +63,7 @@ The method `FactorGroupFpGroup` will be used to make a Factor Group of FpGroup, 
 '''SetReducedMultiplication'''
 
 definition: <code>SetReducedMultiplication( fpgrp )</code>
-This method will be used to automatically reduce the elements of an FpGroup. For every FpGroup there will be a variable `reduce` with default=False which will be used to check whether user wants the elements of concerned to be reduced automatically. "How the reduction of elements be done?", though this method will do something only if the group is ``small`` (defined below, what small means here).
+This method will be used to automatically reduce the elements of an FpGroup. For every FpGroup there will be a variable `reduce` with default=False which will be used to check whether user wants the elements of concerned to be reduced automatically. "How the reduction of elements be done?", though this method will do something only if the group is "small" (defined below, what small means here).
 
 '''small group'''
 
@@ -76,9 +76,7 @@ Exaplain it here [47.2.3 GAP manual]
 '''Order'''
 
 
-
 2. The construction of particular types of quotient groups: abelian quotient, p-quotient, nilpotent quotient and soluble quotient.
-
 
 Q1. Why do you want this behavior to work this way? The whole idea behind Basic.__eq__ is that <code>==</code> works as structural (not mathematical) equality, which tends to be the most useful thing when dealing with symbolic objects.
 
@@ -263,13 +261,12 @@ Community Bonding Period (22 April - 22 May). My vacations will start from 9th M
 
 * First complete the [[Pull Request on FreeGroup|https://github.com/sympy/sympy/pull/10350]], by taking into consideration some of the discussions in the private channel https://gitter.im/gxyd/group_theory_implementation . It includes things like changing the connection between `FreeGroup` and `FreeGroupElm` classes by something similar to the relation between `Poly` and `PolyElement` in `sympy.polys.rings`.
 
-Though it wouldn't take much time implementing these remaining methods, in this period we would also forsee what notations should be used. Since the rest of whole implemtation of all different representations of Groups would ultimately depend upon this.
+Though it wouldn't take much time implementing these remaining methods, in this period we would also forsee what notations should be used. Since the rest of whole implementation of all different representations of Groups would ultimately depend upon this.
 
 
 === Week 3, 4 (June 6th - 20th) ===
 
 * Implement <code>FreeSemiGroup</code>, <code>FreeMonoid</code>, Confluent Rewriting System (using Knuth Bendix Algorithm).
-
 
 === Week 5, 6, 7, 8, 9 (June 20th - July 25th) ===
 
@@ -290,7 +287,8 @@ Though there may be some loose ends, it may be hard to explain the ideas without
 == Notes ==
 
 I have no major plans for summer and i will contribute full time 40 - 50 hours a week. My college restart in mid July but I will still be able to contribute full time since there will be no exams or tests.
-= Relevant Issues/Discussions and References =
+
+= Relevant Discussions and References =
 
 1. [[Hulpke Notes|http://www.math.colostate.edu/~hulpke/talks/tala.pdf]]
 

@@ -101,6 +101,7 @@ True
 ```
 
 The Group Class: This will be a central class for all groups from which all the objects like mathematical groups, cosets will be derived from.
+
 ```
 >>> f = FreeGroup( 2 )
 >>> f.is_Group
@@ -127,7 +128,7 @@ If the FpGroup is known to be of finite order then use the faithful permutation 
 
 ==== Notation used for checking the equality ====
 
-It can be sort of a debate if we want to use <code>==</code> for checking structural equality or mathematical equality my opinion: We should go with <code>==<code> refering to mathematical equality since checking the structural equality if not much of a use in the case of Groups. Since defining mathematical equality is to be done anyway since that is a fundamental operation in Group Theory. Now if we don not define the mathematical equality using <code>==</code> then other methods like <code>.equals</code> will have to be used that don not seem to be good from the user point of view.
+It can be sort of a debate if we want to use <code>==</code> for checking structural equality or mathematical equality my opinion: We should go with <code>==</code> refering to mathematical equality since checking the structural equality if not much of a use in the case of Groups. Since defining mathematical equality is to be done anyway since that is a fundamental operation in Group Theory. Now if we don not define the mathematical equality using <code>==</code> then other methods like <code>.equals</code> will have to be used that don not seem to be good from the user point of view.
 
 Consider this:
 

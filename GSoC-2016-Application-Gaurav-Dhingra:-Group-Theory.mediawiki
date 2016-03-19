@@ -51,29 +51,29 @@ Error
 
 Even this seems reasonable the new group `h` was made to contain generator of `f` and `g` which can't be operated on each other. So the question seems answered.
 
-** Making FactorFpGroup **
+'''Making FactorFpGroup'''
 
 API: `FactorFpGroup( G , relations )`
 The method `FactorGroupFpGroup` will be used to make a Factor Group of FpGroup, where `relations` is a `set` of elements of group `G`. This will be similar to way we make FpGroup out of FreeGroup, but here we will be making FpGroup out of FpGroup, by factoring out the relations.
 
-** Method in FpGroup **
+'''Method in FpGroup'''
 
 `IsSubgroupFpGroup`, `IsFpGroup`, `SetReducedMultiplication`
 
-** SetReducedMultiplication **
+'''SetReducedMultiplication'''
 
 definition: `SetReducedMultiplication( fpgrp )`
 This method will be used to automatically reduce the elements of an FpGroup. For every FpGroup there will be a variable `reduce` with default=False which will be used to check whether user wants the elements of concerned to be reduced automatically. "How the reduction of elements be done?", though this method will do something only if the group is ``small`` (defined below, what small means here).
 
-** small group **
+'''small group'''
 
 Defined here `what will be the order for small group`. We will have to decide upon a certain definition for groups below certain order to be `small`, since sometimes we have to restrict upon certain computations.
 
-** ParseRelators **
+'''ParseRelators'''
 
 Exaplain it here [47.2.3 GAP manual]
 
-** Order **
+'''Order'''
 
 
 

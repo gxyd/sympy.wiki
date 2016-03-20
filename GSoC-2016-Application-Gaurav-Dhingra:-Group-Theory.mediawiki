@@ -159,7 +159,7 @@ False
 
 Here though <code>g1</code> and <code>g2</code> have the same <code>FreeGroup</code> and <code>relators</code> from which they are constructed the groups <code>g1</code> and <code>g2</code> are different.
 
-== Methods and functions ==
+=== Methods and functions ===
 
 * Centralizer
 

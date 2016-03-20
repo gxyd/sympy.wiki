@@ -201,7 +201,7 @@ We will approach the implementation of groups in a "bottom up" manner instead of
 
 The methods are similar to inverse finite automata (i have taken a course on Theory of Computation).
 
-FreeGroup: Class <code>FreeGroup</code> will be used to have create a Free Group. The input API of the FreeGroup will be only either a positive integer or `infinity`. Since the FreeGroup can also have infinite order. Though <code>GAP</code> also uses string based API s like <code>FreeGroup( "a", "b" )</code> though that should not be used in SymPy since, it is better to create a GroupSymbol object, than to use strings. Otherwise there will always have annoying indirection, since we can not actually multiply strings together. For the output:
+FreeGroup: Class <code>FreeGroup</code> will be used to have create a Free Group. The input API of the FreeGroup will be only either a positive integer or <code>infinity</code>. Since the FreeGroup can also have infinite order. Though <code>GAP</code> also uses string based API s like <code>FreeGroup( "a", "b" )</code> though that should not be used in SymPy since, it is better to create a GroupSymbol object, than to use strings. Otherwise there will always have annoying indirection, since we can not actually multiply strings together. For the output:
 
 ```
 >>> f = FreeGroup( 4 )
@@ -213,7 +213,7 @@ There will also be a <code>FreeGroupElm</code> class that will represent element
 
 * One of the key aspects of our implementation will that since GAP was written at a time when memory was an expensive resource, so some good improvements are possible. Some work regarding the implementation of <code>FreeGroup</code> and <code>FreeGroupElm</code> classes is already done by us(with @jksuom) here https://github.com/sympy/sympy/pull/10350 . Though one change is necessary in that PR: The connection between <code>FreeGroup</code> and <code>FreeGroupElm</code> has to be changed. The situation is similar to that in <code>sympy.polys.rings</code>. The class <code>PolyRing</code> has the attribute <code>dtype</code> that points to the corresponding <code>PolyElement</code> and also methods for constructing such elements. There is no <code>__new__</code> in <code>PolyElement</code>.
 
-* <code>Equality</code> of `FreeGroups`: a definition saying that two free groups are equal if they have the same generator set. Meaning of same set of generators: two generator set are same for FpGroup only if 
+* <code>Equality</code> of FreeGroups: a definition saying that two free groups are equal if they have the same generator set. Meaning of same set of generators: two generator set are same for FpGroup only if 
 For example, would any finite set of objects be acceptable. To see for this, let us see this example from GAP:
 
 ```
@@ -330,7 +330,7 @@ False
 
 ```
 
-Here though <code>g1</code> and <code>g2</code> have the same <code>FreeGroup</code> and <code>relators</code> from which they are constructed the groups `g1` and `g2` are different.
+Here though <code>g1</code> and <code>g2</code> have the same <code>FreeGroup</code> and <code>relators</code> from which they are constructed the groups <code>g1</code> and <code>g2</code> are different.
 
 == Methods and functions ==
 
@@ -418,7 +418,15 @@ True
 
 Similar to the implementation of <code>FreeGroup</code>, the <code>FreeSemiGroup</code> would be created for Free SemiGroup, the caveats of implementation of FreeSemiGroup would not be much different from FreeGroup. Same will be the case with the methods assosciated with it.
 
-'''Free Abelian Group'''
+'''FreeMonoid'''
+
+'''FreeSemigroup'''
+
+'''Checking Equality of elements FpSemigroup and FpMonoid'''
+
+A confluent term rewriting system is required to perform this operation of equality checking. The often used algorithm for this is <code>Knuth Bendix Rewriting System</code>, which i will implement.
+
+'''FreeAbeliangroup'''
 
 For constructing Free Abelian Group, its input API same as that of Free Group.
 
@@ -456,6 +464,11 @@ The main internal function <code>CosetTableGensRels</code> will generate the Cos
 
 Return the rewriting system corresponding to the finitely presented group. This rewriting system can be used to reduce words with respect to the relations. This algorithm is somewhat similar to Buchbergers algorithm for computing Gröbner bases, which has already been implemented in SymPy.
 
+== Reidemeister-Schreier Algorithm ==
+
+The reduced Reidemeister-Schreier algorithm is used to compute a presentation of a subgroup of an FpGroup.
+The implementation by Havas of the Reidemeister-Schreier algorithm for computing and simplifying a presentation of a subgroup of finite index in a finitely presented group;
+
 == Testing ==
 
 The GAP software provides powerful tools for analyzing groups, so it would not be very hard to verify the correctness of the code with some fairly sophisticated examples. Also documentation of Magma can be helpful in seeing the functionality.
@@ -478,17 +491,22 @@ Though it would not take much time implementing these remaining methods, in this
 
 The implementation of Todd-Coxeter would be a substantial task and a good basis for other operations. Probably that could be a large part of a GSoC job, since a large number of method would depend upon this method.
 
-Testing
+Testing will be done in this period, majorly with the use of GAP software.
 
 === Week 10, 11 (July 25th - August 8th) ===
 
+Knuth Bendix Rewriting System for checking the equality of elements of FreeSemiGroup, FreeMonoid, FpGroup
+
 === Week 12, 13 (August 8st - August 23rd) ===
+
+* Implement Reidemesteir Schreier method using the paper http://staff.itee.uq.edu.au/havas/1974h.pdf by George Havas.
 
 == How do i fit in ==
 
 I have been working with SymPy for quite sometime now (almost a year now). I am very much familiar with the things that require my attention and to what extent in SymPy. I feel i have the mathematical background for the project, since i have already taken a basic course in Abstract Algebra (we were taught using I N Herstien). Also after that i started reading the `Rotman JJ` book (which is a little more advanced). More positive point being i already have spent quite sometime trying to implement the some of the PRs for FpGroup in SymPy though they have not been merged since i could not get enough time during my ongoing college semester and i want to take GSoC as an opportunity to get all that work done in the coming summers.
 
-Though there may be some loose ends, it may be hard to explain the ideas without getting too deeply involved in the implementation. since getting very strictly to the point implementation of complicated algorithms like Todd Coxeter Algorithm is not easy. Though these gaps can be filled in since i can use the community boding period to look deeply into the implementation of the algorithms.
+I am now also familiar with the working of GAP software, using it for more than 4 months now, i have asked quite a few questions about its source code on its mailing list.
+Though there may be some loose ends since it may be hard to explain the ideas without getting too deeply involved in the implementation in my propsal, since getting very strictly to the point implementation of complicated algorithms like Todd Coxeter Algorithm is not easy. Though these gaps can be filled in since i can use the community boding period to look deeply into the implementation of the algorithms.
 
 == Notes ==
 
@@ -498,16 +516,16 @@ I have got no major plans for summer and i will contribute full time 40 - 50 hou
 
 1. [[Hulpke Notes|http://www.math.colostate.edu/~hulpke/talks/tala.pdf]]
 
-2. [[Wiki article|https://en.wikipedia.org/wiki/Presentation_of_a_group]]
+2. [[Knuth Bendix Algorithm|http://homepage.cs.uiowa.edu/~astump/papers/thesis-wehrman.pdf]]
 
-3. [[Knuth Bendix Algorithm|http://homepage.cs.uiowa.edu/~astump/papers/thesis-wehrman.pdf]]
+3. [[2012 Google Groups Alexandar Makelov Proposal Discussion|https://groups.google.com/forum/#!topic/sympy/mZ8K013YWZQ]]
 
-4. [[2012 Google Groups Alexandar Makelov Proposal Discussion|https://groups.google.com/forum/#!topic/sympy/mZ8K013YWZQ]]
+4. [[why this? -- Since the project initially stated that he would implement Finite and Finitely Presented Groups, though later diverged towards only Permutation Groups and it s algorithms|https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Aleksandar-Makelov:-Group-theory]]
 
-5. [[why this? -- Since the project initially stated that he would implement Finite and Finitely Presented Groups, though later diverged towards only Permutation Groups and it s algorithms|https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Aleksandar-Makelov:-Group-theory]]
+5. [[GAP FGA Manual|http://www.gap-system.org/Manuals/pkg/fga/doc/manual.pdf]]
 
-6. [[GAP FGA Manual|http://www.gap-system.org/Manuals/pkg/fga/doc/manual.pdf]]
+6. [[Magma Handbook|http://magma.maths.usyd.edu.au/magma/handbook/text]]
 
-7. [[Magma Handbook|http://magma.maths.usyd.edu.au/magma/handbook/text]]
+7. [[SageMath Documentation|http://doc.sagemath.org/]]
 
-8. [[SageMath Documentation|http://doc.sagemath.org/]]
+8. [[Reidemeister Algorithm paper by George Havas|http://staff.itee.uq.edu.au/havas/1974h.pdf]]

@@ -260,25 +260,24 @@ Even the simplest versions of coset enumeration seems rather complicated. For ch
 
 '''Coset Table (using Todd Coxeter Algorithm)'''
 
-This method will generate Permutation representation of FpGroup `G` on the cosets of a subgroup `H`. Though internally this method will call respective method to generate Coset Table.
+This method will generate Permutation representation of FpGroup <code>G</code> on the cosets of a subgroup <code>H</code>. Though internally this method will call respective method to generate Coset Table.
 
-Input API: CosetTable( G, H, limit=4096000 ) where <code>G</code> is a group and <code>H</code> a subgroup of G, having an optional argument `limit`. Limit – integer (default: 4096000). The maximal number of cosets before the computation is aborted.
+Input API: CosetTable( G, H, limit=4096000 ) where <code>G</code> is a group and <code>H</code> a subgroup of G, having an optional argument <code>limit</code>. Limit – integer (default: 4096000). The maximal number of cosets before the computation is aborted.
 
 Output: It will return a list of size twice the number of generators of FreeGroup of `G`(since of A = X U X^-1, i.e containing inverses of generators as well) of Permutations, where each permutation
-Can be used with an alias `as_permutation_group`
+Can be used with an alias <code>as_permutation_group</code>
 
 This method will return the coset table of the finitely presented group G on the cosets of the subgroup H. Basically a coset table is the permutation representation of the finitely presented group on the cosets of a subgroup.
 
-* Though this method alone will not be used but other helper methods will also be there. For example to calculate the action of `G` on the cosets of its subgroup `FactorCosetAction` method will be used.
+* Though this method alone will not be used but other helper methods will also be there. For example to calculate the action of <code>G</code> on the cosets of its subgroup <code>FactorCosetAction</code> method will be used.
 
 * The standard installation of GAP provides methods for Coset Enumeration, instead of seeing the functions in standard installation using the "ACE"(Advanced Coset Enumerator) package for seeing their this implementation is better, since it contains even more of the feature from improving the speed of the algorithm, it is [[available here|http://staffhome.ecm.uwa.edu.au/~00021149/ACE]]
 
-* One of the problems with the suggested API i.e with `limit=4096000` as an argument is that. For a finite index value with `limit = val < 4096000` is specified and an error is raised for `limit` exceeding, then with `limit` again specified the whole process will start from the beginning, so we will have to think about some SymPy `decorator` to solve that.
+* One of the problems with the suggested API i.e with <code>limit=4096000</code> as an argument is that. For a finite index value with <code>limit = val < 4096000</code> is specified and an error is raised for <code>limit</code> exceeding, then with <code>limit</code> again specified the whole process will start from the beginning, so we will have to think about some SymPy <code>decorator</code> to solve that.
 
 '''Standardize Coset Table'''
 
-The main internal function `CosetTableGensRels` will generate the Coset Table with input parameters `f_gens`, `g_rels`, 
-`StandardizeTable` method for calculating the 
+The main internal function <code>CosetTableGensRels</code> will generate the Coset Table with input parameters <code>f_gens</code>, <code>g_rels</code>, <code>StandardizeTable</code> method for calculating the 
 
 == Knuth Bendix == (Mentioned in 52.6 in GAP manual)
 

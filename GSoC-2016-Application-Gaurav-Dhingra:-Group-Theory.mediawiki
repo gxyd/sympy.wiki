@@ -6,7 +6,7 @@ It would be awesome to have a Group Theory module. Presently only Combinatorics 
 
 Though all Finite Groups are isomporphic to the permutation groups, but there are also other presentations of groups which we can make use of to represent infinite groups. Most computational questions about finitely presented groups are semi-decidable.
 
-In the previous semester i had a basic course on Abstract Algebra, in which we were taught beginning with generalized groups and then introduced to Permutation Groups from Topics in Algebra by I. N. Herstien. I somehow came across FreeGroups and started reading about it and i could relate it to some of the topics in Finite Automata. Looking at the FreeGroups led me to FpGroups. I looked at the GAP software, which is open source and written in C, but i didn't like it since of it is not as fast as it can be (may be since it was written a while back in 1990's, when memory was an expensive resource). I realised the computations in even the "small" (i.e small order) FpGroup is difficult to do manually. Also i have been using SymPy for almost 1 year now, so i think adding its functionality to it would be good to SymPy and Python world in general. On the way i came across Magma software, i enjoyed reading its documentation (i haven't used it). Alas! it's a proprietary software.
+In the previous semester i had a basic course on Abstract Algebra, in which we were taught beginning with generalized groups and then introduced to Permutation Groups from Topics in Algebra by I. N. Herstien. I somehow came across FreeGroups and started reading about it and i could relate it to some of the topics in Finite Automata. Looking at the FreeGroups led me to FpGroups. I looked at the GAP software, which is open source and written in C, but i didn not like it since of it is not as fast as it can be (may be since it was written a while back in 1990 s, when memory was an expensive resource). I realised the computations in even the "small" (i.e small order) FpGroup is difficult to do manually. Also i have been using SymPy for almost 1 year now, so i think adding its functionality to it would be good to SymPy and Python world in general. On the way i came across Magma software, i enjoyed reading its documentation (i haven't used it). Alas! it's a proprietary software.
 
 == Implementation Details ==
 
@@ -28,7 +28,7 @@ We will approach the implementation of groups in a "bottom up" manner instead of
 
 The methods are similar to inverse finite automata (i have taken a course on Theory of Computation).
 
-FreeGroup: Class <code>FreeGroup</code> will be used to have create a Free Group. The input API of the FreeGroup will be only either a positive integer or `infinity`. Since the FreeGroup can also have infinite order. Though <code>GAP</code> also uses string based API's like `FreeGroup( "a", "b" )` though that should not be used in SymPy since, it's better to create a GroupSymbol object, than to use strings. Otherwise there will always have annoying indirection, since we can't actually multiply strings together. For the output:
+FreeGroup: Class <code>FreeGroup</code> will be used to have create a Free Group. The input API of the FreeGroup will be only either a positive integer or `infinity`. Since the FreeGroup can also have infinite order. Though <code>GAP</code> also uses string based API s like <code>FreeGroup( "a", "b" )</code> though that should not be used in SymPy since, it is better to create a GroupSymbol object, than to use strings. Otherwise there will always have annoying indirection, since we can not actually multiply strings together. For the output:
 
 ```
 >>> f = FreeGroup( 4 )
@@ -41,7 +41,7 @@ There will also be a <code>FreeGroupElm</code> class that will represent element
 * One of the key aspects of our implementation will that since GAP was written at a time when memory was an expensive resource, so some good improvements are possible. Some work regarding the implementation of <code>FreeGroup</code> and <code>FreeGroupElm</code> classes is already done by us(with @jksuom) here https://github.com/sympy/sympy/pull/10350 . Though one change is necessary in that PR: The connection between <code>FreeGroup</code> and <code>FreeGroupElm</code> has to be changed. The situation is similar to that in <code>sympy.polys.rings</code>. The class <code>PolyRing</code> has the attribute <code>dtype</code> that points to the corresponding <code>PolyElement</code> and also methods for constructing such elements. There is no <code>__new__</code> in <code>PolyElement</code>.
 
 * <code>Equality</code> of `FreeGroups`: a definition saying that two free groups are equal if they have the same generator set. Meaning of same set of generators: two generator set are same for FpGroup only if 
-For example, would any finite set of objects be acceptable. To see for this, let's see this example from GAP:
+For example, would any finite set of objects be acceptable. To see for this, let us see this example from GAP:
 
 ```
 gap> f := FreeGroup( 2 );;
@@ -50,7 +50,7 @@ gap> h := Group(f.1, g.1);
 Error
 ```
 
-Even this seems reasonable the new group <code>h</code> was made to contain generator of <code>f</code> and <code>g</code> which can't be operated on each other. So the question seems answered.
+Even this seems reasonable the new group <code>h</code> was made to contain generator of <code>f</code> and <code>g</code> which can not be operated on each other. So the question seems answered.
 
 '''Making FactorFpGroup'''
 
@@ -114,7 +114,7 @@ False
 
 Equality checking of any elements of FpGroup? How to do this?
 
-First of all don't go straight into the execution of algorithm, since there are certain mathematical method which can be used to check whether the group has infinite order.
+First of all don not go straight into the execution of algorithm, since there are certain mathematical method which can be used to check whether the group has infinite order.
 
 '''Ways to check (for infinite order of group)'''
 
@@ -143,7 +143,7 @@ True
 
 API 1 seems way more intuitive that API 2
 
-Now for equality of <code>FpGroup's</code> since the <code>Groups</code> are abstract objects even if they are constructed from same FreeGroup and relators.
+Now for equality of <code>FpGroup s</code> since the <code>Groups</code> are abstract objects even if they are constructed from same FreeGroup and relators.
 they should be different the same is true for FreeGroup
 
 Example
@@ -196,18 +196,54 @@ f1^1000      # this takes about 4 seconds to complete
 
 '''Group class'''
 
-These type of improvements are possible in Python.
-
+Implementation idea is there in [[this gist|https://gist.github.com/jksuom/65ab555553fe35e31764]] made by Prof. Kalevi
 
 '''Representing Coset'''
 
-''API'': RightCoset( H, x ) where <code>H</code> is a group and <code>x</code> is an element of a larger group <code>G</code>. There will be methods in this class for operating upon it as a whole, like <code>CosetDecomposition</code>. This is class will represent any general Coset not just for FpGroup. GAP doesn't have any <code>LeftCoset</code> method.
+''API'': RightCoset( H, x ) where <code>H</code> is a group and <code>x</code> is an element of a larger group <code>G</code>. There will be methods in this class for operating upon it as a whole, like <code>CosetDecomposition</code>. This is class will represent any general Coset not just for FpGroup. GAP does not have any <code>LeftCoset</code> method.
 
 <code>DoubleCoset</code> method will also be created to make a double coset. ''API'': <code>DoubleCoset( U_1, g, U_2 )</code>
 
+=== Work on Magma ===
+
+'''How to implement SetGeneratorsOfMagma?''' <-- Answer this question
+
 === Work on Semigroups and Monoids ===
 
-Similar to the implementation of <code>FreeGroup</code>, the <code>FreeSemiGroup</code> would be created for Free SemiGroup, the caveats of implementation of FreeSemiGroup wouldn't be much different from FreeGroup. Same will be the case with the methods assosciated with it.
+'''Monoid'''
+
+SemiGroup and Monoids are almost the same (since they are studied together in Semi Group theory). Use <code>MagmaWithOne</code> and <code>IsAssosciative</code>, to check whether it is infact a <code>Monoid</code>. While the same thing in <code>SemiGroup</code> is checked with <code>Magma</code> and <code>IsAssosciative</code> whether it a <code>SemiGroup</code>.
+
+'''SemiGroup'''
+
+<code>class SemiGroup( Basic ):</code>
+''API'': <code>SemiGroup( gens )</code> where <code>gens</code> is a homogeneous list of elements, may be of integers, or permutations, matrices ...
+
+* A subclass of <code>Basic</code>
+
+* Should we keep a check whether the entered elements are infact "Assosciative" under the operation?
+
+* <code>SemiGroupByGenerators</code> method of <code>SemiGroup</code> which will do the calling to the <code>SetGensOfMagma</code> (since SemiGroup, Monoids are derived from Magmas with some specifically defined properties).
+
+* Regarding SemiGroup there will be methods to check its behavior like: <code>IsRegularSemiGroup</code>, <code>IsRegularSemiGrpElm</code>, <code>IsSimpleSemiGrp</code>, <code>IsZeroGrp</code>, <code>IsZeroSimpleSemiGrp</code> etc.
+
+* The semigroup similar to the groups will have <code>Subsemigroup</code>
+
+* <code>AsSemiGrp( G )</code> method will try to convert the underlying group <code>G</code> into a SemiGroup, and if the operation fails then TypeError is raised.
+
+```
+>>> s = SemiGroup( [1,2,3] )
+>>> s
+<semigroup with 4 generators>
+>>> f = Subsemigroup( s, [1] )
+>>> f
+<semigroup with 1 generator>
+>>> IsSemigroup( f )
+True
+
+```
+
+Similar to the implementation of <code>FreeGroup</code>, the <code>FreeSemiGroup</code> would be created for Free SemiGroup, the caveats of implementation of FreeSemiGroup would not be much different from FreeGroup. Same will be the case with the methods assosciated with it.
 
 '''Free Abelian Group'''
 
@@ -218,7 +254,7 @@ For constructing Free Abelian Group, its input API same as that of Free Group.
 
 === Coset Enumeration ===
 
-(Detailed treatment of both theoretical and practical aspects of coset enumeration is there in Charles Sims' book on computation with finitely presented groups [Sim94])
+(Detailed treatment of both theoretical and practical aspects of coset enumeration is there in Charles Sims book on computation with finitely presented groups [Sim94])
 
 Even the simplest versions of coset enumeration seems rather complicated. For checking whether G is finite or non-finite or G is trivial or non-trivial, this algorithm can be semi-decidable algorithm i.e the algorithm terminates only when we know that group <code>G</code> is actually having Finite index under the subgroup <code>H</code>. Though the algorithm may also take large amount time since of relatively "large" group. The FGA package of GAP uses the version called "extended coset enumeration".
 
@@ -244,15 +280,13 @@ This method will return the coset table of the finitely presented group G on the
 The main internal function `CosetTableGensRels` will generate the Coset Table with input parameters `f_gens`, `g_rels`, 
 `StandardizeTable` method for calculating the 
 
-
 == Knuth Bendix == (Mentioned in 52.6 in GAP manual)
 
-Return the rewriting system corresponding to the finitely presented group. This rewriting system can be used to reduce words with respect to the relations. This algorithm is somewhat similar to Buchberger's algorithm for computing Gröbner bases, which has already been implemented in SymPy.
+Return the rewriting system corresponding to the finitely presented group. This rewriting system can be used to reduce words with respect to the relations. This algorithm is somewhat similar to Buchbergers algorithm for computing Gröbner bases, which has already been implemented in SymPy.
 
 == Testing ==
 
-The GAP software provides powerful tools for analyzing groups, so it won't be very hard to verify the correctness of the code with some fairly sophisticated examples. Also documentation of Magma can be helpful in seeing the functionality.
-
+The GAP software provides powerful tools for analyzing groups, so it would not be very hard to verify the correctness of the code with some fairly sophisticated examples. Also documentation of Magma can be helpful in seeing the functionality.
 
 == Proposed Timeline ==
 
@@ -262,8 +296,7 @@ Community Bonding Period (22 April - 22 May). My vacations will start from 9th M
 
 * First complete the [[Pull Request on FreeGroup|https://github.com/sympy/sympy/pull/10350]], by taking into consideration some of the discussions in the private channel https://gitter.im/gxyd/group_theory_implementation . It includes things like changing the connection between `FreeGroup` and `FreeGroupElm` classes by something similar to the relation between `Poly` and `PolyElement` in `sympy.polys.rings`.
 
-Though it wouldn't take much time implementing these remaining methods, in this period we would also forsee what notations should be used. Since the rest of whole implementation of all different representations of Groups would ultimately depend upon this.
-
+Though it would not take much time implementing these remaining methods, in this period we would also forsee what notations should be used. Since the rest of whole implementation of all different representations of Groups would ultimately depend upon this.
 
 === Week 3, 4 (June 6th - 20th) ===
 
@@ -281,13 +314,13 @@ Testing
 
 == How do i fit in ==
 
-I have been working with SymPy for quite sometime now (almost a year now). I'm very much familiar with the things that require my attention and to what extent in SymPy. I feel i have the mathematical background for the project, since i have already taken a basic course in Abstract Algebra (we were taught using I N Herstien). Also after that i started reading the `Rotman JJ` book (which is a little more advanced). More positive point being i already have spent quite sometime trying to implement the some of the PR's for FpGroup in SymPy though they have not been merged since i could not get enough time during my ongoing college semester and i want to take GSoC as an opportunity to get all that work done in the coming summers.
+I have been working with SymPy for quite sometime now (almost a year now). I am very much familiar with the things that require my attention and to what extent in SymPy. I feel i have the mathematical background for the project, since i have already taken a basic course in Abstract Algebra (we were taught using I N Herstien). Also after that i started reading the `Rotman JJ` book (which is a little more advanced). More positive point being i already have spent quite sometime trying to implement the some of the PRs for FpGroup in SymPy though they have not been merged since i could not get enough time during my ongoing college semester and i want to take GSoC as an opportunity to get all that work done in the coming summers.
 
 Though there may be some loose ends, it may be hard to explain the ideas without getting too deeply involved in the implementation. since getting very strictly to the point implementation of complicated algorithms like Todd Coxeter Algorithm is not easy. Though these gaps can be filled in since i can use the community boding period to look deeply into the implementation of the algorithms.
 
 == Notes ==
 
-I have no major plans for summer and i will contribute full time 40 - 50 hours a week. My college restart in mid July but I will still be able to contribute full time since there will be no exams or tests.
+I have got no major plans for summer and i will contribute full time 40 - 50 hours a week. My college restart in mid July but I will still be able to contribute full time since there will be no exams or tests.
 
 = Relevant Discussions and References =
 
@@ -299,7 +332,7 @@ I have no major plans for summer and i will contribute full time 40 - 50 hours a
 
 4. [[2012 Google Groups Alexandar Makelov Proposal Discussion|https://groups.google.com/forum/#!topic/sympy/mZ8K013YWZQ]]
 
-5. [[why this? -- Since the project initially stated that he would implement Finite and Finitely Presented Groups, though later diverged towards only Permutation Groups and it's algorithms|https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Aleksandar-Makelov:-Group-theory]]
+5. [[why this? -- Since the project initially stated that he would implement Finite and Finitely Presented Groups, though later diverged towards only Permutation Groups and it s algorithms|https://github.com/sympy/sympy/wiki/GSoC-2012-Application-Aleksandar-Makelov:-Group-theory]]
 
 6. [[GAP FGA Manual|http://www.gap-system.org/Manuals/pkg/fga/doc/manual.pdf]]
 

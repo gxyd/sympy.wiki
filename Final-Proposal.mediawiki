@@ -170,15 +170,16 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 * ('''Closed''') <code>zeta(x) for (Re(x) - 1) nonzero is Finite</code> [https://github.com/sympy/sympy/pull/10479 #10479]
 
 * ('''Unmerged''') <code>[WIP] singularities functions returns exp, log singularities</code> [https://github.com/sympy/sympy/pull/10495 #10495]
+
 = The Project =
 
 == The Problem and Motivations ==
 
-It would be awesome to have a Group Theory module. Presently only Combinatorics module has been implemented in SymPy, which is fairly well developed(though some changes can still be made). I also looked at the [[GAP software|http://gap-system.org/]] for some inspiration. They have the most powerful group theory software. My intention is to create a module for computation with Finite Groups and Finitely Presented Groups. I will focus upon "How to represent the Finitely Presented Groups, Free Groups, SemiGroup, Monoids and their related Groups"?, "How to represent the elements of respective Groups?", and if respective groups of infinite order are there, then "How to deal with those groups?" and the respective algorithms for the computation of "Normailizers", "Centeralizer", "Center", "Order", "Subgroups", "Orbit" etc.
+It would be awesome to have a Group Theory module. Presently only Combinatorics module has been implemented in SymPy, which is fairly well developed(though some changes can still be made). I also looked at the [[GAP software|http://gap-system.org]] for some inspiration. They have the most powerful group theory software. My intention is to create a module for computation with Finite Groups and Finitely Presented Groups. I will focus upon "How to represent the Finitely Presented Groups, Free Groups, SemiGroup, Monoids and their related Groups"?, "How to represent the elements of respective Groups?", and if respective groups of infinite order are there, then "How to deal with those groups?" and the respective algorithms for the computation of "Normailizers", "Centeralizer", "Center", "Order", "Subgroups", "Orbit" etc.
 
 Though all Finite Groups are isomporphic to the permutation groups, but there are also other presentations of groups which we can make use of to represent infinite groups. Most computational questions about finitely presented groups are semi-decidable.
 
-In the previous semester i had a basic course on Abstract Algebra, in which we were taught beginning with generalized groups and then introduced to Permutation Groups from Topics in Algebra by I. N. Herstien. I somehow came across FreeGroups and started reading about it and i could relate it to some of the topics in Finite Automata. Looking at the FreeGroups led me to FpGroups. I looked at the GAP software, which is open source and written in C, but i didn not like it since of it is not as fast as it can be (may be since it was written a while back in 1990 s, when memory was an expensive resource). I realised the computations in even the "small" (i.e small order) FpGroup is difficult to do manually. Also i have been using SymPy for almost 1 year now, so i think adding its functionality to it would be good to SymPy and Python world in general. On the way i came across Magma software, i enjoyed reading its documentation (i haven't used it). Alas! it's a proprietary software.
+In the previous semester i had a basic course on Abstract Algebra, in which we were taught beginning with generalized groups and then introduced to Permutation Groups from Topics in Algebra by I. N. Herstien. I somehow came across FreeGroups and started reading about it and i could relate it to some of the topics in Finite Automata. Looking at the FreeGroups led me to FpGroups. I looked at the GAP software, which is open source and written in C, but i didn not like it since of it is not as fast as it can be (may be since it was written a while back in 1990 s, when memory was an expensive resource). I realised the computations in even the "small" (i.e small order) FpGroup is difficult to do manually. Also i have been contributing to SymPy for almost 1 year now, so i think adding its functionality to it would be good to SymPy and Python world in general. On the way i came across Magma software, i enjoyed reading its documentation (i haven't used it). Alas! it's a proprietary software, so i would like to add that functionality that i could use in further studies.
 
 == Implementation Details ==
 
@@ -246,7 +247,7 @@ Defined here "what will be the order for small group". We will have to decide up
 
 Exaplain it here [47.2.3 GAP manual]
 
-'''Order'''
+'''Order''' (Universal class)
 
 
 2. The construction of particular types of quotient groups: abelian quotient, p-quotient, nilpotent quotient and soluble quotient.
@@ -291,8 +292,6 @@ First of all don not go straight into the execution of algorithm, since there ar
 '''Ways to check (for infinite order of group)'''
 
 * If the free group has <code>n</code> generators assosciated with fpgroup, and the "number of relators < n" then the fpgroup has infinite order.
-
-Normal form ??
 
 Algorithms that are used in this regard include:
 If the FpGroup is known to be of finite order then use the faithful permutation representation by a bounded Todd-Coxeter. If this fails, a Knuth-Bendix[3] is attempted and the words are compared via their normal form. <------ what is normal form here?
@@ -424,6 +423,33 @@ A confluent term rewriting system is required to perform this operation of equal
 
 For constructing Free Abelian Group, its input API same as that of Free Group.
 
+'''Example of FpGroup: [[FibonacciGroup|http://groupprops.subwiki.org/wiki/Fibonacci_group]]'''
+
+```
+class FibonacciGroup(Basic):
+    is_group = True
+    def __new__(cls, *args):
+        if len(arg) == 1:
+            r = 2
+            n = arg[0]
+        else:
+            r = arg[0]
+            n = arg[1]
+        f = FreeGroup(n)
+        gens = GeneratorsOfGroup(f)
+        rels = list(range(n), i-> Product([0..r-1], j-> gens[((i+j-1)mod n)+1])/gens[((i+r-1)mod n)+1])
+        return f / set([rels])
+    
+    def order(self):
+        if self.args[0] == 2:
+            p = self.args[1]
+            if p not in (1, 2, 3, 5, 7):
+                return S.Infinity
+        else:
+            return Order(self)
+```
+
+
 === Finitely Presented Abelian Groups ===
 
 
@@ -454,26 +480,51 @@ This method will return the coset table of the finitely presented group G on the
 
 The main internal function <code>CosetTableGensRels</code> will generate the Coset Table with input parameters <code>f_gens</code>, <code>g_rels</code>, <code>StandardizeTable</code> method for calculating the 
 
+=== Rewriting System ===
+
+'''.rewriting_system''' method
+
+The method will return rewriting system corresponding to the FpGroup. It can be used to used to reduce the elements of word (uniquely if it is confluent).
+
+```
+>>> f = FreeGroup(2)
+>>> a = f[0]
+>>> b = f[1]
+>>> G = f / set([a**2, b**3, (a*b/a)**3, b*a*b*a])
+>>> k = G.rewriting_system()
+>>> k
+Rewriting system of Finitely presented group < a, b | a**2, b**3, a*b**3*a**-1, (b*a)**2 >
+with rules: a**2    --->    1; b**3    --->    1; (b*a)**2    --->    1; a*b**3*a**-1    --->    1
+
+>>> G([1,1,2,2,2])
+a**2*b**3
+>>> k.reduce(G([1, 1, 2, 2, 2]))
+1
+>>> k.reduce(G([2, 2, 1]))
+b^2*a
+>>> k.make_confluent()
+>>> k.reduce(G([2, 2, 1]))
+a*b
+```
+
 === Knuth Bendix === (Mentioned in 52.6 in GAP manual)
 
 Return the rewriting system corresponding to the finitely presented group. This rewriting system can be used to reduce words with respect to the relations. This algorithm is somewhat similar to Buchbergers algorithm for computing Gröbner bases, which has already been implemented in SymPy.
 
 === Reidemeister-Schreier Algorithm ===
 
-The reduced Reidemeister-Schreier algorithm is used to compute a presentation of a subgroup of an FpGroup.
-The implementation by Havas of the Reidemeister-Schreier algorithm for computing and simplifying a presentation of a subgroup of finite index in a finitely presented group;
+The reduced Reidemeister-Schreier algorithm is used to compute a presentation of a subgroup of an FpGroup. The implementation by Havas of the Reidemeister-Schreier algorithm for computing and simplifying a presentation of a subgroup of finite index in a finitely presented group.
 
 Steps involved in setting up Reidemeister Algorithm:
 
-* Set up Coset Table:
-Given: <code>G = <g_1, g_2, ... , g_n | R_1 = R_2 = ... = R_m = e></code> with <code>H = <h_1, h_2, ... , h_p></code> the coset table of <code>H</code> in <code>G</code> using Todd-Coxeter Algorithm.
+* Set up Coset Table: Given <code>G = <g_1, g_2, ... , g_n | R_1 = R_2 = ... = R_m = e></code> with <code>H = <h_1, h_2, ... , h_p></code> the coset table of <code>H</code> in <code>G</code> using Todd-Coxeter Algorithm.
 * Compute Coset Representative:
 * Computer Schreier Generators
 * Computer Reidemeister Relators
 * Eliminate redundant generator
 * Simplify the presentation: There are various techniques for simplification.
 
-'''Reidemeister-Schreier Abelianised'''
+'''Reidemeister-Schreier Abelianised:'''
 For abelian subgroups of a group, it is better to perform another version of the algorithm abelianize, in which each relator is abelianized at each stage of the computation, and this greatly simplifies the ensuing presentation.
 
 '''Data Structure'''

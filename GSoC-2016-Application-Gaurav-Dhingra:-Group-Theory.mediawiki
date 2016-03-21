@@ -282,26 +282,51 @@ This method will return the coset table of the finitely presented group G on the
 
 The main internal function <code>CosetTableGensRels</code> will generate the Coset Table with input parameters <code>f_gens</code>, <code>g_rels</code>, <code>StandardizeTable</code> method for calculating the 
 
+=== Rewriting System ===
+
+'''.rewriting_system''' method
+
+The method will return rewriting system corresponding to the FpGroup. It can be used to used to reduce the elements of word (uniquely if it is confluent).
+
+```
+>>> f = FreeGroup(2)
+>>> a = f[0]
+>>> b = f[1]
+>>> G = f / set([a**2, b**3, (a*b/a)**3, b*a*b*a])
+>>> k = G.rewriting_system()
+>>> k
+Rewriting system of Finitely presented group < a, b | a**2, b**3, a*b**3*a**-1, (b*a)**2 >
+with rules: a**2    --->    1; b**3    --->    1; (b*a)**2    --->    1; a*b**3*a**-1    --->    1
+
+>>> G([1,1,2,2,2])
+a**2*b**3
+>>> k.reduce(G([1, 1, 2, 2, 2]))
+1
+>>> k.reduce(G([2, 2, 1]))
+b^2*a
+>>> k.make_confluent()
+>>> k.reduce(G([2, 2, 1]))
+a*b
+```
+
 === Knuth Bendix === (Mentioned in 52.6 in GAP manual)
 
 Return the rewriting system corresponding to the finitely presented group. This rewriting system can be used to reduce words with respect to the relations. This algorithm is somewhat similar to Buchbergers algorithm for computing Gröbner bases, which has already been implemented in SymPy.
 
 === Reidemeister-Schreier Algorithm ===
 
-The reduced Reidemeister-Schreier algorithm is used to compute a presentation of a subgroup of an FpGroup.
-The implementation by Havas of the Reidemeister-Schreier algorithm for computing and simplifying a presentation of a subgroup of finite index in a finitely presented group;
+The reduced Reidemeister-Schreier algorithm is used to compute a presentation of a subgroup of an FpGroup. The implementation by Havas of the Reidemeister-Schreier algorithm for computing and simplifying a presentation of a subgroup of finite index in a finitely presented group.
 
 Steps involved in setting up Reidemeister Algorithm:
 
-* Set up Coset Table:
-Given: <code>G = <g_1, g_2, ... , g_n | R_1 = R_2 = ... = R_m = e></code> with <code>H = <h_1, h_2, ... , h_p></code> the coset table of <code>H</code> in <code>G</code> using Todd-Coxeter Algorithm.
+* Set up Coset Table: Given <code>G = <g_1, g_2, ... , g_n | R_1 = R_2 = ... = R_m = e></code> with <code>H = <h_1, h_2, ... , h_p></code> the coset table of <code>H</code> in <code>G</code> using Todd-Coxeter Algorithm.
 * Compute Coset Representative:
 * Computer Schreier Generators
 * Computer Reidemeister Relators
 * Eliminate redundant generator
 * Simplify the presentation: There are various techniques for simplification.
 
-'''Reidemeister-Schreier Abelianised'''
+'''Reidemeister-Schreier Abelianised:'''
 For abelian subgroups of a group, it is better to perform another version of the algorithm abelianize, in which each relator is abelianized at each stage of the computation, and this greatly simplifies the ensuing presentation.
 
 '''Data Structure'''

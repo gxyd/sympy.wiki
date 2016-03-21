@@ -125,7 +125,7 @@ Normal form ??
 Algorithms that are used in this regard include:
 If the FpGroup is known to be of finite order then use the faithful permutation representation by a bounded Todd-Coxeter. If this fails, a Knuth-Bendix[3] is attempted and the words are compared via their normal form. <------ what is normal form here?
 
-==== Notation used for checking the equality ====
+=== Notation used for checking the equality ===
 
 It can be sort of a debate if we want to use <code>==</code> for checking structural equality or mathematical equality my opinion: We should go with <code>==</code> refering to mathematical equality since checking the structural equality if not much of a use in the case of Groups. Since defining mathematical equality is to be done anyway since that is a fundamental operation in Group Theory. Now if we don not define the mathematical equality using <code>==</code> then other methods like <code>.equals</code> will have to be used that don not seem to be good from the user point of view.
 

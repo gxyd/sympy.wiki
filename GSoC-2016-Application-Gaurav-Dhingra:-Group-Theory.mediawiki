@@ -252,6 +252,33 @@ A confluent term rewriting system is required to perform this operation of equal
 
 For constructing Free Abelian Group, its input API same as that of Free Group.
 
+'''Example of FpGroup [[FibonacciGroup|http://groupprops.subwiki.org/wiki/Fibonacci_group]]'''
+
+```
+class FibonacciGroup(Basic):
+    is_group = True
+    def __new__(cls, *args):
+        if len(arg) == 1:
+            r = 2
+            n = arg[0]
+        else:
+            r = arg[0]
+            n = arg[1]
+        f = FreeGroup(n)
+        gens = GeneratorsOfGroup(f)
+        rels = list(range(n), i-> Product([0..r-1], j-> gens[((i+j-1)mod n)+1])/gens[((i+r-1)mod n)+1])
+        return f / set([rels])
+    
+    def order(self):
+        if self.args[0] == 2:
+            p = self.args[1]
+            if p not in (1, 2, 3, 5, 7):
+                return S.Infinity
+        else:
+            return Order(self)
+```
+
+
 === Finitely Presented Abelian Groups ===
 
 

@@ -296,6 +296,15 @@ Return the rewriting system corresponding to the finitely presented group. This 
 The reduced Reidemeister-Schreier algorithm is used to compute a presentation of a subgroup of an FpGroup.
 The implementation by Havas of the Reidemeister-Schreier algorithm for computing and simplifying a presentation of a subgroup of finite index in a finitely presented group;
 
+Setps involved in setting up Reidemeister Algorithm:
+
+* Set up Coset Table
+* Compute Coset Representative
+* Computer Schreier Generators
+* Computer Reidemeister Relators
+* Eliminate redundant generator
+* Simplify the presentation: There are various techniques for simplification
+
 == Testing ==
 
 The GAP software provides powerful tools for analyzing groups, so it would not be very hard to verify the correctness of the code with some fairly sophisticated examples. Also documentation of Magma can be helpful in seeing the functionality.

@@ -170,7 +170,6 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 * ('''Closed''') <code>zeta(x) for (Re(x) - 1) nonzero is Finite</code> [https://github.com/sympy/sympy/pull/10479 #10479]
 
 * ('''Unmerged''') <code>[WIP] singularities functions returns exp, log singularities</code> [https://github.com/sympy/sympy/pull/10495 #10495]
-
 = The Project =
 
 == The Problem and Motivations ==
@@ -298,7 +297,7 @@ Normal form ??
 Algorithms that are used in this regard include:
 If the FpGroup is known to be of finite order then use the faithful permutation representation by a bounded Todd-Coxeter. If this fails, a Knuth-Bendix[3] is attempted and the words are compared via their normal form. <------ what is normal form here?
 
-==== Notation used for checking the equality ====
+=== Notation used for checking the equality ===
 
 It can be sort of a debate if we want to use <code>==</code> for checking structural equality or mathematical equality my opinion: We should go with <code>==</code> refering to mathematical equality since checking the structural equality if not much of a use in the case of Groups. Since defining mathematical equality is to be done anyway since that is a fundamental operation in Group Theory. Now if we don not define the mathematical equality using <code>==</code> then other methods like <code>.equals</code> will have to be used that don not seem to be good from the user point of view.
 
@@ -393,15 +392,10 @@ SemiGroup and Monoids are almost the same (since they are studied together in Se
 ''API'': <code>SemiGroup( gens )</code> where <code>gens</code> is a homogeneous list of elements, may be of integers, or permutations, matrices ...
 
 * A subclass of <code>Basic</code>
-
 * Should we keep a check whether the entered elements are infact "Assosciative" under the operation?
-
 * <code>SemiGroupByGenerators</code> method of <code>SemiGroup</code> which will do the calling to the <code>SetGensOfMagma</code> (since SemiGroup, Monoids are derived from Magmas with some specifically defined properties).
-
 * Regarding SemiGroup there will be methods to check its behavior like: <code>IsRegularSemiGroup</code>, <code>IsRegularSemiGrpElm</code>, <code>IsSimpleSemiGrp</code>, <code>IsZeroGrp</code>, <code>IsZeroSimpleSemiGrp</code> etc.
-
 * The semigroup similar to the groups will have <code>Subsemigroup</code>
-
 * <code>AsSemiGrp( G )</code> method will try to convert the underlying group <code>G</code> into a SemiGroup, and if the operation fails then TypeError is raised.
 
 ```
@@ -469,6 +463,21 @@ Return the rewriting system corresponding to the finitely presented group. This 
 The reduced Reidemeister-Schreier algorithm is used to compute a presentation of a subgroup of an FpGroup.
 The implementation by Havas of the Reidemeister-Schreier algorithm for computing and simplifying a presentation of a subgroup of finite index in a finitely presented group;
 
+Steps involved in setting up Reidemeister Algorithm:
+
+* Set up Coset Table:
+Given: <code>G = <g_1, g_2, ... , g_n | R_1 = R_2 = ... = R_m = e></code> with <code>H = <h_1, h_2, ... , h_p></code> the coset table of <code>H</code> in <code>G</code> using Todd-Coxeter Algorithm.
+* Compute Coset Representative:
+* Computer Schreier Generators
+* Computer Reidemeister Relators
+* Eliminate redundant generator
+* Simplify the presentation: There are various techniques for simplification.
+
+'''Reidemeister-Schreier Abelianised'''
+For abelian subgroups of a group, it is better to perform another version of the algorithm abelianize, in which each relator is abelianized at each stage of the computation, and this greatly simplifies the ensuing presentation.
+
+'''Data Structure'''
+
 == Testing ==
 
 The GAP software provides powerful tools for analyzing groups, so it would not be very hard to verify the correctness of the code with some fairly sophisticated examples. Also documentation of Magma can be helpful in seeing the functionality.
@@ -501,7 +510,7 @@ Knuth Bendix Rewriting System for checking the equality of elements of FreeSemiG
 
 * Implement Reidemesteir Schreier method using the paper http://staff.itee.uq.edu.au/havas/1974h.pdf by George Havas.
 
-== How do i fit in ==
+== How do i fit in? ==
 
 I have been working with SymPy for quite sometime now (almost a year now). I am very much familiar with the things that require my attention and to what extent in SymPy. I feel i have the mathematical background for the project, since i have already taken a basic course in Abstract Algebra (we were taught using I N Herstien). Also after that i started reading the "Rotman JJ" book (which is a little more advanced). More positive point being i already have spent quite sometime trying to implement the some of the PRs for FpGroup in SymPy though they have not been merged since i could not get enough time during my ongoing college semester and i want to take GSoC as an opportunity to get all that work done in the coming summers.
 

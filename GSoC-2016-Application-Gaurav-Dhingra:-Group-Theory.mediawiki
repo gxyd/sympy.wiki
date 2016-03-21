@@ -220,15 +220,10 @@ SemiGroup and Monoids are almost the same (since they are studied together in Se
 ''API'': <code>SemiGroup( gens )</code> where <code>gens</code> is a homogeneous list of elements, may be of integers, or permutations, matrices ...
 
 * A subclass of <code>Basic</code>
-
 * Should we keep a check whether the entered elements are infact "Assosciative" under the operation?
-
 * <code>SemiGroupByGenerators</code> method of <code>SemiGroup</code> which will do the calling to the <code>SetGensOfMagma</code> (since SemiGroup, Monoids are derived from Magmas with some specifically defined properties).
-
 * Regarding SemiGroup there will be methods to check its behavior like: <code>IsRegularSemiGroup</code>, <code>IsRegularSemiGrpElm</code>, <code>IsSimpleSemiGrp</code>, <code>IsZeroGrp</code>, <code>IsZeroSimpleSemiGrp</code> etc.
-
 * The semigroup similar to the groups will have <code>Subsemigroup</code>
-
 * <code>AsSemiGrp( G )</code> method will try to convert the underlying group <code>G</code> into a SemiGroup, and if the operation fails then TypeError is raised.
 
 ```
@@ -296,14 +291,20 @@ Return the rewriting system corresponding to the finitely presented group. This 
 The reduced Reidemeister-Schreier algorithm is used to compute a presentation of a subgroup of an FpGroup.
 The implementation by Havas of the Reidemeister-Schreier algorithm for computing and simplifying a presentation of a subgroup of finite index in a finitely presented group;
 
-Setps involved in setting up Reidemeister Algorithm:
+Steps involved in setting up Reidemeister Algorithm:
 
-* Set up Coset Table
-* Compute Coset Representative
+* Set up Coset Table:
+Given: <code>G = <g_1, g_2, ... , g_n | R_1 = R_2 = ... = R_m = e></code> with <code>H = <h_1, h_2, ... , h_p></code> the coset table of <code>H</code> in <code>G</code> using Todd-Coxeter Algorithm.
+* Compute Coset Representative:
 * Computer Schreier Generators
 * Computer Reidemeister Relators
 * Eliminate redundant generator
-* Simplify the presentation: There are various techniques for simplification
+* Simplify the presentation: There are various techniques for simplification.
+
+'''Reidemeister-Schreier Abelianised'''
+For abelian subgroups of a group, it is better to perform another version of the algorithm abelianize, in which each relator is abelianized at each stage of the computation, and this greatly simplifies the ensuing presentation.
+
+'''Data Structure'''
 
 == Testing ==
 

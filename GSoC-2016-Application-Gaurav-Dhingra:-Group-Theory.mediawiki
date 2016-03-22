@@ -18,7 +18,7 @@ The project can be divided into 3 parts:
 
 #Rewriting Systems and Knuth Bendix Completion procedure for strings, Reidemeister-Schreier algorithm.
 
-=== Approcach ===
+=== Approach ===
 
 "Bottom up" or "parallel" approach will be used for the implementation of classes of different groups. Like the implementation of <code>FreeGroup</code> and <code>Group</code> classs would not effect other.
 
@@ -282,7 +282,9 @@ class FibonacciGroup(Basic):
 
 (Detailed treatment of both theoretical and practical aspects of coset enumeration is there in Charles Sims book on computation with finitely presented groups [Sim94])
 
-Even the simplest versions of coset enumeration seems rather complicated. For checking whether G is finite or non-finite or G is trivial or non-trivial, this algorithm can be semi-decidable algorithm i.e the algorithm terminates only when we know that group <code>G</code> is actually having Finite index under the subgroup <code>H</code>. Though the algorithm may also take large amount time since of relatively "large" group. The FGA package of GAP uses the version called "extended coset enumeration".
+* Even the simplest versions of coset enumeration seems rather complicated. For checking whether G is finite or non-finite or G is trivial or non-trivial, this algorithm can be semi-decidable algorithm i.e the algorithm terminates only when we know that group <code>G</code> is actually having Finite index under the subgroup <code>H</code>. Though the algorithm may also take large amount time since of relatively "large" group. The FGA package of GAP uses the version called "extended coset enumeration".
+
+* A prominent variation of coset-enumeration is Low-Index algorithm, implement it from cgt-notes (by Alexndar Hulpke).
 
 '''Coset Table (using Todd Coxeter Algorithm)'''
 
@@ -303,7 +305,7 @@ This method will return the coset table of the finitely presented group G on the
 
 '''Standardize Coset Table'''
 
-The main internal function <code>CosetTableGensRels</code> will generate the Coset Table with input parameters <code>f_gens</code>, <code>g_rels</code>, <code>StandardizeTable</code> method for calculating the 
+The main internal function <code>CosetTableGensRels</code> will generate the Coset Table with input parameters <code>f_gens</code>, <code>g_rels</code>, <code>StandardizeTable</code> method using what?? (Can do this using Matrix manipulation or 
 
 === Rewriting System ===
 
@@ -374,7 +376,10 @@ Community Bonding Period (22 April - 22 May). My vacations will start from 9th M
 === Week 5, 6, 7, 8, 9 (June 20th - July 25th) ===
 
 * The implementation of Todd-Coxeter would be a major task and a good basis for other operations. Probably that could be a large part of a GSoC job, since a large number of methods would depend upon it, this will the most tricky and interesting part of GSoC period as well.
+* Implement the low-index algorithm of Coset-Enumeration.
 * Testing will be done in this period, majorly with the use of GAP software.
+* Merge the PR of Group, FreeGroup, FpGroup.
+* Implement Tietze Transformation (it can time defying to include it)
 
 === Week 10, 11 (July 25th - August 8th) ===
 
@@ -385,6 +390,7 @@ Community Bonding Period (22 April - 22 May). My vacations will start from 9th M
 
 * Implement Reidemesteir Schreier method using the paper http://staff.itee.uq.edu.au/havas/1974h.pdf by George Havas.
 * Complete any task if remaining.
+* Removing Bugs
 
 == How do i fit in? ==
 

@@ -2,7 +2,11 @@
 
 == The Problem and Motivations ==
 
-It would be awesome to have a Group Theory module. Presently only Combinatorics module has been implemented in SymPy, which is fairly well developed(though some changes can still be made). I also looked at the [[GAP software|http://gap-system.org]] for some inspiration. They have the most powerful group theory software. My intention is to create a module for computation with Finite Groups and Finitely Presented Groups. I will focus upon "How to represent the Finitely Presented Groups, Free Groups, SemiGroup, Monoids and their related Groups?", "How to represent the elements of respective Groups?", and if respective groups of infinite order are there, then "How to deal with those groups?" and the respective algorithms for the computation of "Normailizers", "Centeralizer", "Center", "Order", "Subgroups", "Orbit" etc.
+It would be awesome to have a Group Theory module. Presently only Combinatorics module has been implemented in SymPy, which is fairly well developed(though some changes can still be made). I also looked at the [[GAP software|http://gap-system.org]] for some inspiration. They have the most powerful group theory software. My intention is to create a module for computation with Finite Groups and Finitely Presented Groups. I will focus upon:
+* How to represent the Finitely Presented Groups, Free Groups, SemiGroup, Monoids and their related Groups?
+* How to represent the elements of respective Groups?
+* If respective groups of infinite order are there, then How to deal with those groups?
+* Respective algorithms for the computation of "Normailizers", "Centeralizer", "Center", "Order", "Subgroups", "Orbit" etc.
 
 Though all Finite Groups are isomporphic to the permutation groups, but there are also other presentations of groups which we can make use of to represent infinite groups. Most computational questions about finitely presented groups are semi-decidable.
 
@@ -152,7 +156,6 @@ Example
 >>> g2 = f/[f[0]^2, f[1]^3, (f[0]f[1])^5];
 >>> g1 == g2;
 False
-
 ```
 
 Here though <code>g1</code> and <code>g2</code> have the same <code>FreeGroup</code> and <code>relators</code> from which they are constructed the groups <code>g1</code> and <code>g2</code> are different.
@@ -193,7 +196,7 @@ f1^1000      # this takes about 4 seconds to complete
 
 '''Group class'''
 
-Implementation idea is there in [[this gist|https://gist.github.com/jksuom/65ab555553fe35e31764]] made by Prof. Kalevi
+Implementation idea is there in [[this gist|https://gist.github.com/jksuom/65ab555553fe35e31764]] made by Prof. Kalevi. A little similar thing for internal data structure has been in my PR, but i didn't explain in detail. So use the gist file for docstring.
 
 '''Representing Coset'''
 
@@ -287,7 +290,7 @@ class FibonacciGroup(Basic):
 
 * Even the simplest versions of coset enumeration seems rather complicated. For checking whether G is finite or non-finite or G is trivial or non-trivial, this algorithm can be semi-decidable algorithm i.e the algorithm terminates only when we know that group <code>G</code> is actually having Finite index under the subgroup <code>H</code>. Though the algorithm may also take large amount time since of relatively "large" group. The FGA package of GAP uses the version called "extended coset enumeration".
 
-* A prominent variation of coset-enumeration is Low-Index algorithm, implement it from cgt-notes (by Alexndar Hulpke).
+* A prominent variation of coset-enumeration is Low-Index algorithm, implement it from cgt-notes (by Alexandar Hulpke).
 
 '''Coset Table (using Todd Coxeter Algorithm)'''
 
@@ -308,7 +311,7 @@ This method will return the coset table of the finitely presented group G on the
 
 '''Standardize Coset Table'''
 
-The main internal function <code>CosetTableGensRels</code> will generate the Coset Table with input parameters <code>f_gens</code>, <code>g_rels</code>, <code>StandardizeTable</code> method using what?? (Can do this using Matrix manipulation or 
+The main internal function <code>CosetTableGensRels</code> will generate the Coset Table with input parameters <code>f_gens</code>, <code>g_rels</code>, <code>StandardizeTable</code> method using what?? (Can do this using Matrix manipulation or )
 
 === Rewriting System ===
 
@@ -326,7 +329,7 @@ The method will return rewriting system corresponding to the FpGroup. It can be 
 Rewriting system of Finitely presented group < a, b | a**2, b**3, a*b**3*a**-1, (b*a)**2 >
 with rules: a**2    --->    1; b**3    --->    1; (b*a)**2    --->    1; a*b**3*a**-1    --->    1
 
->>> G([1,1,2,2,2])
+>>> G([1, 1, 2, 2, 2])
 a**2*b**3
 >>> k.reduce(G([1, 1, 2, 2, 2]))
 1
@@ -389,7 +392,7 @@ Community Bonding Period (22 April - 22 May). My vacations will start from 9th M
 * Implement Rewriting Systems.
 * Knuth Bendix Rewriting System for checking the equality of elements of FreeSemiGroup, FreeMonoid, FpGroup
 
-=== Week 12, 13 (August 8st - August 23rd) ===
+=== Week 12, 13 (August 8th - August 23rd) ===
 
 * Implement Reidemesteir Schreier method using the paper http://staff.itee.uq.edu.au/havas/1974h.pdf by George Havas.
 * Complete any task if remaining.
@@ -404,7 +407,7 @@ Though there may be some loose ends since it may be hard to explain the ideas in
 
 == Notes ==
 
-I have got no major plans for summer and i will contribute full time 40 - 50 hours a week. My college restart in mid July but I will still be able to contribute full time since there will be no exams or tests. After contributing to the SymPy till now, i feel like i should take up one module and be responsible for the future developments (like done in GAP, they have authors listed in top of modules), so i will chose module of Group Theory. So i "will" stick around for quite sometime even after the summer ends.
+I have got no major plans for summer and i will contribute full time 40 - 50 hours a week. My college restart in mid July but i will still be able to contribute full time since there will be no exams or tests. After contributing to the SymPy till now, i feel like i should take up one module and be responsible for the future developments (like done in GAP, they have authors listed in top of modules), so i will chose module of Group Theory. So i "will" stick around for quite sometime even after the summer ends.
 
 = Relevant Discussions and References =
 

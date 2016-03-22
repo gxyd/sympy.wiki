@@ -225,7 +225,7 @@ SemiGroup and Monoids are almost the same (since they are studied together in Se
 * Regarding SemiGroup there will be methods to check its behavior like: <code>IsRegularSemiGroup</code>, <code>IsRegularSemiGrpElm</code>, <code>IsSimpleSemiGrp</code>, <code>IsZeroGrp</code>, <code>IsZeroSimpleSemiGrp</code> etc.
 * The semigroup similar to the groups will have <code>Subsemigroup</code>
 * <code>AsSemiGrp( G )</code> method will try to convert the underlying group <code>G</code> into a SemiGroup, and if the operation fails then TypeError is raised.
-* CayleyGraph, called with method <code>CayleyGraphSemigrp</code> for semigroup will be important addition: The data structure for this could be a list of lists of points each list will correspond to action of generators of the semigroup on every element in the semigroup. The points will correspond to the elements of the semigroup in sorted order.
+* CayleyGraph, called with method <code>CayleyGraphSemigrp</code> for semigroup. The data structure for this could be a list of lists of points each list will correspond to action of generators of the semigroup on every element in the semigroup. The points will correspond to the elements of the semigroup in sorted order.
 
 ```
 >>> s = SemiGroup( [1,2,3] )
@@ -363,6 +363,24 @@ For abelian subgroups of a group, it is better to perform another version of the
 
 '''Data Structure'''
 
+=== Printing ===
+
+printing of Groups can be divided into 3 parts:
+* With almost no information about the group.
+* Group with known generators but not size.
+* Group with known geneators and known size.
+* Groups with infinite size and generators.
+Example:
+```
+>>> f = FreeGroup(2);
+>>> g = FpGroup(f, set([f[0]^4, f[1]^2, f[0]*f[1]*f[0]*f[1]]))
+>>> g
+<fp group on the generators [ f0, f1 ]>    # normal printing with known generators
+>>> g.order()
+8
+>>> g
+<fp group of order 8 on the generators [ f0, f1 ]>  # normal printing with known size and generators
+```
 == Testing ==
 
 The GAP software provides powerful tools for analyzing groups, so it would not be very hard to verify the correctness of the code with some fairly sophisticated examples. Also documentation of Magma can be helpful in seeing the functionality.

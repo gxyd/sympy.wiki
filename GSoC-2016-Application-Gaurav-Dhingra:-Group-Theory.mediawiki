@@ -30,7 +30,7 @@ We will approach the implementation of groups in a "bottom up" manner instead of
 
 1. The construction of fp-groups in terms of generators and relations.
 
-The methods are similar to inverse finite automata (i have taken a course on Theory of Computation).
+The methods are similar to inverse finite automata in Theory of Computation.
 
 FreeGroup: Class <code>FreeGroup</code> will be used to have create a Free Group. The input API of the FreeGroup will be only either a positive integer or <code>infinity</code>. Since the FreeGroup can also have infinite order. Though <code>GAP</code> also uses string based API s like <code>FreeGroup( "a", "b" )</code> though that should not be used in SymPy since, it is better to create a GroupSymbol object, than to use strings. Otherwise there will always have annoying indirection, since we can not actually multiply strings together. For the output:
 
@@ -160,9 +160,7 @@ Here though <code>g1</code> and <code>g2</code> have the same <code>FreeGroup</c
 === Methods and functions ===
 
 * Centralizer
-
 * Center
-
 * Assosciative words
 
 These words are used to represent elements of <code>FreeGroup</code>, it will be a sequence of elements of <code>A = X U X^-1</code> (union of generator set and inverse). These words can be multiplied (operated) together.
@@ -199,6 +197,9 @@ Implementation idea is there in [[this gist|https://gist.github.com/jksuom/65ab5
 
 ''API'': RightCoset( H, x ) where <code>H</code> is a group and <code>x</code> is an element of a larger group <code>G</code>. There will be methods in this class for operating upon it as a whole, like <code>CosetDecomposition</code>. This is class will represent any general Coset not just for FpGroup. GAP does not have any <code>LeftCoset</code> method.
 
+'''Ordering of elements'''
+
+
 <code>DoubleCoset</code> method will also be created to make a double coset. ''API'': <code>DoubleCoset( U_1, g, U_2 )</code>
 
 === Work on Magma ===
@@ -208,6 +209,8 @@ Implementation idea is there in [[this gist|https://gist.github.com/jksuom/65ab5
 === Work on Semigroups and Monoids ===
 
 '''Monoid'''
+
+For monoid make <code>sympy.combinatorics.monoid.py</code>, for semigroup make <code>sympy.combinatorics.semigrp.py</code>
 
 SemiGroup and Monoids are almost the same (since they are studied together in Semi Group theory). Use <code>MagmaWithOne</code> and <code>IsAssosciative</code>, to check whether it is infact a <code>Monoid</code>. While the same thing in <code>SemiGroup</code> is checked with <code>Magma</code> and <code>IsAssosciative</code> whether it a <code>SemiGroup</code>.
 
@@ -222,6 +225,7 @@ SemiGroup and Monoids are almost the same (since they are studied together in Se
 * Regarding SemiGroup there will be methods to check its behavior like: <code>IsRegularSemiGroup</code>, <code>IsRegularSemiGrpElm</code>, <code>IsSimpleSemiGrp</code>, <code>IsZeroGrp</code>, <code>IsZeroSimpleSemiGrp</code> etc.
 * The semigroup similar to the groups will have <code>Subsemigroup</code>
 * <code>AsSemiGrp( G )</code> method will try to convert the underlying group <code>G</code> into a SemiGroup, and if the operation fails then TypeError is raised.
+* CayleyGraph, called with method <code>CayleyGraphSemigrp</code> for semigroup will be important addition: The data structure for this could be a list of lists of points each list will correspond to action of generators of the semigroup on every element in the semigroup. The points will correspond to the elements of the semigroup in sorted order.
 
 ```
 >>> s = SemiGroup( [1,2,3] )

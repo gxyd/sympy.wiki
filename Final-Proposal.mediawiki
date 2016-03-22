@@ -107,7 +107,7 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 
 * ('''Merged''') <code>ConditionSet API changed</code> [https://github.com/sympy/sympy/pull/9864 #9864]
 
-* ('''Merged''') `symbols -> Dummy_symbols in ComplexPlane` [https://github.com/sympy/sympy/pull/9867 #9867]
+* ('''Merged''') <code>symbols -> Dummy_symbols in ComplexPlane</code> [https://github.com/sympy/sympy/pull/9867 #9867]
 
 * ('''Merged''') <code>ComplexPlane->ComplexRegion name changed</code> [https://github.com/sympy/sympy/pull/9873 #9873]
 
@@ -119,15 +119,15 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 
 * ('''Closed''') <code>real_bound added to Function class</code> [https://github.com/sympy/sympy/pull/9911 #9911]
 
-* ('''Merged''') `solveset(2*x + 1/(x - 10)**2, x, S.Reals) works` [https://github.com/sympy/sympy/pull/9930 #9930]
+* ('''Merged''') <code>solveset(2x + 1/(x - 10)^2, x, S.Reals) works</code> [https://github.com/sympy/sympy/pull/9930 #9930]
 
-* ('''Merged''') `Docstring Python escaping backslash in latex strings added` [https://github.com/sympy/sympy/pull/9938 #9938]
+* ('''Merged''') <code>Docstring Python escaping backslash in latex strings added</code> [https://github.com/sympy/sympy/pull/9938 #9938]
 
 * ('''Merged''') <code>is_increasing(), is_decreasing() signature changed</code> [https://github.com/sympy/sympy/pull/9951 #9951]
 
 * ('''Merged''') <code>Union(Interval(-oo, oo), FiniteSet(1)) returns Interval(-oo, oo)</code> [https://github.com/sympy/sympy/pull/9958 #9958]
 
-* ('''Closed''') <code>solve_univariate_inequality(x**2>=0, x) returns (-oo, oo)</code> [https://github.com/sympy/sympy/pull/9960 #9960]
+* ('''Closed''') <code>solve_univariate_inequality(x^2 >= 0, x) returns (-oo, oo)</code> [https://github.com/sympy/sympy/pull/9960 #9960]
 
 * ('''Merged''') <code>is_convergent() for Product</code> [https://github.com/sympy/sympy/pull/9982 #9982]
 

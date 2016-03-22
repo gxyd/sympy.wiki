@@ -78,9 +78,6 @@ Defined here "what will be the order for small group". We will have to decide up
 
 Exaplain it here [47.2.3 GAP manual]
 
-'''Order''' (Universal class)
-
-
 2. The construction of particular types of quotient groups: abelian quotient, p-quotient, nilpotent quotient and soluble quotient.
 
 Q1. Why do you want this behavior to work this way? The whole idea behind Basic.__eq__ is that <code>==</code> works as structural (not mathematical) equality, which tends to be the most useful thing when dealing with symbolic objects.

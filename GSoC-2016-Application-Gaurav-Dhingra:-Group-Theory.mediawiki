@@ -255,14 +255,15 @@ For constructing Free Abelian Group, its input API same as that of Free Group.
 class FibonacciGroup(Basic):
     is_group = True
     def __new__(cls, *args):
-        if len(arg) == 1:
+        if len(args) == 1:
             r = 2
-            n = arg[0]
+            n = args[0]
         else:
-            r = arg[0]
-            n = arg[1]
+            r = args[0]
+            n = args[1]
         f = FreeGroup(n)
-        gens = GeneratorsOfGroup(f)
+        gens = list([GensOfGrp(f)])   # list Generators of Group
+        # use the definition on relators of FibonacciGrp
         rels = list(range(n), i-> Product([0..r-1], j-> gens[((i+j-1)mod n)+1])/gens[((i+r-1)mod n)+1])
         return f / set([rels])
     
@@ -273,6 +274,8 @@ class FibonacciGroup(Basic):
                 return S.Infinity
         else:
             return Order(self)
+
+    ## other methods
 ```
 
 === Finitely Presented Abelian Groups ===

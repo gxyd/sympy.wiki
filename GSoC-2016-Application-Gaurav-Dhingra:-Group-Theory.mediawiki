@@ -2,17 +2,17 @@
 
 == The Problem and Motivations ==
 
-It would be awesome to have a Group Theory module. Presently only Combinatorics module has been implemented in SymPy, which is fairly well developed(though some changes can still be made). I also looked at the [[GAP software|http://gap-system.org/]] for some inspiration. They have the most powerful group theory software. My intention is to create a module for computation with Finite Groups and Finitely Presented Groups. I will focus upon "How to represent the Finitely Presented Groups, Free Groups, SemiGroup, Monoids and their related Groups"?, "How to represent the elements of respective Groups?", and if respective groups of infinite order are there, then "How to deal with those groups?" and the respective algorithms for the computation of "Normailizers", "Centeralizer", "Center", "Order", "Subgroups", "Orbit" etc.
+It would be awesome to have a Group Theory module. Presently only Combinatorics module has been implemented in SymPy, which is fairly well developed(though some changes can still be made). I also looked at the [[GAP software|http://gap-system.org]] for some inspiration. They have the most powerful group theory software. My intention is to create a module for computation with Finite Groups and Finitely Presented Groups. I will focus upon "How to represent the Finitely Presented Groups, Free Groups, SemiGroup, Monoids and their related Groups?", "How to represent the elements of respective Groups?", and if respective groups of infinite order are there, then "How to deal with those groups?" and the respective algorithms for the computation of "Normailizers", "Centeralizer", "Center", "Order", "Subgroups", "Orbit" etc.
 
 Though all Finite Groups are isomporphic to the permutation groups, but there are also other presentations of groups which we can make use of to represent infinite groups. Most computational questions about finitely presented groups are semi-decidable.
 
-In the previous semester i had a basic course on Abstract Algebra, in which we were taught beginning with generalized groups and then introduced to Permutation Groups from Topics in Algebra by I. N. Herstien. I somehow came across FreeGroups and started reading about it and i could relate it to some of the topics in Finite Automata. Looking at the FreeGroups led me to FpGroups. I looked at the GAP software, which is open source and written in C, but i didn not like it since of it is not as fast as it can be (may be since it was written a while back in 1990 s, when memory was an expensive resource). I realised the computations in even the "small" (i.e small order) FpGroup is difficult to do manually. Also i have been using SymPy for almost 1 year now, so i think adding its functionality to it would be good to SymPy and Python world in general. On the way i came across Magma software, i enjoyed reading its documentation (i haven't used it). Alas! it's a proprietary software.
+I looked at the GAP software, which is open source and written in C, but i didn not like it since of it is not as fast as it can be (may be since it was written a while back in 1990 s, when memory was an expensive resource). I realised the computations in even the "small" (i.e small order) FpGroup is difficult to do manually. Also i have been contributing to SymPy for almost 1 year now, so i think adding its functionality to it would be good to SymPy and Python world in general. On the way i came across Magma software, i enjoyed reading its documentation (i haven't used it). Alas! it's a proprietary software, so i would like to add that functionality that i could use in further studies.
 
 == Implementation Details ==
 
 The project can be divided into 3 parts:
 
-#Implementation of classes like Group, GroupElm, Identity, FreeGroup, FreeGroupElm, FpGroup, FpGroupElm, FreeSemiGroup, Monoid, Semigroup, Coset and classes for elements of these groups. Though these will not be created before the other 2 parts, but rather run in parallel with the other 2 parts.
+#Implementation of classes like Group, GroupElm, FreeGroup, FreeGroupElm, FpGroup, FpGroupElm, Magmas, Semigroup, FreeSemiGroup, Monoid, FreeMonoid, FreeAbeliangroup, Coset/RightCoset and classes for elements of these groups. Though these will not be created before the other 2 parts, but rather run in parallel with the other 2 parts.
 
 #Implementation of algorithms: Todd Coxeter for Coset Enumeration, Reducing words of FreeGroups.
 
@@ -22,7 +22,7 @@ The project can be divided into 3 parts:
 
 "Bottom up" or "parallel" approach will be used for the implementation of classes of different groups. Like the implementation of <code>FreeGroup</code> and <code>Group</code> classs would not effect other.
 
-We will approach the implementation of groups in a "bottom up" manner instead of trying to find a common API to begin with. Elements of different types of groups may require quite different methods. Elements of permutation groups are permutations with their own methods. Elements of free groups (perhaps of class FreeGroupElm) are best described as "words" (tuples) in an alphabet consisting of the generators and their inverses (and possibly other integer powers). Elements of matrix groups again have their own multiplication and inversion. There will be a common abstract class <code>GroupElm</code> but its contents would remain rather meagre.
+We will approach the implementation of groups in a "bottom up" manner instead of trying to find a common API to begin with. Elements of different types of groups may require quite different methods. Elements of permutation groups are permutations with their own methods. Elements of free groups (perhaps of class FreeGroupElm) are best described as "words" in an alphabet consisting of the generators and their inverses (and possibly other integer powers). Elements of matrix groups again have their own multiplication and inversion. There will be a common abstract classes like <code>Group</code>, <code>GroupElm</code> but their contents would remain rather meagre.
 
 1. The construction of fp-groups in terms of generators and relations.
 
@@ -74,7 +74,7 @@ Defined here "what will be the order for small group". We will have to decide up
 
 Exaplain it here [47.2.3 GAP manual]
 
-'''Order'''
+'''Order''' (Universal class)
 
 
 2. The construction of particular types of quotient groups: abelian quotient, p-quotient, nilpotent quotient and soluble quotient.
@@ -120,8 +120,6 @@ First of all don not go straight into the execution of algorithm, since there ar
 
 * If the free group has <code>n</code> generators assosciated with fpgroup, and the "number of relators < n" then the fpgroup has infinite order.
 
-Normal form ??
-
 Algorithms that are used in this regard include:
 If the FpGroup is known to be of finite order then use the faithful permutation representation by a bounded Todd-Coxeter. If this fails, a Knuth-Bendix[3] is attempted and the words are compared via their normal form. <------ what is normal form here?
 
@@ -166,7 +164,6 @@ Here though <code>g1</code> and <code>g2</code> have the same <code>FreeGroup</c
 * Center
 
 * Assosciative words
-
 
 These words are used to represent elements of <code>FreeGroup</code>, it will be a sequence of elements of <code>A = X U X^-1</code> (union of generator set and inverse). These words can be multiplied (operated) together.
 
@@ -252,7 +249,7 @@ A confluent term rewriting system is required to perform this operation of equal
 
 For constructing Free Abelian Group, its input API same as that of Free Group.
 
-'''Example of FpGroup [[FibonacciGroup|http://groupprops.subwiki.org/wiki/Fibonacci_group]]'''
+'''Example of FpGroup: [[FibonacciGroup|http://groupprops.subwiki.org/wiki/Fibonacci_group]]'''
 
 ```
 class FibonacciGroup(Basic):
@@ -277,7 +274,6 @@ class FibonacciGroup(Basic):
         else:
             return Order(self)
 ```
-
 
 === Finitely Presented Abelian Groups ===
 
@@ -319,7 +315,7 @@ The method will return rewriting system corresponding to the FpGroup. It can be 
 >>> f = FreeGroup(2)
 >>> a = f[0]
 >>> b = f[1]
->>> G = f / set([a**2, b**3, (a*b/a)**3, b*a*b*a])
+>>> G = f / set([a**2, b**3, (a*b*a**-1)**3, b*a*b*a])
 >>> k = G.rewriting_system()
 >>> k
 Rewriting system of Finitely presented group < a, b | a**2, b**3, a*b**3*a**-1, (b*a)**2 >
@@ -330,7 +326,7 @@ a**2*b**3
 >>> k.reduce(G([1, 1, 2, 2, 2]))
 1
 >>> k.reduce(G([2, 2, 1]))
-b^2*a
+b**2*a
 >>> k.make_confluent()
 >>> k.reduce(G([2, 2, 1]))
 a*b
@@ -369,37 +365,37 @@ Community Bonding Period (22 April - 22 May). My vacations will start from 9th M
 === Week 1, 2 (May 23rd - June 6th) ===
 
 * First complete the [[Pull Request on FreeGroup|https://github.com/sympy/sympy/pull/10350]], by taking into consideration some of the discussions in the private channel https://gitter.im/gxyd/group_theory_implementation . It includes things like changing the connection between <code>FreeGroup</code> and <code>FreeGroupElm</code> classes by something similar to the relation between <code>Poly</code> and <code>PolyElement</code> in <code>sympy.polys.rings</code>.
-
-Though it would not take much time implementing these remaining methods, in this period we would also forsee what notations should be used. Since the rest of whole implementation of all different representations of Groups would ultimately depend upon this.
+* Though it would not take much time implementing these remaining methods, in this period we would also forsee what notations should be used. Since the rest of whole implementation of all different representations of Groups would ultimately depend upon this. It would be good be good to get a consensus from the community for the different notations used in user API in this period.
 
 === Week 3, 4 (June 6th - 20th) ===
 
-* Implement <code>FreeSemiGroup</code>, <code>FreeMonoid</code>, Confluent Rewriting System (using Knuth Bendix Algorithm).
+* Implement <code>Magmas</code>, <code>FreeMagma</code>, <code>SemiGroup</code><code>FreeSemiGroup</code>, <code>Monoid</code>, <code>FreeMonoid</code>.
 
 === Week 5, 6, 7, 8, 9 (June 20th - July 25th) ===
 
-The implementation of Todd-Coxeter would be a substantial task and a good basis for other operations. Probably that could be a large part of a GSoC job, since a large number of method would depend upon this method.
-
-Testing will be done in this period, majorly with the use of GAP software.
+* The implementation of Todd-Coxeter would be a major task and a good basis for other operations. Probably that could be a large part of a GSoC job, since a large number of methods would depend upon it, this will the most tricky and interesting part of GSoC period as well.
+* Testing will be done in this period, majorly with the use of GAP software.
 
 === Week 10, 11 (July 25th - August 8th) ===
 
-Knuth Bendix Rewriting System for checking the equality of elements of FreeSemiGroup, FreeMonoid, FpGroup
+* Implement Rewriting Systems.
+* Knuth Bendix Rewriting System for checking the equality of elements of FreeSemiGroup, FreeMonoid, FpGroup
 
 === Week 12, 13 (August 8st - August 23rd) ===
 
 * Implement Reidemesteir Schreier method using the paper http://staff.itee.uq.edu.au/havas/1974h.pdf by George Havas.
+* Complete any task if remaining.
 
 == How do i fit in? ==
 
-I have been working with SymPy for quite sometime now (almost a year now). I am very much familiar with the things that require my attention and to what extent in SymPy. I feel i have the mathematical background for the project, since i have already taken a basic course in Abstract Algebra (we were taught using I N Herstien). Also after that i started reading the "Rotman JJ" book (which is a little more advanced). More positive point being i already have spent quite sometime trying to implement the some of the PRs for FpGroup in SymPy though they have not been merged since i could not get enough time during my ongoing college semester and i want to take GSoC as an opportunity to get all that work done in the coming summers.
+I have been working with SymPy for quite sometime now (almost a year now). I am very much familiar with the things that require my attention and to what extent in SymPy. I feel i have the mathematical background for the project, since i have already taken a basic course in Abstract Algebra (we were taught using I N Herstien). Also after that i started reading the "Rotman JJ" book (which is a little more advanced). More positive point being i already have spent quite sometime trying to implement the some of the [[PRs for FpGroup|https://github.com/sympy/sympy/pull/10350]] in SymPy though it has not been merged since i could not get enough time during my ongoing college semester and i want to take GSoC as an opportunity to get all that work done in the coming summers.
 
 I am now also familiar with the working of GAP software, using it for more than 4 months now, i have asked quite a few questions about its source code on its mailing list.
-Though there may be some loose ends since it may be hard to explain the ideas without getting too deeply involved in the implementation in my propsal, since getting very strictly to the point implementation of complicated algorithms like Todd Coxeter Algorithm is not easy. Though these gaps can be filled in since i can use the community boding period to look deeply into the implementation of the algorithms.
+Though there may be some loose ends since it may be hard to explain the ideas in my proposal without getting too deeply involved in the implementation, since getting very strictly to the point of implementation of complicated algorithms like Todd Coxeter Algorithm is not easy. Though these gaps can be filled in since i can use the community boding period to look deeply into the implementation of the algorithms.
 
 == Notes ==
 
-I have got no major plans for summer and i will contribute full time 40 - 50 hours a week. My college restart in mid July but I will still be able to contribute full time since there will be no exams or tests.
+I have got no major plans for summer and i will contribute full time 40 - 50 hours a week. My college restart in mid July but I will still be able to contribute full time since there will be no exams or tests. After contributing to the SymPy till now, i feel like i should take up one module and be responsible for the future developments (like done in GAP, they have authors listed in top of modules), so i will chose module of Group Theory. So i "will" stick around for quite sometime even after the summer ends.
 
 = Relevant Discussions and References =
 

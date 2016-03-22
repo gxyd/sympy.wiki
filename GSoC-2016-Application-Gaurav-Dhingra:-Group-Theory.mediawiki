@@ -193,18 +193,38 @@ f1^1000      # this takes about 4 seconds to complete
 
 Implementation idea is there in [[this gist|https://gist.github.com/jksuom/65ab555553fe35e31764]] made by Prof. Kalevi. A little similar thing for internal data structure has been in my PR, but i didn't explain in detail. So use the gist file for docstring.
 
+'''Printing'''
+
+printing of Groups can be divided into 3 parts:
+* With almost no information about the group.
+* Group with known generators but not size.
+* Group with known geneators and known size.
+* Groups with infinite size and generators.
+Example:
+```
+>>> f = FreeGroup(2);
+>>> g = FpGroup(f, set([f[0]**4, f[1]**2, f[0]*f[1]*f[0]*f[1]]))
+>>> g
+<fp group on the generators [ f0, f1 ]>    # normal printing with known generators
+>>> g.order()
+8
+>>> g
+<fp group of order 8 on the generators [ f0, f1 ]>  # normal printing with known size and generators
+```
+
 '''Representing Coset'''
 
 ''API'': RightCoset( H, x ) where <code>H</code> is a group and <code>x</code> is an element of a larger group <code>G</code>. There will be methods in this class for operating upon it as a whole, like <code>CosetDecomposition</code>. This is class will represent any general Coset not just for FpGroup. GAP does not have any <code>LeftCoset</code> method.
 
 '''Ordering of elements'''
-
+[TODO]
 
 <code>DoubleCoset</code> method will also be created to make a double coset. ''API'': <code>DoubleCoset( U_1, g, U_2 )</code>
 
 === Work on Magma ===
 
 '''How to implement SetGeneratorsOfMagma?''' <-- Answer this question
+[TODO]
 
 === Work on Semigroups and Monoids ===
 
@@ -252,6 +272,7 @@ A confluent term rewriting system is required to perform this operation of equal
 '''FreeAbeliangroup'''
 
 For constructing Free Abelian Group, its input API same as that of Free Group.
+[TODO]
 
 '''Example of FpGroup: [[FibonacciGroup|http://groupprops.subwiki.org/wiki/Fibonacci_group]]'''
 
@@ -283,7 +304,7 @@ class FibonacciGroup(Basic):
 ```
 
 === Finitely Presented Abelian Groups ===
-
+[TODO]
 
 === Coset Enumeration ===
 
@@ -363,24 +384,6 @@ For abelian subgroups of a group, it is better to perform another version of the
 
 '''Data Structure'''
 
-=== Printing ===
-
-printing of Groups can be divided into 3 parts:
-* With almost no information about the group.
-* Group with known generators but not size.
-* Group with known geneators and known size.
-* Groups with infinite size and generators.
-Example:
-```
->>> f = FreeGroup(2);
->>> g = FpGroup(f, set([f[0]^4, f[1]^2, f[0]*f[1]*f[0]*f[1]]))
->>> g
-<fp group on the generators [ f0, f1 ]>    # normal printing with known generators
->>> g.order()
-8
->>> g
-<fp group of order 8 on the generators [ f0, f1 ]>  # normal printing with known size and generators
-```
 == Testing ==
 
 The GAP software provides powerful tools for analyzing groups, so it would not be very hard to verify the correctness of the code with some fairly sophisticated examples. Also documentation of Magma can be helpful in seeing the functionality.

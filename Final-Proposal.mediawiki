@@ -38,19 +38,12 @@ I first started contributing to SymPy in January 2015 on issue [https://github.c
 Then i started contributing to SymPy again in June 2015 and here is list of all of my Contributions in chronological order:
 
 * ('''Merged''') <code>M.row_del(index) and M.col_del(index) now raise IndexError for out of bound Index</code> [https://github.com/sympy/sympy/pull/9468 #9468]
-
 * ('''Unmerged''') <code>M.row_insert() and M.col_insert() now act in-place for all indices</code> [https://github.com/sympy/sympy/pull/9477 #9477]
-
 * ('''Merged''') <code>y*(x*M) != x*(y*M) for non-commutative symbols x and y</code> [https://github.com/sympy/sympy/pull/9520 #9520]
-
 * ('''Unmerged''') <code>transpose(MatMul(<Symbol>, Matrix)) now works properly</code> [https://github.com/sympy/sympy/pull/9507 #9507]
-
 * ('''Merged''') <code>Mod(zoo, 0) now returns nan and fixed one typo</code> [https://github.com/sympy/sympy/pull/9528 #9528]
-
 * ('''Merged''') <code>splitting simplify.py</code> [https://github.com/sympy/sympy/pull/9553 #9553]
-
 * ('''Merged''') <code>solveset(Abs(x) + 1, x) now returns EmptySet() typo fixed</code> [https://github.com/sympy/sympy/pull/9570 #9570]
-
 * ('''Merged''') <code>redudant declaration removed fixes issue #9573</code> [https://github.com/sympy/sympy/pull/9574 #9574]
 
 * ('''Unmerged''') <code>Union of set containing UniversalSet with non-intersecting Interval</code> [https://github.com/sympy/sympy/pull/9578 #9578]
@@ -170,6 +163,10 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 * ('''Closed''') <code>zeta(x) for (Re(x) - 1) nonzero is Finite</code> [https://github.com/sympy/sympy/pull/10479 #10479]
 
 * ('''Unmerged''') <code>[WIP] singularities functions returns exp, log singularities</code> [https://github.com/sympy/sympy/pull/10495 #10495]
+
+* ('''Merged''') <code> Equality and printing of S.Complexes</code> [https://github.com/sympy/sympy/pull/10421 #10505]
+
+* ('''Merged''') <code> printing of Permutations for max element taken care</code> [https://github.com/sympy/sympy/pull/10558 #10558]
 
 = The Project =
 

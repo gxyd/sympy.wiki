@@ -99,11 +99,11 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 * ('''Unmerged''') <code>[WIP] FreeGroup implementation in SymPy</code> [https://github.com/sympy/sympy/pull/10350 #10350]
 * ('''Unmerged''') <code>[WIP] SymmetricGroup is now a class not function</code> [https://github.com/sympy/sympy/pull/10350 #10363]
 * ('''Merged''') <code>Simplification of an expression with exponent containing assumption symbol</code> [https://github.com/sympy/sympy/pull/10378 #10378]
-* ('''Merged''') <code> normalizing an open Interval now works</code> [https://github.com/sympy/sympy/pull/10421 #10421]
+* ('''Merged''') <code>normalizing an open Interval now works</code> [https://github.com/sympy/sympy/pull/10421 #10421]
 * ('''Merged''') <code>ComplexRegion satisfies the Key Invariant property</code> [https://github.com/sympy/sympy/pull/10470 #10470]
 * ('''Closed''') <code>zeta(x) for (Re(x) - 1) nonzero is Finite</code> [https://github.com/sympy/sympy/pull/10479 #10479]
-* ('''Merged''') <code> Equality and printing of S.Complexes</code> [https://github.com/sympy/sympy/pull/10421 #10505]
-* ('''Merged''') <code> printing of Permutations for max element taken care</code> [https://github.com/sympy/sympy/pull/10558 #10558]
+* ('''Merged''') <code>Equality and printing of S.Complexes</code> [https://github.com/sympy/sympy/pull/10421 #10505]
+* ('''Merged''') <code>printing of Permutations for max element taken care</code> [https://github.com/sympy/sympy/pull/10558 #10558]
 
 = The Project =
 

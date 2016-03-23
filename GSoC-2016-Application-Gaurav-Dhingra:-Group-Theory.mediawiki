@@ -28,11 +28,14 @@ The project can be divided into 3 parts:
 
 We will approach the implementation of groups in a "bottom up" manner instead of trying to find a common API to begin with.
 Prof. Kalevi said:
-    Elements of different types of groups may require quite different methods. Elements of permutation groups
-    are permutations with their own methods. Elements of free groups (perhaps of class FreeGroupElm) are best
-    described as "words" in an alphabet consisting of the generators and their inverses (and possibly other
-    integer powers). Elements of matrix groups again have their own multiplication and inversion. There will
-    be common abstract classes like <code>Group</code>, <code>GroupElm</code> but their contents would remain rather meagre.
+    Elements of different types of groups may require quite different methods.
+    Elements of permutation groups are permutations with their own methods.
+    Elements of free groups (perhaps of class FreeGroupElm) are best described
+    as "words" in an alphabet consisting of the generators and their inverses
+    (and possibly other integer powers). Elements of matrix groups again have
+    their own multiplication and inversion. There will be common abstract
+    classes like <code>Group</code>, <code>GroupElm</code> but their contents
+    would remain rather meagre.
 
 1. The construction of fp-groups in terms of generators and relations.
 

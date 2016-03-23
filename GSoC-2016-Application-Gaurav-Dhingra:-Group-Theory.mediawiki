@@ -3,12 +3,12 @@
 == The Problem and Motivations ==
 
 It would be awesome to have a Group Theory module. Presently only Combinatorics module has been implemented in SymPy, which is fairly well developed(though some changes can still be made). I also looked at the [[GAP software|http://gap-system.org]] for some inspiration. They have the most powerful group theory software. My intention is to create a module for computation with Finite Groups and Finitely Presented Groups. I will focus upon:
-* How to represent the Finitely Presented Groups, free groups, semi group, free semigroup, monoids, free monoid, general Group and examples of groups represented by such presentations like fibonacci froup and related algebraic structures?
+* How to represent the Finitely Presented Groups, free groups, semi group, free semigroup, monoids, free monoid, magma, free magmas, free abelian group, general Group and examples of groups represented by such presentations like fibonacci froup and other group related algebraic structures?
 * How to represent the elements of respective Groups?
 * If respective groups of infinite order are there, then how to deal with those groups?
-* Implement respective algorithms for the computation of normalizers, centeralizers, center, order, subgroups, orbit, cayley graph etc.
+* Implement respective algorithms for the computation of normalizers, centeralizers, center, order, subgroups, orbit etc.
 
-Though all Finite Groups are isomporphic to the permutation groups, but there are also other presentations of groups which we can make use of to represent infinite groups. Most computational questions about finitely presented groups are semi-decidable.
+Though all Finite Groups are isomorphic to the permutation groups, but there are also other presentations of groups which we can make use of to represent infinite groups. Most computational questions about finitely presented groups are semi-decidable.
 
 After taking a basic course in Abstract Algebra, i realised that computations in even the "small" (i.e small order) FpGroup is difficult to do manually. Also i have been contributing to SymPy for almost 1 year now, so i think adding its functionality to it would be good to SymPy and Python world in general. On the way i came across Magma software, i enjoyed reading its documentation (i haven't used it though). Alas! it is a proprietary software, so i would like to add Group Theory functionality that i could use in further studies.
 
@@ -76,11 +76,11 @@ The method <code>FactorGroupFpGroup</code> will be used to make a Factor Group o
 '''SetReducedMultiplication'''
 
 definition: <code>SetReducedMultiplication( fpgrp )</code>
-This method will be used to automatically reduce the elements of an FpGroup. For every FpGroup there will be a variable "reduce" with default=False which will be used to check whether user wants the elements of concerned to be reduced automatically. "How the reduction of elements be done?", though this method will do something only if the group is "small" (defined below, what small means here).
+This method will be used to automatically reduce the elements of an FpGroup. For every FpGroup there will be a variable "reduce" with default=False which will be used to check whether user wants the elements of concerned group to be reduced automatically. "How the reduction of elements be done?", though this method will do something only if the group is "small" (defined below, what small means here).
 
 '''small group'''
 
-Defined here "what will be the order for small group". We will have to decide upon a certain definition for groups below certain order to be <code>small</code>, since sometimes we have to restrict upon certain computations.
+Defined here "what will be the order for small group?". We will have to decide upon a certain definition for groups below certain order to be <code>small</code>, since sometimes we have to restrict upon certain computations.
 
 2. The construction of particular types of quotient groups: abelian quotient, p-quotient, nilpotent quotient and soluble quotient.
 
@@ -273,7 +273,6 @@ SemiGroup and Monoids are almost the same (since they are studied together in Se
 * Regarding SemiGroup there will be methods to check its behavior like: <code>IsRegularSemiGroup</code>, <code>IsRegularSemiGrpElm</code>, <code>IsSimpleSemiGrp</code>, <code>IsZeroGrp</code>, <code>IsZeroSimpleSemiGrp</code> etc.
 * The semigroup similar to the groups will have <code>Subsemigroup</code>
 * <code>AsSemiGrp( G )</code> method will try to convert the underlying group <code>G</code> into a SemiGroup, and if the operation fails then TypeError is raised.
-* CayleyGraph, called with method <code>CayleyGraphSemigrp</code> for semigroup. The data structure for this could be a list of lists of points each list will correspond to action of generators of the semigroup on every element in the semigroup. The points will correspond to the elements of the semigroup in sorted order.
 
 ```
 >>> s = SemiGrp( [1, 2, 3] )
@@ -439,15 +438,12 @@ Community Bonding Period (22 April - 22 May). My vacations will start from 9th M
 * Implement the low-index algorithm of Coset-Enumeration.
 * Testing will be done in this period, majorly with the use of GAP software.
 * Merge the PR of Group, FreeGroup, FpGroup.
-* Implement Tietze Transformation (it can time defying to include it)
+* Implement Tietze Transformation (it can be time defying to include it)
 
-=== Week 10, 11 (July 25th - August 8th) ===
+=== Week 10, 11, 12, 13 (July 25th - August 23rd) ===
 
 * Implement Rewriting Systems.
 * Knuth Bendix Rewriting System for checking the equality of elements of FreeSemiGroup, FreeMonoid, FpGroup and related algebraic structures.
-
-=== Week 12, 13 (August 8th - August 23rd) ===
-
 * Implement Reidemesteir Schreier method using the paper http://staff.itee.uq.edu.au/havas/1974h.pdf by George Havas.
 * Complete any task if remaining.
 * Removing Bugs
@@ -463,7 +459,7 @@ Though there may be some loose ends since it may be hard to explain the ideas in
 
 I have got no major plans for summer and i will contribute full time 40 - 50 hours a week. My college restart in mid July but i will still be able to contribute full time since there will be no exams or tests. After contributing to SymPy till now, i feel like i should take up one module and be responsible for the future developments (like done in GAP, they have authors listed in top of modules), so i will chose module of Group Theory. So i "will" stick around for quite sometime even after the summer ends.
 
-I think this project will be a great boon in Group Theory implementation. I have developed this proposal in consultation with my mentors. I have had discussions with Kalevi Suominen, Aaron Meurer(lead developer of SymPy), Harsh Gupta.
+I think this project will be a great boon in Group Theory implementation. I have developed this proposal in consultation with my mentors. I have had discussions with Kalevi Suominen, Aaron Meurer, Harsh Gupta.
 
 = Relevant Discussions and References =
 
@@ -481,4 +477,4 @@ I think this project will be a great boon in Group Theory implementation. I have
 
 7. [[Reidemeister Schreier Algorithm paper by George Havas|http://staff.itee.uq.edu.au/havas/1974h.pdf]]
 
-8. [[Prof. Kalevi's gist on Group Implementation|https://gist.github.com/jksuom/65ab555553fe35e31764]]
+8. [[Kalevi Suominen's gist on Group Implementation in SymPy|https://gist.github.com/jksuom/65ab555553fe35e31764]]

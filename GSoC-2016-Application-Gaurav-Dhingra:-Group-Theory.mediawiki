@@ -74,11 +74,6 @@ This method will be used to automatically reduce the elements of an FpGroup. For
 
 Defined here "what will be the order for small group". We will have to decide upon a certain definition for groups below certain order to be <code>small</code>, since sometimes we have to restrict upon certain computations.
 
-'''ParseRelators'''
-
-Exaplain it here [47.2.3 GAP manual]
-[TODO]
-
 2. The construction of particular types of quotient groups: abelian quotient, p-quotient, nilpotent quotient and soluble quotient.
 
 Q1. Why do you want this behavior to work this way? The whole idea behind Basic.__eq__ is that <code>==</code> works as structural (not mathematical) equality, which tends to be the most useful thing when dealing with symbolic objects.
@@ -242,15 +237,13 @@ Example:
 ''API'': RightCoset( H, x ) where <code>H</code> is a group and <code>x</code> is an element of a larger group <code>G</code>. There will be methods in this class for operating upon it as a whole, like <code>CosetDecomposition</code>. This is class will represent any general Coset not just for FpGroup. GAP does not have any <code>LeftCoset</code> method.
 
 '''Ordering of elements'''
-[TODO]
+Elements of every group will have an order to them "shortlex".
 
 <code>DoubleCoset</code> method will also be created to make a double coset. ''API'': <code>DoubleCoset( U_1, g, U_2 )</code>
 
 === Work on Magma ===
 
-'''How to implement SetGeneratorsOfMagma?''' <-- Answer this question
-For Magma make <code>sympy.groups.magma.py</code>
-[TODO]
+For Magma make <code>sympy.groups.magma.py</code>.
 
 === Work on Semigroups and Monoids ===
 
@@ -298,7 +291,6 @@ A confluent term rewriting system is required to perform this operation of equal
 '''FreeAbeliangroup'''
 
 For constructing Free Abelian Group, its input API same as that of Free Group.
-[TODO]
 
 '''Example of FpGroup: [[FibonacciGroup|http://groupprops.subwiki.org/wiki/Fibonacci_group]]'''
 

@@ -104,6 +104,7 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 * ('''Closed''') <code>zeta(x) for (Re(x) - 1) nonzero is Finite</code> [https://github.com/sympy/sympy/pull/10479 #10479]
 * ('''Merged''') <code> Equality and printing of S.Complexes</code> [https://github.com/sympy/sympy/pull/10421 #10505]
 * ('''Merged''') <code> printing of Permutations for max element taken care</code> [https://github.com/sympy/sympy/pull/10558 #10558]
+
 = The Project =
 
 == The Problem and Motivations ==
@@ -180,11 +181,6 @@ This method will be used to automatically reduce the elements of an FpGroup. For
 
 Defined here "what will be the order for small group". We will have to decide upon a certain definition for groups below certain order to be <code>small</code>, since sometimes we have to restrict upon certain computations.
 
-'''ParseRelators'''
-
-Exaplain it here [47.2.3 GAP manual]
-[TODO]
-
 2. The construction of particular types of quotient groups: abelian quotient, p-quotient, nilpotent quotient and soluble quotient.
 
 Q1. Why do you want this behavior to work this way? The whole idea behind Basic.__eq__ is that <code>==</code> works as structural (not mathematical) equality, which tends to be the most useful thing when dealing with symbolic objects.
@@ -203,7 +199,7 @@ But from implementation point of view Finitely Presnted Groups API will look lik
 >>> g = FpGroup( f, set([f[0]^2, f[1]^3, (f[0] f[1])^2) )
 >>> g
 <fp Group on generators>
->>> f.is_FpGroup   # even the FreeGroup is a Finitely Presnted Group
+>>> f.is_FpGroup   # even the FreeGroup is a Finitely Presented Group
 True
 ```
 
@@ -239,11 +235,11 @@ Consider this:
 
 ```
 >>> f = FreeGroup( 2 )
->>> g = FpGroup( f, set([ f.1^2, f.2^4, (f.1 f.2)^6]) )
->>> g.1^2 g.2^4 == g.1^4              ---- 1
+>>> g = FpGroup( f, set([ f[0]**2, f[1]**4, (f[0]*f[1])**6]) )
+>>> g[0]**2*g[1]**4 == g[0]**4              ### 1
 True
 
->>> (g.1^2 g.2^4).equals(g.1^0)        ---- 2
+>>> (g[0]**2*g[1]**4).equals(g[0]**0)       ### 2
 True
 ```
 
@@ -256,8 +252,8 @@ Example
 
 ```
 >>> f = FreeGroup(2);
->>> g1 = f/[f[0]^2, f[1]^3, (f[0]f[1])^5];
->>> g2 = f/[f[0]^2, f[1]^3, (f[0]f[1])^5];
+>>> g1 = FpGroup(f, set([f[0]**2, f[1]**3, (f[0]*f[1])**5]))
+>>> g2 = FpGroup(f, set([f[0]^2, f[1]^3, (f[0]*f[1])**5]))
 >>> g1 == g2;
 False
 ```
@@ -276,8 +272,8 @@ Examples
 
 ```
 >>> f = FreeGroup(2)
->>> f[0] f[1]^2 f[1]^-1
-f[0] f[1]
+>>> f[0]*f[1]**2*f[1]**-1
+f[0]*f[1]
 ```
 
 There will be no relation between words of different family.
@@ -298,9 +294,8 @@ f1^1000      # this takes about 4 seconds to complete
 
 '''Group class'''
 
-Implementation idea is there in [[this gist|https://gist.github.com/jksuom/65ab555553fe35e31764]] made by Prof. Kalevi. A little similar thing for internal data structure has been in my PR, but i didn't explain in detail. So use the gist file for docstring.
+Implementation idea is from [[this gist|https://gist.github.com/jksuom/65ab555553fe35e31764]] made by Prof. Kalevi. A little similar thing for internal data structure has been in my PR, but i didn't explain in detail.
 
----- [Edit]
 Groups defined by generators (and relators) are analogous to polynomial rings (and their quotient rings). In SymPy there are three different ways of representing polynomials: general expressions, and then dense and sparse representations. Expressions are convenient to use as they are essentially self-contained. But they are less efficient in computations while the other two are each best for specific purposes.
 
 There could also be three types of representations for elements of groups.
@@ -320,9 +315,6 @@ The dense representations would each belong to their own class. (I have not thou
 Although the external interface to FreeGroup would not include representations, I think they would probably have to be taken into account in the way the generators are given as arguments. Mathematically, two free groups are considered equal when they have the same generators as sets. As the 'letter' representation obviously demands that the generators can be uniquely indexed, we have to add some order to the generator sets. The easiest way would probably be to just give a sequence of GrpSyms as an argument to FreeGroup. Another possibility could be defining a global order among all GrpSyms.
 
 The above remarks could be easily extended to non-free groups. They would have two sets of parameters, generator GrpSyms and relator GrpExprs. The elements of such groups are mathematically sets (called 'cosets'), but they would be represented by suitably chosen representatives.
----- [Edit]
-
-
 
 '''Printing'''
 
@@ -348,15 +340,13 @@ Example:
 ''API'': RightCoset( H, x ) where <code>H</code> is a group and <code>x</code> is an element of a larger group <code>G</code>. There will be methods in this class for operating upon it as a whole, like <code>CosetDecomposition</code>. This is class will represent any general Coset not just for FpGroup. GAP does not have any <code>LeftCoset</code> method.
 
 '''Ordering of elements'''
-[TODO]
+Elements of every group will have an order to them "shortlex".
 
 <code>DoubleCoset</code> method will also be created to make a double coset. ''API'': <code>DoubleCoset( U_1, g, U_2 )</code>
 
 === Work on Magma ===
 
-'''How to implement SetGeneratorsOfMagma?''' <-- Answer this question
-For Magma make <code>sympy.groups.magma.py</code>
-[TODO]
+For Magma make <code>sympy.groups.magma.py</code>.
 
 === Work on Semigroups and Monoids ===
 
@@ -404,7 +394,6 @@ A confluent term rewriting system is required to perform this operation of equal
 '''FreeAbeliangroup'''
 
 For constructing Free Abelian Group, its input API same as that of Free Group.
-[TODO]
 
 '''Example of FpGroup: [[FibonacciGroup|http://groupprops.subwiki.org/wiki/Fibonacci_group]]'''
 

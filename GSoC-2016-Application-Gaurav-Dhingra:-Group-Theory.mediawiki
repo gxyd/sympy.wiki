@@ -26,7 +26,9 @@ The project can be divided into 3 parts:
 
 "Bottom up" or "parallel" approach will be used for the implementation of classes of different groups. Like the implementation of <code>FreeGroup</code> and <code>Group</code> classs would not affect other.
 
-We will approach the implementation of groups in a "bottom up" manner instead of trying to find a common API to begin with. Elements of different types of groups may require quite different methods. Elements of permutation groups are permutations with their own methods. Elements of free groups (perhaps of class FreeGroupElm) are best described as "words" in an alphabet consisting of the generators and their inverses (and possibly other integer powers). Elements of matrix groups again have their own multiplication and inversion. There will be common abstract classes like <code>Group</code>, <code>GroupElm</code> but their contents would remain rather meagre.
+We will approach the implementation of groups in a "bottom up" manner instead of trying to find a common API to begin with.
+Prof. Kalevi said:
+> Elements of different types of groups may require quite different methods. Elements of permutation groups are permutations with their own methods. Elements of free groups (perhaps of class FreeGroupElm) are best described as "words" in an alphabet consisting of the generators and their inverses (and possibly other integer powers). Elements of matrix groups again have their own multiplication and inversion. There will be common abstract classes like <code>Group</code>, <code>GroupElm</code> but their contents would remain rather meagre.
 
 1. The construction of fp-groups in terms of generators and relations.
 
@@ -449,6 +451,8 @@ Though there may be some loose ends since it may be hard to explain the ideas in
 == Notes ==
 
 I have got no major plans for summer and i will contribute full time 40 - 50 hours a week. My college restart in mid July but i will still be able to contribute full time since there will be no exams or tests. After contributing to SymPy till now, i feel like i should take up one module and be responsible for the future developments (like done in GAP, they have authors listed in top of modules), so i will chose module of Group Theory. So i "will" stick around for quite sometime even after the summer ends.
+
+I think this project will be a great boon in Group Theory implementation. I have developed this proposal in consultation with my mentors. I have had discussions with Prof. Kalevi Suominen, Aaron Meurer(lead developer of SymPy).
 
 = Relevant Discussions and References =
 

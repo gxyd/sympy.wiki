@@ -20,7 +20,7 @@ Time Zone: IST (UTC +5:30)
 
 == Personal Background ==
 
-Hello, I am Gaurav Dhingra a third year undergraduate student at IIT Roorkee, India. I am pursuing a degree in Applied Mathematics. I work on Elementary OS Freya 0.3 (based on Ubuntu 14.04 LTS) with vim as my primary text editor. I do my work with vim since it allows me work quickly with the code when added with vim-extensions using Vundle. I have programming for 2 years now, i am proficient in Python, C++. I started using Python in parallel with contributing to SymPy. Python's list comprehension is a cool feature missing in other programming language. I contributed to [[Pi-Producing Program|https://github.com/fredrik-johansson/314]] which uses SymPy to generated "PI" in different ways. I like Python since as a math major Python allows me to convert mathematical ideas into code without much programming langauge barriers. Editing wikipedia articles is something that i also like so i have often edited the SymPy wikipedia article quite a few times.
+Hello, I am Gaurav Dhingra a third year undergraduate student at IIT Roorkee, India. I am pursuing a degree in Applied Mathematics. I work on Elementary OS Freya 0.3 (based on Ubuntu 14.04 LTS) with vim as my primary text editor. I do my work with vim since it allows me work quickly with the code when added with vim-extensions using Vundle. I have been programming for 2 years now, i am proficient in Python, C++. I started using Python in parallel with contributing to SymPy. Python's list comprehension is a cool feature missing in other programming languages. I contributed to [[Pi-Producing Program|https://github.com/fredrik-johansson/314]] which uses SymPy to generated "PI" in different ways. I like Python since as a math major Python allows me to convert mathematical ideas into code without much programming langauge barriers. Editing wikipedia articles is something that i also like so i have often edited the SymPy wikipedia article quite a few times.
 
 My favourite feature of SymPy is its printing, and also i don't need to write LaTex manually to convert mathematical expressions to corresponding LaTex expressions.
 
@@ -39,9 +39,10 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 
 * ('''Merged''') <code>M.row_del(index) and M.col_del(index) now raise IndexError for out of bound Index</code> [https://github.com/sympy/sympy/pull/9468 #9468]
 * ('''Unmerged''') <code>M.row_insert() and M.col_insert() now act in-place for all indices</code> [https://github.com/sympy/sympy/pull/9477 #9477]
-* ('''Merged''') <code>y*(x*M) != x*(y*M) for non-commutative symbols x and y</code> [https://github.com/sympy/sympy/pull/9520 #9520]
 * ('''Unmerged''') <code>transpose(MatMul(<Symbol>, Matrix)) now works properly</code> [https://github.com/sympy/sympy/pull/9507 #9507]
-* ('''Merged''') <code>Mod(zoo, 0) now returns nan and fixed one typo</code> [https://github.com/sympy/sympy/pull/9528 #9528]
+* ('''Merged''') <code>y*(x*M) != x*(y*M) for non-commutative symbols x and y</code> [https://github.com/sympy/sympy/pull/9520 #9520]
+* ('''Merged''') <code>multiplicity(n, 0) raises error for any `n`</code> [https://github.com/sympy/sympy/pull/9528 #9528]
+* ('''Merged''') <code>Mod(zoo, 0) now returns nan and fixed one typo</code> [https://github.com/sympy/sympy/pull/9546 #9546]
 * ('''Merged''') <code>splitting simplify.py</code> [https://github.com/sympy/sympy/pull/9553 #9553]
 * ('''Merged''') <code>solveset(Abs(x) + 1, x) now returns EmptySet() typo fixed</code> [https://github.com/sympy/sympy/pull/9570 #9570]
 * ('''Merged''') <code>redudant declaration removed fixes issue #9573</code> [https://github.com/sympy/sympy/pull/9574 #9574]
@@ -61,7 +62,7 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 * ('''Merged''') <code>soleveset title_doc changed</code> [https://github.com/sympy/sympy/pull/9781 #9781]
 * ('''Closed''') <code>ImageSet(Lambda(n, nan), any_set) now returns EmptySet</code> [https://github.com/sympy/sympy/pull/9734 #9734]
 * ('''Merged''') <code>reference to sphinx docs for normalize_theta_set</code> [https://github.com/sympy/sympy/pull/9735 #9735]
-* ('''Merged''') <code>solveset(1/exp(x), x) returns S.EmptySet</code> [https://github.com/sympy/sympy/pull/9736 #9735]
+* ('''Merged''') <code>solveset(1/exp(x), x) returns S.EmptySet</code> [https://github.com/sympy/sympy/pull/9736 #9736]
 * ('''Closed''') <code>singularities((x**2 - 1)/(x**3 - 1), x) returns (1,)</code> [https://github.com/sympy/sympy/pull/9741 #9741]
 * ('''Closed''') <code>solveset_complex(sinh(x), x) returns ImageSet(Lambda(n, n*I*pi), Integers)</code> [https://github.com/sympy/sympy/pull/9750 #9750]
 * ('''Merged''') <code>soleveset title_doc changed</code> [https://github.com/sympy/sympy/pull/9781 #9781]

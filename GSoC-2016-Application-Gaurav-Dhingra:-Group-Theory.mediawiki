@@ -34,8 +34,7 @@ Prof. Kalevi said:
     as "words" in an alphabet consisting of the generators and their inverses
     (and possibly other integer powers). Elements of matrix groups again have
     their own multiplication and inversion. There will be common abstract
-    classes like <code>Group</code>, <code>GroupElm</code> but their contents
-    would remain rather meagre.
+    classes like Group, GroupElm but their contents would remain rather meagre.
 
 1. The construction of fp-groups in terms of generators and relations.
 

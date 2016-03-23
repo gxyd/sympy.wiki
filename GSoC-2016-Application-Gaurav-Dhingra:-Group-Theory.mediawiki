@@ -89,7 +89,7 @@ But from implementation point of view Finitely Presnted Groups API will look lik
 
 ```
 >>> f = FreeGroup(2)
->>> g = FpGroup( f, set([f[0]^2, f[1]^3, (f[0] f[1])^2) )
+>>> g = FpGroup( f, set([f[0]**2, f[1]**3, (f[0]*f[1])**2) )
 >>> g
 <fp Group on generators>
 >>> f.is_FpGroup   # even the FreeGroup is a Finitely Presented Group
@@ -216,7 +216,9 @@ printing of Groups can be divided into 3 parts:
 * Group with known generators but not size.
 * Group with known geneators and known size.
 * Groups with infinite size and generators.
+
 Example:
+
 ```
 >>> f = FreeGroup(2);
 >>> g = FpGroup(f, set([f[0]**4, f[1]**2, f[0]*f[1]*f[0]*f[1]]))

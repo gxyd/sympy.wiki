@@ -162,7 +162,7 @@ Here though <code>g1</code> and <code>g2</code> have the same <code>FreeGroup</c
 
 * Centralizer
 * Center
-* Assosciative words: There will be a file named <code>sympy.combinatorics.wordassos.py</code> which will contain all the methods of assosciative words like "syllable representation", "shortlex ordering", "Sub Syllables" etc. for computing with it.
+* Assosciative words: There will be a file named <code>sympy.groups.wordassos.py</code> which will contain all the methods of assosciative words like "syllable representation", "shortlex ordering", "Sub Syllables" etc. for computing with it.
 
 These words are used to represent elements of <code>FreeGroup</code>, it will be a sequence of elements of <code>A = X U X^-1</code> (union of generator set and inverse). These words can be multiplied (operated) together.
 
@@ -249,14 +249,14 @@ Example:
 === Work on Magma ===
 
 '''How to implement SetGeneratorsOfMagma?''' <-- Answer this question
-For Magma make <code>sympy.combinatorics.magma.py</code>
+For Magma make <code>sympy.groups.magma.py</code>
 [TODO]
 
 === Work on Semigroups and Monoids ===
 
 '''Monoid'''
 
-For monoid make <code>sympy.combinatorics.monoid.py</code>, for semigroup make <code>sympy.combinatorics.semigrp.py</code>
+For monoid make <code>sympy.groups.monoid.py</code>, for semigroup make <code>sympy.groups.semigrp.py</code>
 
 SemiGroup and Monoids are almost the same (since they are studied together in Semi Group theory). Use <code>MagmaWithOne</code> and <code>IsAssosciative</code>, to check whether it is infact a <code>Monoid</code>. While the same thing in <code>SemiGroup</code> is checked with <code>Magma</code> and <code>IsAssosciative</code> whether it a <code>SemiGroup</code>.
 
@@ -475,3 +475,5 @@ I have got no major plans for summer and i will contribute full time 40 - 50 hou
 6. [[SageMath Documentation|http://doc.sagemath.org/]]
 
 7. [[Reidemeister Schreier Algorithm paper by George Havas|http://staff.itee.uq.edu.au/havas/1974h.pdf]]
+
+8. [[Prof. Kalevi's gist on Group Implementation|https://gist.github.com/jksuom/65ab555553fe35e31764]]

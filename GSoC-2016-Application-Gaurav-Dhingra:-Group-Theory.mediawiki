@@ -291,7 +291,11 @@ Similar to the implementation of <code>FreeGroup</code>, the <code>FreeSemiGroup
 
 '''FreeMonoid'''
 
+Similar to the FpGroup implementation.
+
 '''FreeSemigroup'''
+
+Similar to the FpGroup implementation.
 
 '''Checking Equality of elements FpSemigroup and FpMonoid'''
 

@@ -206,7 +206,7 @@ Moreover, group elements could be represented more efficiently as 'words', i.e.,
 
 In addition, there are different kinds of 'words' in GAP. When there are less than 128 generators, it is possible to pack a 'letter' into a single byte. However, it should be noted that GAP was conceived in a time when memory was an expensive resource. Since shuffling of bytes in a long word is not very efficient, it might be reasonable to be satisfied with standard Python lists and tuples instead of strings in a SymPy implementation.
 
-Objects of class <code>FreeGroup</code> could be constructed by giving their generators as <code>GrpSym<code>'s. In mathematics, two free groups are usually considered equal when they have the same generators. I think that could be so also in SymPy. Representations of elements should not be visible on this level. In fact, it seems that a single group object could allow all three different representations.
+Objects of class <code>FreeGroup</code> could be constructed by giving their generators as <code>GrpSyms</code>. In mathematics, two free groups are usually considered equal when they have the same generators. I think that could be so also in SymPy. Representations of elements should not be visible on this level. In fact, it seems that a single group object could allow all three different representations.
 
 A <code>GrpExpr</code> would be considered as denoting an element of a group whenever its <code>GrpSym<code>'s are among the generators. The group class would have methods transforming these into the two other representations. In addition, the two dense representations could be transformed into each other.
 

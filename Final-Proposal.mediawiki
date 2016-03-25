@@ -65,7 +65,6 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 * ('''Merged''') <code>solveset(1/exp(x), x) returns S.EmptySet</code> [https://github.com/sympy/sympy/pull/9736 #9736]
 * ('''Closed''') <code>singularities((x**2 - 1)/(x**3 - 1), x) returns (1,)</code> [https://github.com/sympy/sympy/pull/9741 #9741]
 * ('''Closed''') <code>solveset_complex(sinh(x), x) returns ImageSet(Lambda(n, n*I*pi), Integers)</code> [https://github.com/sympy/sympy/pull/9750 #9750]
-* ('''Merged''') <code>soleveset title_doc changed</code> [https://github.com/sympy/sympy/pull/9781 #9781]
 * ('''Closed''') <code>[WIP] matrix.rank() with unkown .is_zero raise NotImplementedError</code> [https://github.com/sympy/sympy/pull/9793 #9793]
 * ('''Merged''') <code>solveset_real(x**3+1, x) returns FiniteSet(-1)</code> [https://github.com/sympy/sympy/pull/9804 #9804]
 * ('''Merged''') <code>Complements of FiniteSet with Symbols returned unevaluated</code> [https://github.com/sympy/sympy/pull/9814 #9814]

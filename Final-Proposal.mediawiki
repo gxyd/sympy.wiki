@@ -88,7 +88,7 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 * ('''Merged''') <code>Probability for empty set returns S.Zero</code> [https://github.com/sympy/sympy/pull/10004 #10004]
 * ('''Merged''') <code>oo**e for non-real complex e handling</code> [https://github.com/sympy/sympy/pull/10029 #10029]
 * ('''Merged''') <code>docs changes in rv.py</code> [https://github.com/sympy/sympy/pull/10039 #10039]
-* ('''Merged''') <code>Implementation of Limits (different from Limit) in SymPy</code> [https://github.com/sympy/sympy/pull/10051 #10051]
+* ('''Merged''') <code>Implementation of AccumBounds (different from Limit) in SymPy</code> [https://github.com/sympy/sympy/pull/10051 #10051]
 * ('''Merged''') <code>Intersection of sets containing common symbols handled</code> [https://github.com/sympy/sympy/pull/10079 #10079]
 * ('''Merged''') <code>X.pdf(x) for invalid x in DieDistribution raises ValueError</code> [https://github.com/sympy/sympy/pull/10083 #10083]
 * ('''Merged''') <code>imageset of first interval of singularities included</code> [https://github.com/sympy/sympy/pull/10115 #10115]

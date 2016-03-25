@@ -192,7 +192,7 @@ gap> f.1^1000;
 f1^1000      # this takes about 4 seconds to complete
 ```
 
-=== Group class ===
+'''Group class'''
 
 Implementation idea is from [[this gist|https://gist.github.com/jksuom/65ab555553fe35e31764]] made by Kalevi Suominen. A little similar thing for internal data structure has been in my PR, but i didn't explain in detail.
 

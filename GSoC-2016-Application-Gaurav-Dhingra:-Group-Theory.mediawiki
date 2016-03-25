@@ -192,7 +192,7 @@ gap> f.1^1000;
 f1^1000      # this takes about 4 seconds to complete
 ```
 
-'''Group class'''
+=== Group class ===
 
 Implementation idea is from [[this gist|https://gist.github.com/jksuom/65ab555553fe35e31764]] made by Kalevi Suominen. A little similar thing for internal data structure has been in my PR, but i didn't explain in detail.
 
@@ -214,7 +214,7 @@ The dense representations would each belong to their own class. (I have not thou
 
 Although the external interface to <code>FreeGroup</code> would not include representations, I think they would probably have to be taken into account in the way the generators are given as arguments. Mathematically, two free groups are considered equal when they have the same generators as sets. As the 'letter' representation obviously demands that the generators can be uniquely indexed, we have to add some order to the generator sets. The easiest way would probably be to just give a sequence of <code>GrpSym</code>s as an argument to <code>FreeGroup</code>. Another possibility could be defining a global order among all <code>GrpSyms</code>s.
 
-The above remarks could be easily extended to non-free groups. They would have two sets of parameters, generator <code>GrpSym</code>s and relator <code>GrpExprs</code>. The elements of such groups are mathematically sets (called 'cosets'), but they would be represented by suitably chosen representatives.
+The above remarks could be easily extended to non-free groups. They would have two sets of parameters, generator <code>GrpSym</code>s and relator <code>GrpExpr</code>s. The elements of such groups are mathematically sets (called 'cosets'), but they would be represented by suitably chosen representatives.
 
 '''FactorGroup'''
 

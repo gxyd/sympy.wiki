@@ -105,7 +105,6 @@ Then i started contributing to SymPy again in June 2015 and here is list of all 
 * ('''Closed''') <code>zeta(x) for (Re(x) - 1) nonzero is Finite</code> [https://github.com/sympy/sympy/pull/10479 #10479]
 * ('''Merged''') <code>Equality and printing of S.Complexes</code> [https://github.com/sympy/sympy/pull/10421 #10505]
 * ('''Merged''') <code>printing of Permutations for max element taken care</code> [https://github.com/sympy/sympy/pull/10558 #10558]
-
 = The Project =
 
 == The Problem and Motivations ==
@@ -322,7 +321,7 @@ The dense representations would each belong to their own class. (I have not thou
 
 Although the external interface to <code>FreeGroup</code> would not include representations, I think they would probably have to be taken into account in the way the generators are given as arguments. Mathematically, two free groups are considered equal when they have the same generators as sets. As the 'letter' representation obviously demands that the generators can be uniquely indexed, we have to add some order to the generator sets. The easiest way would probably be to just give a sequence of <code>GrpSym</code>s as an argument to <code>FreeGroup</code>. Another possibility could be defining a global order among all <code>GrpSyms</code>s.
 
-The above remarks could be easily extended to non-free groups. They would have two sets of parameters, generator <code>GrpSym</code>s and relator <code>GrpExprs</code>. The elements of such groups are mathematically sets (called 'cosets'), but they would be represented by suitably chosen representatives.
+The above remarks could be easily extended to non-free groups. They would have two sets of parameters, generator <code>GrpSym</code>s and relator <code>GrpExpr</code>s. The elements of such groups are mathematically sets (called 'cosets'), but they would be represented by suitably chosen representatives.
 
 '''FactorGroup'''
 

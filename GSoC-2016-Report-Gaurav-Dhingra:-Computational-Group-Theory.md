@@ -36,7 +36,7 @@ I started working on 7th May, we first started with working on completing the Fr
 
 ## After GSoC
 
-## Things I did right/good
+## Things I did right/wrong
 
 * I often lagged in writing blogs.
 * I worked more than expected hours before 15 July (before college started) but much less in the last one month of GSoC because of a little busy schedule.

@@ -35,3 +35,10 @@ Here is my [GSoC proposal](https://github.com/gxyd/sympy/wiki/GSoC-2016-Applicat
 I started working on 7th May, we first started with working on completing the Free Group [PR #10350](https://github.com/sympy/sympy/pull/10350) and we discussed things on our channel [sympy/GroupTheory](https://gitter.im/sympy/GroupTheory)
 
 ## After GSoC
+
+## Things I did right/good
+
+* I often lagged in writing blogs.
+* I worked more than expected hours before 15 July (before college started) but much less in the last one month of GSoC because of a little busy schedule.
+
+## Conclusion

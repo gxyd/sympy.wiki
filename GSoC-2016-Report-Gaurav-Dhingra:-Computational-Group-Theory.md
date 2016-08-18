@@ -31,3 +31,7 @@ Here is my [GSoC proposal](https://github.com/gxyd/sympy/wiki/GSoC-2016-Applicat
 * Implementation of main `Group` class.
 
 ## During GSoC
+
+I started working on 7th May, we first started with working on completing the Free Group [PR #10350](https://github.com/sympy/sympy/pull/10350) and we discussed things on our channel [sympy/GroupTheory](https://gitter.im/sympy/GroupTheory)
+
+## After GSoC

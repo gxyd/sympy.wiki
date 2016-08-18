@@ -14,4 +14,20 @@ I am a pre-final year undergraduate student of Applied Mathematics at IIT Roorke
 
 ## Before GSoC
 
-I was introduced to the GSoC program and to SymPy by one of my college mate, Prasoon Shukla (he also participated in GSoC with SymPy). I was quite amazed by how mathematics and computer science could intersect and help in solving math problems. I have been contributing to SymPy from May last year. In the beginning I tended often to work on issues that were more often related to my then on-going courses in my college. In December I completed a basic course on Group Theory, so I thought of choosing to work on Group Theory and I saw quite a few things in CGT were missing from SymPy and those functionalities were already there in GAP and Magma. So I asked them from Kalevi, regarding things that could be taken up for a gsoc project. So finally with some discussions with him and Aaron, I was sure by December end that I was going to work on implementing Finitely Presented Group in SymPy.
+I was introduced to the GSoC program and to SymPy by one of my college mate, Prasoon Shukla (he also participated in GSoC with SymPy). I was quite amazed by how mathematics and computer science could intersect and help in solving math problems. I have been contributing to SymPy from May last year. In the beginning I tended often to work on issues that were more often related to my then on-going courses in my college. In December I completed a basic course on Group Theory, so I thought of choosing to work on Group Theory and I saw quite a few things in CGT were missing from SymPy and those functionalities were already there in GAP and Magma. So I asked them from Kalevi, regarding things that could be taken up for a gsoc project. So finally with some discussions with him and Aaron, I was sure by December end that I was going to work on implementing Finitely Presented Group in SymPy. I looked upto the last GSoC project on CGT by Alexandar Makelov, for reference material that could be used for the implementation and it turned out that the book by Derek Holt, Handbook of Computational Group Theory (will mention as shortly "the Handbook").
+
+Though I already started working on [PR #10350](https://github.com/sympy/sympy/pull/10350) for implementation of free groups in beginning January though I started working on the proposal from February beginning.
+
+Here is my [GSoC proposal](https://github.com/gxyd/sympy/wiki/GSoC-2016-Application-Gaurav-Dhingra:-Group-Theory). Now that the summer is over and I've tackled a lot more with computational group theory, it seems that the main points in my GSoC proposal were:
+
+* Implementation of different algebraic structures monoid, free monoid, free group, semi group, free semi group, magma, etc.
+
+* Rewriting System for reducing the elements of finitely presented groups.
+
+* The Todd-Coxeter algorithm for coset enumeration, used to find the index of a subgroup of a finitely presented group.
+
+* Reidemeister Schreier algorithm
+
+* Implementation of main `Group` class.
+
+## During GSoC

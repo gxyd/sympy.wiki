@@ -4,8 +4,8 @@
 
 * **DUE DATE: March 22, 2017**
 * [Conference Website](http://scipy2017.scipy.org/ehome/220975/)
-* [Tutorial Submission Instructions](http://scipy2017.scipy.org/ehome/220975/)
-* [Financial Aid](http://scipy2016.scipy.org/ehome/146062/332948/?&&)
+* [Tutorial Submission Instructions](http://scipy2017.scipy.org/ehome/220975/493424/)
+* [Financial Aid](http://scipy2017.scipy.org/ehome/220975/493436/)
 
 ## Title
 

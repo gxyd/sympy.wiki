@@ -34,6 +34,15 @@ We expect attendees of this tutorial to have basic knowledge of Python and mathe
 > including relevant teaching experience. If you have recorded talks or tutorials available online, please include links. *
 
 
+### Ondřej Čertík
+Ondřej is the original author of SymPy, that he started in 2007. He earned his Ph.D. in Chemical Physics from University of Nevada, Reno in 2012, then he started as a PostDoc at Los Alamos National Laboratory (LANL) and was converted to a staff scientist there a year later. Ondřej uses Fortran and C++ for high performance production codes and Python for visualization, symbolic and numeric computation, and other tasks. He has co-taught a tutorial on SymPy at the SciPy 2013 conference.
+
+
+### Aaron Meurer
+
+Aaron is the lead developer of SymPy. He work with Anthony Scopatz at ERGS. He used to work at Continuum Analytics on Anaconda and the conda package manager. He has co-taught tutorials on SymPy as previous SciPy conferences (2011, 2013, 2014 and 2016).
+
+
 ### Links to previous tutorials/talks
 * SymPy Tutorial | SciPy 2016: https://www.youtube.com/watch?v=AqnpuGbM6-Q
 * SymPy Tutorial | SciPy 2014: https://www.youtube.com/watch?v=Lgp442bibDM

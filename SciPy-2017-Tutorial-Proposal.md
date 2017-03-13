@@ -3,8 +3,8 @@
 ### SciPy 2017,  Austin, Texas • July 10-16, 2017
 
 * **DUE DATE: March 22, 2017**
-* [Conference Website](http://scipy2017.scipy.org)
-* [Tutorial Submission Instructions](http://scipy2016.scipy.org/ehome/146062/332967/?&&)
+* [Conference Website](http://scipy2017.scipy.org/ehome/220975/)
+* [Tutorial Submission Instructions](http://scipy2017.scipy.org/ehome/220975/)
 * [Financial Aid](http://scipy2016.scipy.org/ehome/146062/332948/?&&)
 
 ## Title

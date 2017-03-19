@@ -88,8 +88,8 @@ Time Zone: IST (UTC +5:30)
 * ('''Merged''') <code>Equality and printing of S.Complexes</code> [https://github.com/sympy/sympy/pull/10421 #10505]
 * ('''Merged''') <code>printing of Permutations for max element taken care</code> [https://github.com/sympy/sympy/pull/10558 #10558]
 * ('''Merged''') <code>Fix typo in "printing" tutorial</code> [https://github.com/sympy/sympy/pull/10917 #10917]
-* ('''Merged''') <code>Fix Subs._eval_derivative function for higher order derivative</code> [https://github.com/sympy/sympy/pull/12066 #12066]
 * ('''Merged''') <code>Fix repr printing of Permutation and tests for str, repr printing</code> [https://github.com/sympy/sympy/pull/12031 #12031]
+* ('''Merged''') <code>Fix Subs._eval_derivative function for higher order derivative</code> [https://github.com/sympy/sympy/pull/12066 #12066]
 
 = The Project =
 

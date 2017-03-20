@@ -117,7 +117,7 @@ Kalevi's work
 Week-wise division of work.
 
 
-== How do I fit in ==
+== How do I fit in? ==
 
 Having the requisite mathematical background?
 Since of my last GSoC project I have some algorithmic exposure to abstract algebra.

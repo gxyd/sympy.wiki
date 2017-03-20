@@ -6,7 +6,7 @@ Name: Gaurav Dhingra
 
 University: [http://www.iitr.ac.in Indian Institute of Technology Roorkee]
 
-Email: gauravdhingra.gxyd@gmail.com
+Email: gauravdhingra.gxyd [at] gmail.com
 
 GitHub user name: [https://github.com/gxyd gxyd]
 

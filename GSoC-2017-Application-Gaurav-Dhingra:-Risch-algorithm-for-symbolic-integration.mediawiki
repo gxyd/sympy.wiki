@@ -91,16 +91,49 @@ Time Zone: IST (UTC +5:30)
 * ('''Merged''') <code>Fix repr printing of Permutation and tests for str, repr printing</code> [https://github.com/sympy/sympy/pull/12031 #12031]
 * ('''Merged''') <code>Fix Subs._eval_derivative function for higher order derivative</code> [https://github.com/sympy/sympy/pull/12066 #12066]
 
+
 = The Project =
 
-== The Problem and motivation ==
+== The Problem and Motivation ==
+
+My proposal is to improve the Symbolic integrator of SymPy.
+
+SymPy's current integrator module does a pretty good job in computing whatever is thrown at it. The main algorithm used in SymPy for symbolic integration is the Risch algorithm, though there are others as well like Risch-Norman algorithm, table look up[is this there?]. The aim of my project is to complete the transcendental function integration of Risch algorithm that includes completing Chetna's work done in GSoC 2013 on transcendental functions integration [1] and tying the loose end of previous year's GSoC. [[Mention about other work that remains to be done]].
+
 
 == Implementation Details ==
 
-== Proposed Timeline ==
+* Completing the previous remaining work.
+Chetna's work
+Kalevi's work
 
-== How do I fit in? ==
+* Currently, part of transcendental case is implemented, meaning elementary integrals containing exponentials, logarithms but the trigonometry still needs to be implemented.
 
-== Notes ==
+* Simplification real elementary functions [paper by Bronstein!]
 
-= Relevant Discussions and References =
+
+== Proposed Time-line ==
+
+Week-wise division of work.
+
+
+== How do I fit in ==
+
+Having the requisite mathematical background?
+Since of my last GSoC project I have some algorithmic exposure to abstract algebra.
+
+
+== TODO ==
+
+* Submit a pull request related to the integration module of SymPy.
+* Go through the Lazard-Rioboo-Trager algorithm.
+* Read the chapter 4 (quite theoretical) to get an understanding of differential algebra, an overview of it would be fine.
+* Most important to read Chapter 5, the base of Risch algorithm.
+* Get a grip of DifferentialExtension object.
+
+
+== References ==
+
+[1] [https://github.com/sympy/sympy/pull/2380 #2380], [https://github.com/sympy/sympy/pull/2184 #2184], [https://github.com/sympy/sympy/pull/2077 #2077], [https://github.com/sympy/sympy/pull/2034 #2034]
+
+[2] [https://groups.google.com/forum/#!msg/sympy/bYHtVOmKEFs/UZoyDX81eP4J Risch algorithm for symbolic integration discussion thread]

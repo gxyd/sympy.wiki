@@ -98,7 +98,7 @@ Time Zone: IST (UTC +5:30)
 
 My proposal is to improve the Symbolic integrator of SymPy.
 
-SymPy's current integrator module does a pretty good job in computing whatever is thrown at it. The main algorithm used in SymPy for symbolic integration is the Risch algorithm, though there are others as well like Risch-Norman algorithm, table look up[is this there?]. The aim of my project is to complete the transcendental function integration of Risch algorithm that includes completing Chetna's work done in GSoC 2013 on transcendental functions integration [1] and tying the loose end of previous year's GSoC. [[Mention about other work that remains to be done]].
+SymPy's current integrator module does a pretty good job in computing whatever is thrown at it. The main algorithm used in SymPy for symbolic integration is the Risch algorithm, though there are others as well like Risch-Norman algorithm, table look up[is this there?]. The aim of my project is to complete the transcendental function integration of Risch algorithm that includes completing Chetna's work done in GSoC 2013 on transcendental functions integration [1], tying the loose end of previous year's GSoC. [[Mention about other work that remains to be done]] and making a start in the implementation of integration of purely algebraic functions.
 
 
 == Implementation Details ==
@@ -116,15 +116,36 @@ There are a plenty of #TODO's and NotImplementedError in the integral module:
 
 * Currently, part of transcendental case is implemented, meaning elementary integrals containing exponentials, logarithms but the trigonometry still needs to be implemented. Support for trigonometric extensions, see risch.py line number 232.
 
-[XXX]* Simplification real elementary functions [paper by Bronstein!]
+* Simplification of real elementary functions [5]: to find all the algebraic relationships among a given set of real elementary functions, there is a description of this in paper [5] with mathematical examples but no pseudo code. This provides a better solution over converting the real elementary functions to logarithms and exponentials and then using them computing the integral. The initial step of the algorithm requires building of a tower, which is already there in `DifferentialExtension` object. See if the given expression has a non-real complex constant and if it does then we will have to shift to its "complex" version. We have 4 cases in which the algorithm is divided into:
+
+(a). theta_i = log(z), where z \in K(x, theta1, theta2, ..., theta_(i-1)), i.e. theta_i is a written as a logarithm of field extension of theta1, theta2, ..., theta(i-1).
+
+(b). theta_i = z = exp(y) for y \in k_i i.e. theta_i is written as an exponential of field extension of theta1, theta2, ..., theta(i-1).
+
+(c). theta_i = v = tan(u) for u \in k_i i.e. theta_i is written as a tangent of field extension of theta1, theta2, ..., theta(i-1).
+
+(d). theta_i = u = atan(v) for v \in k_i i.e. theta_i is written as a tangent of field extension of theta1, theta2, ..., theta(i-1).
+
+* Implement the integration of algebraic extensions, currently only transcendental extensions are implemented. Read conversations after message [6]
+
+** Algebraic Functions **
 
 
 == Proposed Time-line ==
+
+Considering my last year's experience with GSoC, we didn't followed much according to the time (for good reasons). But still having a time-line helps in acting as a self check.
 
 Week-wise division of work.
 
 
 == How do I fit in? ==
+
+Last summer also I worked on SymPy for Google Summer of Code, which was my first experience with open source, now its been exactly 2 years since my first commit got merged in SymPy. My project was to extend implementations in Computational Group Theory, and it was successful. I decided to continue as a developer of SymPy. I blog at http://gxyd.github.io, which was also my blog for last summer Google Summer of Code project.
+
+I also plan on doing an internship at a startup, along with Google Summer of Code. I will be able to devote 30+ hours/week (updated weekly hour work, see faq). My summer break starts on 1st May. While I believe my internship starts in the first week of May. I can use this time to get a head start into the tasks at hand too. Also, I can efficiently use the time before the summers to gather all the necessary information and details on my project, so I can begin work without any delays, my internship will end by July second week, so I will try to work from there onwards too.
+
+We have a gitter channel on [7] which we plan to continue using, though time for communication between me and Aaron (probably he will be mentoring) since of time difference, but with a secondary mentor like Kalevi(his knowledge is always helpful), I think we can get things done in a better way.
+
 
 Having the requisite mathematical background?
 Since of my last GSoC project I have some algorithmic exposure to abstract algebra.
@@ -148,3 +169,9 @@ Since of my last GSoC project I have some algorithmic exposure to abstract algeb
 [3] [https://github.com/sympy/sympy/pull/11761]
 
 [4] https://github.com/sympy/sympy/blob/master/sympy/integrals/prde.py#L566
+
+[5] ISSAC '89 Proceedings of the ACM-SIGSAM 1989 international symposium on Symbolic and algebraic computation Pages 207-211
+
+[6] https://gitter.im/jksuom/sympy?at=58d035cffe6a638b1ae6f2b4
+
+[7] https://gitter.im/jksuom/sympy

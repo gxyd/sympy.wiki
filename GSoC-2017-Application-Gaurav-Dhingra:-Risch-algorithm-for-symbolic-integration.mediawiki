@@ -104,12 +104,19 @@ SymPy's current integrator module does a pretty good job in computing whatever i
 == Implementation Details ==
 
 * Completing the previous remaining work.
+
 Chetna's work
-Kalevi's work
 
-* Currently, part of transcendental case is implemented, meaning elementary integrals containing exponentials, logarithms but the trigonometry still needs to be implemented.
+Kalevi's work: Complete the PR #11761 [3] recursive call to the param_rischDE in the function 'prde_no_cancel_b_small'
 
-* Simplification real elementary functions [paper by Bronstein!]
+There are a plenty of #TODO's and NotImplementedError in the integral module:
+* Parametric logarithmic derivative [4]: section: 7.3, the complete solution is provided by structure theorem that is not implemented. Though a heuristic method 'parametric_log_deriv_heu' is implemented which still is not complete and also requires does need writing of test cases, so if this heuristic fails, the structure theorem approach will need to be used. There doesn't seem to be any pseudo-code available for this.
+
+* See prde.py line number 456, implement Parametric Risch DE.
+
+* Currently, part of transcendental case is implemented, meaning elementary integrals containing exponentials, logarithms but the trigonometry still needs to be implemented. Support for trigonometric extensions, see risch.py line number 232.
+
+[XXX]* Simplification real elementary functions [paper by Bronstein!]
 
 
 == Proposed Time-line ==
@@ -137,3 +144,7 @@ Since of my last GSoC project I have some algorithmic exposure to abstract algeb
 [1] [https://github.com/sympy/sympy/pull/2380 #2380], [https://github.com/sympy/sympy/pull/2184 #2184], [https://github.com/sympy/sympy/pull/2077 #2077], [https://github.com/sympy/sympy/pull/2034 #2034]
 
 [2] [https://groups.google.com/forum/#!msg/sympy/bYHtVOmKEFs/UZoyDX81eP4J Risch algorithm for symbolic integration discussion thread]
+
+[3] [https://github.com/sympy/sympy/pull/11761]
+
+[4] https://github.com/sympy/sympy/blob/master/sympy/integrals/prde.py#L566

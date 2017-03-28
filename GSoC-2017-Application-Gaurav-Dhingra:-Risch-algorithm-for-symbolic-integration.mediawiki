@@ -114,9 +114,12 @@ SymPy's current integrator module does a pretty good job in computing whatever i
 
 * Completing the previous remaining work.
 
-Chetna's work
+=== Chetna's work ===
 
-Kalevi's work: Complete the PR #11761 [3] recursive call to the param_rischDE in the function 'prde_no_cancel_b_small'
+=== Kalevi's work ===
+Complete the PR #11761 [3] recursive call to the param_rischDE in the function 'prde_no_cancel_b_small'
+
+=== Completing the TODO's and NotImplementedError ===
 
 There are a plenty of #TODO's and NotImplementedError in the integral module:
 * Parametric logarithmic derivative [4]: section: 7.3, the complete solution is provided by structure theorem that is not implemented. Though a heuristic method 'parametric_log_deriv_heu' is implemented which still is not complete and also requires does need writing of test cases, so if this heuristic fails, the structure theorem approach will need to be used. There doesn't seem to be any pseudo-code available for this.
@@ -135,9 +138,10 @@ There are a plenty of #TODO's and NotImplementedError in the integral module:
 
 (d). theta_i = u = atan(v) for v \in k_i i.e. theta_i is written as a tangent of field extension of theta1, theta2, ..., theta(i-1).
 
+=== Integration of Algebraic Functions ===
+
 * Implement the integration of algebraic extensions, currently only transcendental extensions are implemented. Read conversations after message [6]
 
-** Integration of Algebraic Functions **
 
 There are two good description for the implementation of Algebraic function integration, first being the one by James H Davenport and second one being by Trager. Davenport's proposed implementation has been superseded by Trager's improvements. Davenport's implementation uses Puiseux series. Puiseux series, in particular, are not needed for Trager's implementation. They are inconvenient because of the algebraic extensions the base field that are necessary in the computations but not in the final results. Risch makes extensive use of Puiseux series which leads to operate in an extension field of much higher degree for his intermediate computations.
 

@@ -128,7 +128,17 @@ There are a plenty of #TODO's and NotImplementedError in the integral module:
 
 * Implement the integration of algebraic extensions, currently only transcendental extensions are implemented. Read conversations after message [6]
 
-** Algebraic Functions **
+** Integration of Algebraic Functions **
+
+There are two good description for the implementation of Algebraic function integration, first being the one by James H Davenport and second one being by Trager. Davenport's proposed implementation has been superseded by Trager's improvements. Davenport's implementation uses Puiseux series. Puiseux series, in particular, are not needed for Trager's implementation. They are inconvenient because of the algebraic extensions the base field that are necessary in the computations but not in the final results. Risch makes extensive use of Puiseux series which leads to operate in an extension field of much higher degree for his intermediate computations.
+
+TODO: Algorithm for computing integral basis for our function field, though computing it is an ongoing research and computing it is no harder than computing Pusieux expansion.
+This will help in: This will determine the nature of poles of an algebraic function.
+
+How are we going to do that? Present as chapter 2 in [9].
+Anything necessary to complete this? This algorithm constructs the algebraic part of answer by a generalization of Hermite's reduction. So going through the Hermite reduction present in Bronstein [10] will help.
+
+A good resource for integration of algebraic functions is [8].
 
 
 == Proposed Time-line ==
@@ -141,6 +151,8 @@ Week-wise division of work.
 == How do I fit in? ==
 
 Last summer also I worked on SymPy for Google Summer of Code, which was my first experience with open source, now its been exactly 2 years since my first commit got merged in SymPy. My project was to extend implementations in Computational Group Theory, and it was successful. I decided to continue as a developer of SymPy. I blog at http://gxyd.github.io, which was also my blog for last summer Google Summer of Code project.
+
+Also I am learning to use PuDB since that will make learning of algorithm a little easier.
 
 I also plan on doing an internship at a startup, along with Google Summer of Code. I will be able to devote 30+ hours/week (updated weekly hour work, see faq). My summer break starts on 1st May. While I believe my internship starts in the first week of May. I can use this time to get a head start into the tasks at hand too. Also, I can efficiently use the time before the summers to gather all the necessary information and details on my project, so I can begin work without any delays, my internship will end by July second week, so I will try to work from there onwards too.
 
@@ -175,3 +187,9 @@ Since of my last GSoC project I have some algorithmic exposure to abstract algeb
 [6] https://gitter.im/jksuom/sympy?at=58d035cffe6a638b1ae6f2b4
 
 [7] https://gitter.im/jksuom/sympy
+
+[8] James Harold Davenport, On the Integration of Algebraic Functions
+
+[9] Integration of Algebraic Functions by Barry Marshall Trager
+
+[10] Manuel Bronstein Symbolic Integration 1 Transcendental Functions

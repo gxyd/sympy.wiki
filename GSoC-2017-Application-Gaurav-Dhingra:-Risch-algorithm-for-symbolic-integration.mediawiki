@@ -18,6 +18,15 @@ Time Zone: IST (UTC +5:30)
 
 == Personal Background ==
 
+Hello, I am Gaurav Dhingra a 4th year undergraduate student of Applied Mathematics at IIT Roorkee, India. I work on Ubuntu 14.04.5 LTS with vim as my primary text editor. I do my work with vim since it allows me work quickly with the code when added with vim-extensions using Vundle. I have been programming for 2 years now, i am proficient in Python, C++. I started using Python in parallel with contributing to SymPy. Python's list comprehension is a cool feature missing in other programming languages. I contributed to Pi-Producing Program which uses SymPy to generated "PI" in different ways. I like Python since as a math major Python allows me to convert mathematical ideas into code without much programming langauge barriers. Editing wikipedia articles is something that i also like so i have often edited the SymPy wikipedia article quite a few times.
+
+By now, I have used quite a few computer algebra systems including GAP, Axiom, Maple and even after being a commiter of SymPy for than a year, I can say that the printing system of SymPy is something that is missing in other computer algebra system.
+
+```
+>>> print(latex(Integral(x**2/(1 + x**4), (x, 0, oo))))
+\int_{0}^{\infty} \frac{x^2}{1 + x^4} dx
+```
+
 = Contributions to SymPy =
 
 * ('''Merged''') <code>M.row_del(index) and M.col_del(index) now raise IndexError for out of bound Index</code> [https://github.com/sympy/sympy/pull/9468 #9468]

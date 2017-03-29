@@ -116,8 +116,13 @@ SymPy's current integrator module does a pretty good job in computing whatever i
 
 === Chetna's work ===
 
+TODO
+
+
 === Kalevi's work ===
+
 Complete the PR #11761 [3] recursive call to the param_rischDE in the function 'prde_no_cancel_b_small'
+
 
 === Completing the TODO's & NotImplementedError ===
 
@@ -148,11 +153,31 @@ There are a plenty of #TODO's and NotImplementedError in the integral module:
 
 There are two good description for the implementation of Algebraic function integration, first being the one by James H Davenport and second one being by Trager. Davenport's proposed implementation has been superseded by Trager's improvements. Davenport's implementation uses Puiseux series. Puiseux series, in particular, are not needed for Trager's implementation. They are inconvenient because of the algebraic extensions the base field that are necessary in the computations but not in the final results. Risch makes extensive use of Puiseux series which leads to operate in an extension field of much higher degree for his intermediate computations.
 
-TODO: Algorithm for computing integral basis for our function field, though computing it is an ongoing research and computing it is no harder than computing Pusieux expansion.
+'''Computing Integral basis''': Algorithm for computing integral basis for our function field, though computing it is an ongoing research and computing it is no harder than computing Pusieux expansion.
+
+A class named `IntegralBasis(f, x, y)` Returns the integral basis of the algebraic function field of.
+
+The `.integral_basis` method of `IntegralBasis`
+*Parameters*: `f`: sympy.Expr
+`x`: Symbol
+`y`: Symbol
+
+*Returns*: list, Expr i.e A list of rational functions representing an integral basis.
+
+'''Computing singularities''': A module for computing the singular points of a complex plane algebraic curve including their multiplicities, branching numbers, multiplicities, and delta invariants.
+
+
 This will help in: This will determine the nature of poles of an algebraic function.
 
 How are we going to do that? Present as chapter 2 in [9].
 Anything necessary to complete this? This algorithm constructs the algebraic part of answer by a generalization of Hermite's reduction. So going through the Hermite reduction present in Bronstein [10] will help.
+
+Algorithm to find absolutely irreducible factors of multivariate polynomials
+
+Algorithm finding the genus of a curve
+
+
+'''What will happen in case the problem is not integrable?''' Even when the problem is not integrable it will be reduced to a simpler version of the original problem.
 
 A good resource for integration of algebraic functions is [8].
 
@@ -173,7 +198,6 @@ Also I am learning to use PuDB since that will make learning of algorithm a litt
 I also plan on doing an internship at a startup, along with Google Summer of Code. I will be able to devote 30+ hours/week (updated weekly hour work, see faq). My summer break starts on 1st May. While I believe my internship starts in the first week of May. I can use this time to get a head start into the tasks at hand too. Also, I can efficiently use the time before the summers to gather all the necessary information and details on my project, so I can begin work without any delays, my internship will end by July second week, so I will try to work from there onwards too.
 
 We have a gitter channel on [7] which we plan to continue using, though time for communication between me and Aaron (probably he will be mentoring) since of time difference, but with a secondary mentor like Kalevi(his knowledge is always helpful), I think we can get things done in a better way.
-
 
 Having the requisite mathematical background?
 Since of my last GSoC project I have some algorithmic exposure to abstract algebra.

@@ -199,7 +199,7 @@ Considering my last year's experience with GSoC, we didn't followed much accordi
 * Will go through and complete the pull request #2380 on Coupled Differential System.
 * Complete the Parametric risch differential equation PR #11761.
 
-=== Week 3, 4 ==
+=== Week 3, 4 ===
 
 * Support for trigonometric extensions.
 

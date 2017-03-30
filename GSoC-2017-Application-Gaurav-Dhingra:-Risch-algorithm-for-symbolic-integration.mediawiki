@@ -100,7 +100,6 @@ By now, I have used quite a few computer algebra systems including GAP, Axiom, M
 * ('''Merged''') <code>Fix repr printing of Permutation and tests for str, repr printing</code> [https://github.com/sympy/sympy/pull/12031 #12031]
 * ('''Merged''') <code>Fix Subs._eval_derivative function for higher order derivative</code> [https://github.com/sympy/sympy/pull/12066 #12066]
 
-
 = The Project =
 
 == The Problem and Motivation ==
@@ -116,7 +115,13 @@ SymPy's current integrator module does a pretty good job in computing whatever i
 
 === Chetna's work ===
 
-TODO
+Complete the pull request [https://github.com/sympy/sympy/pull/2380 #2380].
+
+* Don't hardcode the value of a in the functions in cds.py. And the input should be a, not sqrt(a), (so, e.g., the input should be -1, not sqrt(-1)).
+
+* is_deriv returning logs is wrong.
+
+* Make sure all tests pass (check Travis).
 
 
 === Kalevi's work ===
@@ -126,13 +131,18 @@ Kalevi had created a pull request #11761 [3] on recursive call to the param_risc
 
 === Completing transcendental function integration ===
 
-There are a plenty of #TODO's and NotImplementedError in the integral module:
+There are a plenty of #TODO's and NotImplementedError in the integration module:
 
 '''Parametric logarithmic derivative''' [4]: section: 7.3, the complete solution is provided by structure theorem that is not implemented. Though a heuristic method 'parametric_log_deriv_heu' is implemented which still is not complete and also requires does need writing of test cases, so if this heuristic fails, the structure theorem approach will need to be used. There doesn't seem to be any pseudo-code available for this.
 
+'''Passing information for why integral was non-elementary''': see [https://github.com/gxyd/sympy/blob/master/sympy/integrals/risch.py#L685-L686 line 685] in `risch.py`. For this we could use a class-level variable named `message` in class associated with class `Integral` which will be set to appropriate str value. So instead of only raising `NonElementaryIntegralException` first message is set a value. Since each place in the code that raises `NonElementaryIntegralException` has a specific reason in the algorithm why the integral must be non-elementary if the code reaches that point.
+
+For the algebraic function integration, a description is given on Trager's page 13 to obtain canonical forms for the ones which can't be evaluated as well as for those which are not integrable(non-elementary).
+
 * See prde.py line number 456, implement Parametric Risch DE.
 
-'''Support for trigonometric extensions''': Currently, part of transcendental case is implemented, meaning elementary integrals containing exponentials, logarithms but the trigonometry still needs to be implemented. Support for trigonometric extensions, see `risch.py` [https://github.com/gxyd/sympy/blob/master/sympy/integrals/risch.py#L232 line number 232]. Simplification of real elementary functions [5]: to find all the algebraic relationships among a given set of real elementary functions, there is a description of this in paper [5] with mathematical examples but no pseudo code. This provides a better solution over converting the real elementary functions to logarithms and exponentials and then using them computing the integral. The initial step of the algorithm requires building of a tower, which is already there in `DifferentialExtension` object. See if the given expression has a non-real complex constant and if it does then we will have to shift to its "complex" version. We have 4 cases in which the algorithm is divided into:
+'''Support for trigonometric extensions''': Currently, part of transcendental case is implemented, meaning elementary integrals containing exponentials, logarithms but the trigonometry still needs to be implemented. Support for trigonometric extensions, see `risch.py` line number 232. Simplification of real elementary functions [5]: to find all the algebraic relationships among a given set of real elementary functions, there is a description of this in paper [5] with mathematical examples but no pseudo code. This provides a better solution over converting the real elementary functions to logarithms and exponentials and then using them computing the integral. The initial step of the algorithm requires building of a tower, which is already there in `DifferentialExtension` object. See if the given expression has a non-real complex constant and if it does then we will have to shift to its "complex" version. We have 4 cases in which the algorithm is divided into:
+
 
 (a). theta_i = log(z), where z \in K(x, theta1, theta2, ..., theta_(i-1)), i.e. theta_i is a written as a logarithm of field extension of theta1, theta2, ..., theta(i-1).
 
@@ -181,6 +191,23 @@ A good resource for integration of algebraic functions is [8].
 == Proposed Time-line ==
 
 Considering my last year's experience with GSoC, we didn't followed much according to the time (for good reasons). But still having a time-line helps in acting as a self check.
+
+=== Community Bonding Period (5 May - 30 May) ===
+
+=== Week 1, 2 ===
+
+* Will go through and complete the pull request #2380 on Coupled Differential System.
+* Complete the Parametric risch differential equation PR #11761.
+
+=== Week 3, 4 ==
+
+* Support for trigonometric extensions.
+
+=== Week 5 to 13 ===
+
+* Algebraic function integration.
+
+* Complete the 
 
 Week-wise division of work.
 

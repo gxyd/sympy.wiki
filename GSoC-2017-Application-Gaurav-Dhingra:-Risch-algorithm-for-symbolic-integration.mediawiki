@@ -100,6 +100,7 @@ By now, I have used quite a few computer algebra systems including GAP, Axiom, M
 * ('''Merged''') <code>Fix repr printing of Permutation and tests for str, repr printing</code> [https://github.com/sympy/sympy/pull/12031 #12031]
 * ('''Merged''') <code>Fix Subs._eval_derivative function for higher order derivative</code> [https://github.com/sympy/sympy/pull/12066 #12066]
 
+[[File:Example.jpg|20px|link=http://i.imgur.com/6Ov4dOF.png]]
 [File:http://i.imgur.com/6Ov4dOF.png]
 
 = The Project =

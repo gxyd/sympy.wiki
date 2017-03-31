@@ -100,8 +100,6 @@ By now, I have used quite a few computer algebra systems including GAP, Axiom, M
 * ('''Merged''') <code>Fix repr printing of Permutation and tests for str, repr printing</code> [https://github.com/sympy/sympy/pull/12031 #12031]
 * ('''Merged''') <code>Fix Subs._eval_derivative function for higher order derivative</code> [https://github.com/sympy/sympy/pull/12066 #12066]
 
-[[File:6Ov4dOF.png|20px|link=http://i.imgur.com/]]
-[File:http://i.imgur.com/6Ov4dOF.png]
 
 = The Project =
 
@@ -109,7 +107,7 @@ By now, I have used quite a few computer algebra systems including GAP, Axiom, M
 
 My proposal is to improve the Symbolic integrator of SymPy.
 
-SymPy's current integrator module does a pretty good job in computing whatever is thrown at it. The main algorithm used in SymPy for symbolic integration is the Risch algorithm, though there are others as well like Risch-Norman algorithm, table look up. The aim of my project is to complete the transcendental function integration of Risch algorithm that includes completing Chetna's work done in GSoC 2013 on transcendental functions integration [1], tying the loose end of previous year's GSoC. [[Mention about other work that remains to be done]] and making a start in the implementation of integration of purely algebraic functions.
+SymPy's current integrator module does a pretty good job in computing whatever is thrown at it. The main algorithm used in SymPy for symbolic integration is the Risch algorithm, though there are others as well like Risch-Norman algorithm, table look up. The aim of my project is to complete the transcendental function integration of Risch algorithm that includes completing Chetna's work done in GSoC 2013 on transcendental functions integration [1], tying the loose end of previous year's GSoC and adding capability to integrate purely algebraic function.
 
 
 == Implementation Details ==
@@ -125,6 +123,8 @@ Complete the pull request [https://github.com/sympy/sympy/pull/2380 #2380].
 * is_deriv returning logs is wrong.
 
 * Make sure all tests pass (check Travis).
+
+* I ran the coverage report on the branch of Chetna and it is missing a large number of tests. For `cds.py` it is 70% and similarly for `prde.py`. So I will add necessary tests.
 
 
 === Kalevi's work ===
@@ -191,6 +191,11 @@ Algorithm finding the genus of a curve
 A good resource for integration of algebraic functions is [8].
 
 
+== Testing ==
+
+The Axiom computer algebra system has a powerful integration module and algebraic function integration is also there in it, so it would not be very hard to verify the correctness of the code with some fairly sophisticated examples. Also since it is open source, its documentation can also be easily accessed.
+
+
 == Proposed Time-line ==
 
 Considering my last year's experience with GSoC, we didn't followed much according to the time (for good reasons). But still having a time-line helps in acting as a self check.
@@ -208,18 +213,12 @@ Considering my last year's experience with GSoC, we didn't followed much accordi
 
 === Week 5 to 13 ===
 
-* Algebraic function integration.
-
-* Complete the 
-
-Week-wise division of work.
+* Purely algebraic function integration.
 
 
 == How do I fit in? ==
 
 Last summer also I worked on SymPy for Google Summer of Code, which was my first experience with open source, now its been exactly 2 years since my first commit got merged in SymPy. My project was to extend implementations in Computational Group Theory, and it was successful. I decided to continue as a developer of SymPy. I blog at https://gxyd.github.io, which was also my blog for last summer Google Summer of Code project.
-
-Also I am learning to use PuDB since that will make learning of algorithm a little easier.
 
 I will devote 30+ hours/week (updated weekly hour work, see faq). My summer break starts on 1st May. I can use this time to get a head start into the tasks at hand too. Also, I can efficiently use the time before the summers to gather all the necessary information and details on my project, so I can begin work without any delays, so I will try to work from there onwards too.
 
@@ -249,4 +248,5 @@ I have gone through the Lazard-Rioboo-Trager algorithm (since because complete R
 [9] Integration of Algebraic Functions by Barry Marshall Trager
 
 [10] Manuel Bronstein Symbolic Integration 1 Transcendental Functions
+
 
